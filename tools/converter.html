@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Converters | Arpana Jan Seva Kendra</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="index.html">&larr; Back</a><h1>Converters</h1></header>
+<main>
+<div class="card"><label>Prakar</label><select id="k" onchange="units()"></select><label>Value</label><input type="number" id="v" value="1" oninput="conv()"><div class="row"><div><label>Se</label><select id="a" onchange="conv()"></select></div><div><label>Me</label><select id="b" onchange="conv()"></select></div></div><div class="out" id="o"></div></div>
+</main>
+<script src="common.js"></script>
+<script>
+const U = {
+  'Lambai': { meter: 1, kilometer: 1000, centimeter: 0.01, inch: 0.0254, foot: 0.3048, mile: 1609.344 },
+  'Vajan': { kilogram: 1, gram: 0.001, quintal: 100, tonne: 1000, pound: 0.45359237 },
+  'Kshetrafal': { 'sq meter': 1, 'sq foot': 0.09290304, acre: 4046.8564224, hectare: 10000, decimal: 40.468564224 },
+  'File size': { KB: 1, MB: 1024, GB: 1048576 }
+};
+function fill(el, list) { el.innerHTML = ''; list.forEach(x => el.add(new Option(x))); }
+function units() { const l = Object.keys(U[$('k').value]); fill($('a'), l); fill($('b'), l); $('b').selectedIndex = 1; conv(); }
+function conv() {
+  const t = U[$('k').value];
+  if ($('v').value === '') return say('o', '');
+  say('o', +($('v').value * t[$('a').value] / t[$('b').value]).toPrecision(10) + ' ' + $('b').value);
+}
+fill($('k'), Object.keys(U)); units();
+</script>
+<script type="module" src="firebase.js"></script>
+</body>
+</html>

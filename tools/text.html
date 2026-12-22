@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Text Tools | Arpana Jan Seva Kendra</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="index.html">&larr; Back</a><h1>Text Tools</h1></header>
+<main>
+<div class="card"><textarea id="t" rows="10" placeholder="Yahan likhein ya paste karein"></textarea><div class="out" id="c"></div>
+<button onclick="set(s=>s.toUpperCase())">UPPER</button><button onclick="set(s=>s.toLowerCase())">lower</button><button onclick="set(s=>s.toLowerCase().replace(/(^|\s)\S/g,m=>m.toUpperCase()))">Title Case</button><button onclick="set(s=>s.replace(/[ \t]+/g,' ').replace(/\n\s*\n+/g,'\n').trim())">Extra space hatayein</button><button onclick="copy()">Copy</button><div class="out" id="m"></div></div>
+</main>
+<script src="common.js"></script>
+<script>
+function count() {
+  const s = $('t').value;
+  say('c', 'Shabd: ' + (s.trim() ? s.trim().split(/\s+/).length : 0) + ' | Akshar: ' + [...s].length);
+}
+function set(fn) { $('t').value = fn($('t').value); count(); }
+async function copy() {
+  try { await navigator.clipboard.writeText($('t').value); say('m', 'Copy ho gaya'); }
+  catch { $('t').select(); say('m', 'Text select ho gaya, ab copy karein'); }
+}
+$('t').addEventListener('input', count); count();
+</script>
+<script type="module" src="firebase.js"></script>
+</body>
+</html>

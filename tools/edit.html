@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Edit | Arpana Jan Seva Kendra</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="index.html">&larr; Back</a><h1>Image Edit</h1></header>
+<main>
+<div class="card"><input type="file" id="f" accept="image/*"><label>Crop</label><select id="r" onchange="draw()"><option value="0">Original</option><option value="0.7777778">Passport (3.5 x 4.5)</option><option value="1">Square</option></select>
+<button onclick="turn+=1;draw()">Ghumayein</button><button onclick="flip=!flip;draw()">Flip</button><button onclick="gray=!gray;draw()">Black &amp; White</button><button onclick="save()">Save</button><div class="out" id="o"></div><canvas id="c" width="0" height="0"></canvas></div>
+</main>
+<script src="common.js"></script>
+<script>
+let img, turn = 0, flip = false, gray = false;
+$('f').onchange = async () => {
+  try { img = await loadImage($('f').files[0]); turn = 0; flip = gray = false; say('o', ''); draw(); }
+  catch (e) { say('o', e.message); }
+};
+function draw() {
+  if (!img) return;
+  const side = turn % 2 === 1;
+  const t = document.createElement('canvas');
+  t.width = side ? img.height : img.width; t.height = side ? img.width : img.height;
+  const x = t.getContext('2d');
+  x.translate(t.width / 2, t.height / 2);
+  if (flip) x.scale(-1, 1);
+  x.rotate(turn * Math.PI / 2);
+  x.drawImage(img, -img.width / 2, -img.height / 2);
+  const ratio = +$('r').value;
+  let w = t.width, h = t.height;
+  if (ratio) { if (w / h > ratio) w = Math.round(h * ratio); else h = Math.round(w / ratio); }
+  const c = $('c'); c.width = w; c.height = h;
+  const y = c.getContext('2d');
+  y.drawImage(t, (t.width - w) / 2, (t.height - h) / 2, w, h, 0, 0, w, h);
+  if (gray) {
+    const d = y.getImageData(0, 0, w, h), p = d.data;
+    for (let i = 0; i < p.length; i += 4) p[i] = p[i + 1] = p[i + 2] = p[i] * 0.299 + p[i + 1] * 0.587 + p[i + 2] * 0.114;
+    y.putImageData(d, 0, 0);
+  }
+}
+async function save() {
+  if (!img) return say('o', 'Pehle photo chunein');
+  link('o', await toBlob($('c'), 'image/png'), 'edited.png');
+}
+</script>
+<script type="module" src="firebase.js"></script>
+</body>
+</html>

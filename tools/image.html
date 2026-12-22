@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Compress / Resize | Arpana Jan Seva Kendra</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="index.html">&larr; Back</a><h1>Image Compress / Resize</h1></header>
+<main>
+<div class="card"><p>Form ke liye photo / signature chhota karein.</p><label>Photo</label><input type="file" id="f" accept="image/*">
+<div class="row"><div><label>Width px (khali = same)</label><input id="wd" type="number" min="1"></div><div><label>Max size KB</label><input id="kb" type="number" min="5" value="50"></div></div>
+<button onclick="go()">Chhota karein</button><div class="out" id="o"></div></div>
+</main>
+<script src="common.js"></script>
+<script>
+async function go() {
+  try {
+    say('o', 'Ban raha hai...');
+    const im = await loadImage($('f').files[0]);
+    const max = (+$('kb').value || 50) * 1024;
+    let width = +$('wd').value || im.width, q = 0.92, blob;
+    const c = document.createElement('canvas');
+    for (let i = 0; i < 40; i++) {
+      c.width = Math.max(1, Math.round(width));
+      c.height = Math.max(1, Math.round(width * im.height / im.width));
+      const x = c.getContext('2d');
+      x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+      x.drawImage(im, 0, 0, c.width, c.height);
+      blob = await toBlob(c, 'image/jpeg', q);
+      if (blob.size <= max) break;
+      if (q > 0.5) q -= 0.1; else width *= 0.85;
+    }
+    link('o', blob, 'photo.jpg', c.width + ' x ' + c.height + ' px, ' + (blob.size / 1024).toFixed(1) + ' KB' + (blob.size > max ? ' (itna chhota nahi ho paya)' : ''));
+  } catch (e) { say('o', e.message); }
+}
+</script>
+<script type="module" src="firebase.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator | Arpana Jan Seva Kendra</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="index.html">&larr; Back</a><h1>Calculator</h1></header>
+<main>
+<div class="card"><h2>Hisab</h2><input id="ex" placeholder="jaise 250*4+10%" autocomplete="off"><button onclick="calc()">=</button><div class="out" id="o1"></div></div>
+<div class="card"><h2>Umar (Age)</h2><div class="row"><div><label>Janm tithi</label><input type="date" id="dob"></div><div><label>Kis tarikh tak</label><input type="date" id="on"></div></div><button onclick="age()">Nikalein</button><div class="out" id="o2"></div></div>
+<div class="card"><h2>Loan EMI</h2><label>Rashi (Rs)</label><input type="number" id="p"><div class="row"><div><label>Byaj % saalana</label><input type="number" id="r"></div><div><label>Mahine</label><input type="number" id="n"></div></div><button onclick="emi()">Nikalein</button><div class="out" id="o3"></div></div>
+</main>
+<script src="common.js"></script>
+<script>
+function calc() {
+  const e = $('ex').value.replace(/×/g, '*').replace(/÷/g, '/').replace(/(\d+(\.\d+)?)%/g, '($1/100)');
+  try {
+    if (!e || !/^[\d+\-*/().\s]+$/.test(e)) throw 0;
+    const v = Function('"use strict";return (' + e + ')')();
+    if (!Number.isFinite(v)) throw 0;
+    say('o1', String(+v.toFixed(8)));
+  } catch { say('o1', 'Hisab sahi se likhein'); }
+}
+$('ex').addEventListener('keydown', e => { if (e.key === 'Enter') calc(); });
+const today = new Date();
+$('on').value = new Date(today - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+function age() {
+  const a = new Date($('dob').value), b = new Date($('on').value);
+  if (isNaN(a) || isNaN(b) || a > b) return say('o2', 'Sahi tarikh chunein');
+  let y = b.getUTCFullYear() - a.getUTCFullYear(), m = b.getUTCMonth() - a.getUTCMonth(), d = b.getUTCDate() - a.getUTCDate();
+  if (d < 0) {
+    m--;
+    const prev = new Date(Date.UTC(b.getUTCFullYear(), b.getUTCMonth(), 0)).getUTCDate();
+    d = b.getUTCDate() + Math.max(prev - a.getUTCDate(), 0);
+  }
+  if (m < 0) { y--; m += 12; }
+  say('o2', y + ' saal, ' + m + ' mahine, ' + d + ' din');
+}
+function emi() {
+  const p = +$('p').value, r = +$('r').value / 1200, n = +$('n').value;
+  if (!(p > 0 && n > 0 && r >= 0)) return say('o3', 'Sahi value bharein');
+  const e = r ? p * r / (1 - Math.pow(1 + r, -n)) : p / n;
+  say('o3', 'EMI: Rs ' + e.toFixed(2) + '\nKul bhugtaan: Rs ' + (e * n).toFixed(2));
+}
+</script>
+<script type="module" src="firebase.js"></script>
+</body>
+</html>

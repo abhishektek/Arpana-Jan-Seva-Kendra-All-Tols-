@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Code Maker | Arpana Jan Seva Kendra</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="index.html">&larr; Back</a><h1>QR Code Maker</h1></header>
+<main>
+<div class="card"><label>Link / text / UPI</label><textarea id="t" rows="4"></textarea><button onclick="make()">QR banayein</button><div class="out" id="o"></div></div>
+</main>
+<script src="lib/qrcode.js"></script>
+<script src="common.js"></script>
+<script>
+async function make() {
+  const text = $('t').value.trim();
+  if (!text) return say('o', 'Pehle kuch likhein');
+  const bytes = unescape(encodeURIComponent(text));
+  let qr;
+  for (let v = 1; v <= 40 && !qr; v++) {
+    try { const q = new QRCodeModel(v, QRLevel.M); q.addData(bytes); q.make(); qr = q; } catch (e) {}
+  }
+  if (!qr) return say('o', 'Text bahut lamba hai');
+  const n = qr.getModuleCount(), s = Math.max(4, Math.floor(600 / (n + 8)));
+  const c = document.createElement('canvas'); c.width = c.height = (n + 8) * s;
+  const x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = '#000';
+  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (qr.isDark(r, k)) x.fillRect((k + 4) * s, (r + 4) * s, s, s);
+  link('o', await toBlob(c, 'image/png'), 'qr.png');
+  $('o').prepend(c);
+}
+</script>
+<script type="module" src="firebase.js"></script>
+</body>
+</html>
