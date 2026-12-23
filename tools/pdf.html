@@ -9,7 +9,7 @@
 <body>
 <header><a href="index.html">&larr; Back</a><h1>PDF Tools</h1></header>
 <main>
-<div class="card"><h2>Photo se PDF</h2><input type="file" id="imgs" accept="image/*" multiple><button onclick="run('o1',toPdf)">PDF banayein</button><div class="out" id="o1"></div></div>
+<div class="card"><h2>Photo se PDF</h2><p><a href="img-to-pdf.html">Naya IMG to PDF converter kholein &rarr;</a></p><input type="file" id="imgs" accept="image/*" multiple><button onclick="run('o1',toPdf)">PDF banayein</button><div class="out" id="o1"></div></div>
 <div class="card"><h2>PDF jodein (Merge)</h2><input type="file" id="pdfs" accept="application/pdf" multiple><button onclick="run('o2',merge)">Jodein</button><div class="out" id="o2"></div></div>
 <div class="card"><h2>Page nikalein</h2><input type="file" id="one" accept="application/pdf"><label>Page number (jaise 1,3,5-7)</label><input id="range" inputmode="text"><button onclick="run('o3',extract)">Nikalein</button><div class="out" id="o3"></div></div>
 </main>
