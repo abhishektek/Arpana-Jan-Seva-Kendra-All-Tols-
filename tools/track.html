@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Application Status | Arpana Jan Seva Kendra</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#eaf1ff;color:#0b1b4d}
+header{background:linear-gradient(100deg,#062a8f,#0a6cf0);color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header h1{font-size:18px}header a,header button{color:#fff;background:#ffffff2e;border:0;border-radius:30px;padding:8px 14px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+main{max-width:900px;margin:0 auto;padding:14px}
+.box{background:#fff;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 4px 14px #0b3b9a17}
+h2{font-size:17px;margin-bottom:8px}label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #c5d2ee;border-radius:12px;font:inherit;font-size:16px;background:#fff}
+button.b{background:#0650d8;color:#fff;border:0;border-radius:30px;padding:11px 20px;font:inherit;font-weight:800;cursor:pointer;margin:12px 8px 0 0}
+button.b.alt{background:#e3ebfb;color:#0b1b4d}button.b.red{background:#dc2626}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px}.tabs button{border:0;background:#fff;border-radius:30px;padding:11px 18px;font:inherit;font-weight:800;white-space:nowrap;cursor:pointer;color:#0b1b4d}.tabs button.on{background:#0650d8;color:#fff}
+.item{display:flex;align-items:center;gap:10px;border-top:1px solid #e5ebf7;padding:10px 0;flex-wrap:wrap}.item .t{flex:1;min-width:140px;overflow-wrap:anywhere}.item small{display:block;color:#55618c}.item img{width:48px;height:48px;object-fit:cover;border-radius:10px}.item button.b{margin:0;padding:8px 14px;font-size:13px}
+.msg{font-weight:700;margin-top:10px;overflow-wrap:anywhere}pre{background:#0b1b4d;color:#dbe8ff;padding:12px;border-radius:12px;overflow:auto;font-size:12px;margin-top:8px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>Application Status</h1><a href="arpana-jan-seva-kendra.html">&larr; Home</a></header>
+<main><div class="box"><form id="f"><label for="id">Tracking ID (kendra se mili)</label><input id="id" required autocomplete="off"><button class="b">Status dekhein</button></form><div class="msg" id="o" role="status"></div></div></main>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getFirestore, collection, doc, getDoc, getDocs, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyAEuA1NYBTJSDzPgBG4aUfTjdBDFqopPic",
+  authDomain: "arpana-tols.firebaseapp.com",
+  projectId: "arpana-tols",
+  storageBucket: "arpana-tols.firebasestorage.app",
+  messagingSenderId: "779141603465",
+  appId: "1:779141603465:web:ee181559fe9ff15c39e658",
+  measurementId: "G-HNWZPYGLQ3"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const $ = i => document.getElementById(i);
+$('f').onsubmit = async e => {
+  e.preventDefault();
+  const id = $('id').value.trim().toUpperCase();
+  if (!/^AJ[A-Z0-9]{8}$/.test(id)) return void ($('o').textContent = 'Sahi Tracking ID likhein');
+  $('o').textContent = 'Dhoondh rahe hain...';
+  try {
+    const d = await getDoc(doc(db, 'track', id));
+    if (!d.exists()) return void ($('o').textContent = 'Is ID ka koi application nahi mila');
+    const x = d.data();
+    $('o').style.whiteSpace = 'pre-line';
+    $('o').textContent = `Naam: ${x.name}\nSeva: ${x.service}\nStatus: ${x.status}\n${x.note ? 'Note: ' + x.note + '\n' : ''}Update: ${x.updated}`;
+  } catch { $('o').textContent = 'Abhi status nahi dekh paaye. Thodi der baad try karein.'; }
+};
+const q = new URLSearchParams(location.search).get('id');
+if (q) { $('id').value = q; $('f').requestSubmit(); }
+</script>
+</body>
+</html>
