@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="admin.webmanifest">
+<meta name="theme-color" content="#062a8f">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0">
+<title>Admin Panel | Arpana Jan Seva Kendra</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#eaf1ff;color:#0b1b4d}
+header{background:linear-gradient(100deg,#062a8f,#0a6cf0);color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header h1{font-size:18px}header a,header button{color:#fff;background:#ffffff2e;border:0;border-radius:30px;padding:8px 14px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+main{max-width:900px;margin:0 auto;padding:14px}
+.box{background:#fff;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 4px 14px #0b3b9a17}
+h2{font-size:17px;margin-bottom:8px}label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #c5d2ee;border-radius:12px;font:inherit;font-size:16px;background:#fff}
+button.b{background:#0650d8;color:#fff;border:0;border-radius:30px;padding:11px 20px;font:inherit;font-weight:800;cursor:pointer;margin:12px 8px 0 0}
+button.b.alt{background:#e3ebfb;color:#0b1b4d}button.b.red{background:#dc2626}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px}.tabs button{border:0;background:#fff;border-radius:30px;padding:11px 18px;font:inherit;font-weight:800;white-space:nowrap;cursor:pointer;color:#0b1b4d}.tabs button.on{background:#0650d8;color:#fff}
+.item{display:flex;align-items:center;gap:10px;border-top:1px solid #e5ebf7;padding:10px 0;flex-wrap:wrap}.item .t{flex:1;min-width:140px;overflow-wrap:anywhere}.item small{display:block;color:#55618c}.item img{width:48px;height:48px;object-fit:cover;border-radius:10px}.item button.b{margin:0;padding:8px 14px;font-size:13px}
+.msg{font-weight:700;margin-top:10px;overflow-wrap:anywhere}pre{background:#0b1b4d;color:#dbe8ff;padding:12px;border-radius:12px;overflow:auto;font-size:12px;margin-top:8px}
+[hidden]{display:none!important}
+.ms{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;line-height:1;width:1em;overflow:hidden;white-space:nowrap;display:inline-block;flex-shrink:0}
+body{padding-bottom:90px}
+.tabs{position:fixed;left:0;right:0;bottom:0;margin:0;background:#fff;box-shadow:0 -4px 16px #0b3b9a22;gap:0;z-index:9;padding:6px}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;padding:7px 2px;border-radius:14px;min-width:0}.tabs .ms{font-size:22px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.stats div{color:#fff;border-radius:16px;padding:12px;font-size:12px;font-weight:700;background:linear-gradient(135deg,#0650d8,#0a9cf0)}.stats b{display:block;font-size:26px}
+.chk{display:flex;align-items:center;gap:8px}.chk input{width:20px;height:20px}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pick button{width:40px;height:40px;border-radius:12px;border:1px solid #c5d2ee;background:#fff;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#0b1b4d}
+#prev{display:flex;align-items:center;gap:14px;border:1px solid #c5d2ee;border-radius:18px;padding:14px;margin-top:8px}
+.ico{width:58px;height:58px;border-radius:16px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0;overflow:hidden}.ico img{width:100%;height:100%;object-fit:cover}
+.item .ico{width:44px;height:44px;font-size:24px;border-radius:12px}
+textarea{font-family:monospace;font-size:13px}input[type=color]{height:46px;padding:4px}
+</style>
+</head>
+<body>
+<header><h1>Arpana Admin Panel</h1><span><a href="arpana-jan-seva-kendra.html">Website</a> <button id="logout" hidden>Logout</button></span></header>
+<main>
+<form class="box" id="login"><h2>Admin Login</h2><label for="em">Email</label><input id="em" type="email" required autocomplete="username"><label for="pw">Password</label><input id="pw" type="password" required autocomplete="current-password"><button class="b">Login</button><div class="msg" id="lm"></div></form>
+<div id="panel" hidden>
+<div class="stats"><div><b id="n1">0</b>Tools</div><div><b id="n2">0</b>Services jodi</div><div><b id="n3">0</b>Applications</div></div>
+<nav class="tabs"><button data-t="tool" class="on"><span class="ms">construction</span>Tools</button><button data-t="service"><span class="ms">business_center</span>Services</button><button data-t="track"><span class="ms">local_shipping</span>Tracking</button><button data-t="set"><span class="ms">language</span>Website</button><button data-t="setup"><span class="ms">settings</span>Setup</button></nav>
+<div class="msg" id="m" role="status"></div>
+<section id="cards">
+<div class="box" id="imp" hidden><h2>Pehle se bane tools</h2><p>Website khali hai? 8 ready tools ek click me card bana kar jodein. Baad me edit ya delete kar sakte hain.</p><button class="b" type="button" id="impb">8 ready tools jodein</button></div>
+<form class="box" id="cf"><h2 id="ch">Naya card jodein</h2><label for="title">Naam</label><input id="title" required maxlength="60"><label for="desc">Chhoti jaankari</label><input id="desc" maxlength="120">
+<div id="extra"><label for="category">Category (jaise PDF, Image)</label><input id="category" maxlength="30">
+<label for="icon">Material icon ka naam</label><input id="icon" placeholder="jaise picture_as_pdf" autocapitalize="off"><div class="pick" id="pick"></div>
+<label for="color">Colour</label><input id="color" type="color" value="#0650d8"><label class="chk"><input type="checkbox" id="auto" checked>Colour apne aap chune</label>
+<label for="pic">Photo (icon ki jagah, zaroori nahi)</label><input id="pic" type="file" accept="image/*">
+<label for="url">Link (https://... ya tools/pdf.html)</label><input id="url">
+<div id="codebox"><label for="code">Ya apne tool ka chhota HTML code (link ki jagah)</label><textarea id="code" rows="5" maxlength="200000" placeholder="<h2>Mera tool</h2>"></textarea></div>
+<label class="chk"><input type="checkbox" id="trending">Trending Tools me dikhayein</label><label class="chk"><input type="checkbox" id="popular">Popular Tools me dikhayein</label>
+<label>Aisa dikhega</label><div id="prev"></div></div>
+<label class="chk"><input type="checkbox" id="hide">Website par chhupayein</label><button class="b">Save</button><button class="b alt" type="reset">Cancel</button></form>
+<div class="box" id="cl"></div></section>
+<section id="track" hidden>
+<form class="box" id="tf"><h2 id="th">Naya application</h2><label for="tn">Customer ka naam</label><input id="tn" required maxlength="60"><label for="ts">Seva</label><input id="ts" required maxlength="60"><label for="tst">Status</label><select id="tst"><option>Jama hua</option><option>Process me hai</option><option>Document chahiye</option><option>Ban gaya</option><option>Reject hua</option></select><label for="tno">Note (Aadhaar / PAN number na likhein)</label><input id="tno" maxlength="150"><button class="b">Save</button><button class="b alt" type="reset">Cancel</button></form>
+<div class="box" id="tl"></div></section>
+<section id="set" hidden><form class="box" id="sf"><h2>Website ki jaankari</h2><label for="name">Kendra ka naam</label><input id="name"><label for="tagline">Tagline</label><input id="tagline"><label for="phone">Mobile (10 ank)</label><input id="phone" inputmode="numeric" pattern="[0-9]{10}"><label for="news">Latest Update (All Tools page)</label><input id="news"><button class="b">Save</button></form></section>
+<section id="setup" hidden><div class="box"><h2>Firestore Rules</h2><p>Ise Firebase Console &rarr; Firestore Database &rarr; Rules me paste karke Publish karein.</p><pre id="rules"></pre><button class="b" id="copy" type="button">Copy</button></div></section>
+</div></main>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getFirestore, collection, doc, getDoc, getDocs, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyAEuA1NYBTJSDzPgBG4aUfTjdBDFqopPic",
+  authDomain: "arpana-tols.firebaseapp.com",
+  projectId: "arpana-tols",
+  storageBucket: "arpana-tols.firebasestorage.app",
+  messagingSenderId: "779141603465",
+  appId: "1:779141603465:web:ee181559fe9ff15c39e658",
+  measurementId: "G-HNWZPYGLQ3"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const safeUrl = u => /^(https?:\/\/|tel:|[\w.\/-]+\.html)/i.test(u || '') ? u : '';
+const safeImg = s => /^data:image\/jpeg;base64,/.test(s || '') ? s : '';
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const auth = getAuth(app);
+const $ = i => document.getElementById(i);
+const BUILTIN = {
+  tool: [],
+  service: [['pan', 'PAN Card'], ['voter', 'Voter ID'], ['caste', 'Jati Praman Patra'], ['residence', 'Niwas Praman Patra'], ['income', 'Aay Praman Patra'], ['forms', 'Job / Admission Form']]
+};
+let tab = 'tool', cards = {}, editing = null, image = '', tracking = null;
+const PALETTE = ['#ef1d26', '#12b347', '#8b1cf0', '#ff7a0f', '#08a9b8', '#3b30d8', '#e11d74', '#0650d8'];
+const colorOf = c => /^#[0-9a-f]{6}$/i.test(c.color || '') ? c.color : PALETTE[[...(c.title || '')].reduce((n, ch) => n + ch.charCodeAt(0), 0) % PALETTE.length];
+const iconName = c => /^[a-z0-9_]+$/.test(c.icon || '') ? c.icon : 'widgets';
+const ICONS = ['picture_as_pdf', 'image', 'compress', 'crop', 'calculate', 'text_fields', 'qr_code_2', 'sync_alt', 'photo_camera', 'badge', 'description', 'print', 'school', 'currency_rupee', 'how_to_vote', 'credit_card', 'home_work', 'download', 'keyboard', 'link'];
+const READY = [
+  ['pdf', 'PDF Tools', 'Merge aur page nikalein', 'PDF', 'picture_as_pdf', '#ef1d26'],
+  ['imgpdf', 'Image to PDF', 'Photo se PDF banayein', 'PDF', 'image', '#e11d74', 'img-to-pdf'],
+  ['image', 'Image Compress / Resize', 'Photo aur signature ka size ghatayein', 'Image', 'compress', '#12b347'],
+  ['calculator', 'Calculator', 'Hisab, Umar aur EMI', 'Calculator', 'calculate', '#8b1cf0'],
+  ['text', 'Text Tools', 'Case badlein, shabd ginein', 'Text', 'text_fields', '#ff7a0f'],
+  ['qr', 'QR Code Maker', 'Link, text ya UPI ka QR', 'QR', 'qr_code_2', '#08a9b8'],
+  ['converter', 'Converters', 'Lambai, Vajan, Zameen, File size', 'Converter', 'sync_alt', '#3b30d8'],
+  ['edit', 'Image Edit', 'Crop, ghumayein, Black & White', 'Image', 'crop', '#16a34a']
+];
+function iconBox(c) {
+  const box = el('span', { className: 'ico' });
+  if (safeImg(c.image)) box.append(el('img', { src: c.image, alt: '' }));
+  else { box.style.background = colorOf(c); box.append(el('span', { className: 'ms', textContent: iconName(c) })); }
+  return box;
+}
+function preview() {
+  const c = { title: $('title').value || 'Card ka naam', desc: $('desc').value || 'Chhoti jaankari', icon: $('icon').value.trim(), color: $('auto').checked ? '' : $('color').value, image };
+  $('prev').replaceChildren(iconBox(c), el('div', {}, el('b', { textContent: c.title }), el('small', { textContent: ' ' + c.desc })));
+}
+$('pick').append(...ICONS.map(n => el('button', { type: 'button', title: n, onclick: () => { $('icon').value = n; preview(); } }, el('span', { className: 'ms', textContent: n }))));
+$('cf').addEventListener('input', preview);
+$('impb').onclick = () => run(async () => {
+  let order = Date.now();
+  for (const [id, title, desc, category, icon, color, file] of READY)
+    await setDoc(doc(db, 'cards', id), { type: 'tool', builtin: false, title, desc, category, icon, color, url: 'tools/' + (file || id) + '.html', image: '', code: '', hidden: false, trending: ['pdf', 'image', 'qr'].includes(id), popular: ['calculator', 'text', 'edit'].includes(id), order: order++ });
+  await loadCards();
+}, 'Tools jud gaye');
+function stats() {
+  const all = Object.values(cards);
+  $('n1').textContent = all.filter(c => c.type === 'tool' && !c.builtin).length;
+  $('n2').textContent = all.filter(c => c.type === 'service' && !c.builtin).length;
+}
+const say = t => $('m').textContent = t;
+async function run(fn, done) {
+  say('Ho raha hai...');
+  try { await fn(); say(done || ''); }
+  catch (e) { say(e.code === 'permission-denied' ? 'Permission nahi hai. Setup tab se Rules publish karein.' : 'Error: ' + e.message); }
+}
+const btn = (text, cls, fn) => el('button', { type: 'button', className: 'b ' + cls, textContent: text, onclick: fn });
+
+async function loadCards() {
+  cards = {};
+  (await getDocs(collection(db, 'cards'))).forEach(d => cards[d.id] = d.data());
+  drawCards();
+}
+function drawCards() {
+  const list = BUILTIN[tab].map(([id, title]) => ({ id, type: tab, builtin: true, ...cards[id], title: cards[id]?.title || title }))
+    .concat(Object.entries(cards).filter(([, c]) => c.type === tab && !c.builtin).map(([id, c]) => ({ id, ...c })));
+  stats();
+  $('imp').hidden = tab !== 'tool' || list.length > 0;
+  $('codebox').hidden = tab !== 'tool';
+  $('cl').replaceChildren(el('h2', { textContent: (tab === 'tool' ? 'Sabhi Tools (' : 'Sabhi Services (') + list.length + ')' }));
+  for (const c of list) {
+    const row = el('div', { className: 'item' });
+    row.append(iconBox(c));
+    row.append(el('div', { className: 't' }, el('b', { textContent: c.title }), el('small', { textContent: (c.builtin ? 'Pehle se bana' : 'Aapka joda') + (c.hidden ? ' • Chhupa hua' : '') })), btn('Edit', '', () => edit(c)));
+    if (!c.builtin) row.append(btn('Delete', 'red', () => { if (confirm(c.title + ' delete karein?')) run(async () => { await deleteDoc(doc(db, 'cards', c.id)); $('cf').reset(); await loadCards(); }, 'Delete ho gaya'); }));
+    $('cl').append(row);
+  }
+}
+function edit(c) {
+  $('cf').reset();
+  editing = c; image = c.image || '';
+  $('ch').textContent = 'Edit: ' + c.title;
+  $('title').value = c.title; $('desc').value = c.desc || ''; $('url').value = c.url || ''; $('hide').checked = !!c.hidden;
+  for (const k of ['category', 'icon', 'code']) $(k).value = c[k] || '';
+  $('auto').checked = !c.color; if (c.color) $('color').value = c.color;
+  $('trending').checked = !!c.trending; $('popular').checked = !!c.popular;
+  $('extra').hidden = !!c.builtin; preview();
+  $('cf').scrollIntoView({ behavior: 'smooth' });
+}
+$('cf').onreset = () => { editing = null; image = ''; $('ch').textContent = 'Naya card jodein'; $('extra').hidden = false; setTimeout(preview); };
+$('pic').onchange = async () => {
+  const f = $('pic').files[0];
+  if (!f) return;
+  try {
+    const im = new Image(); im.src = URL.createObjectURL(f); await im.decode();
+    const s = Math.min(1, 400 / Math.max(im.width, im.height));
+    const c = el('canvas', { width: Math.round(im.width * s), height: Math.round(im.height * s) });
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+    image = c.toDataURL('image/jpeg', 0.75);
+    preview(); say('Photo lag gayi, ab Save karein');
+  } catch { say('Ye photo nahi khul rahi'); }
+};
+$('cf').onsubmit = e => {
+  e.preventDefault();
+  const url = $('url').value.trim();
+  if (url && !safeUrl(url)) return say('Link https:// se shuru karein ya .html page ka naam dein');
+  const id = editing ? editing.id : 'c' + Date.now();
+  const data = { type: tab, builtin: !!editing?.builtin, title: $('title').value.trim(), desc: $('desc').value.trim(), url, image, category: $('category').value.trim(), icon: $('icon').value.trim(), color: $('auto').checked ? '' : $('color').value, code: tab === 'tool' ? $('code').value.trim() : '', trending: $('trending').checked, popular: $('popular').checked, hidden: $('hide').checked, order: editing?.order || Date.now() };
+  run(async () => { await setDoc(doc(db, 'cards', id), data); $('cf').reset(); await loadCards(); }, 'Save ho gaya');
+};
+
+const newId = () => 'AJ' + Array.from(crypto.getRandomValues(new Uint8Array(8)), n => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[n % 32]).join('');
+async function loadTrack() {
+  const list = [];
+  (await getDocs(collection(db, 'track'))).forEach(d => list.push({ id: d.id, ...d.data() }));
+  list.sort((a, b) => b.created - a.created);
+  $('n3').textContent = list.length;
+  $('tl').replaceChildren(el('h2', { textContent: 'Applications (' + list.length + ')' }));
+  for (const x of list) {
+    const msg = `Namaste ${x.name}, aapki ${x.service} ki Tracking ID: ${x.id}. Status: ${x.status}`;
+    $('tl').append(el('div', { className: 'item' },
+      el('div', { className: 't' }, el('b', { textContent: x.name + ' • ' + x.service }), el('small', { textContent: x.id + ' • ' + x.status + ' • ' + x.updated })),
+      btn('Edit', '', () => { tracking = x; $('th').textContent = 'Edit: ' + x.id; $('tn').value = x.name; $('ts').value = x.service; $('tst').value = x.status; $('tno').value = x.note || ''; $('tf').scrollIntoView({ behavior: 'smooth' }); }),
+      btn('WhatsApp', 'alt', () => window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank')),
+      btn('Delete', 'red', () => { if (confirm(x.id + ' delete karein?')) run(async () => { await deleteDoc(doc(db, 'track', x.id)); $('tf').reset(); await loadTrack(); }, 'Delete ho gaya'); })));
+  }
+}
+$('tf').onreset = () => { tracking = null; $('th').textContent = 'Naya application'; };
+$('tf').onsubmit = e => {
+  e.preventDefault();
+  const id = tracking?.id || newId();
+  const data = { name: $('tn').value.trim(), service: $('ts').value.trim(), status: $('tst').value, note: $('tno').value.trim(), updated: new Date().toLocaleDateString('en-IN'), created: tracking?.created || Date.now() };
+  run(async () => { await setDoc(doc(db, 'track', id), data); $('tf').reset(); await loadTrack(); }, 'Save ho gaya. Tracking ID: ' + id);
+};
+
+async function loadSettings() {
+  const d = await getDoc(doc(db, 'site', 'settings'));
+  if (d.exists()) for (const k of ['name', 'tagline', 'phone', 'news']) $(k).value = d.data()[k] || '';
+}
+$('sf').onsubmit = e => {
+  e.preventDefault();
+  run(() => setDoc(doc(db, 'site', 'settings'), Object.fromEntries(['name', 'tagline', 'phone', 'news'].map(k => [k, $(k).value.trim()]))), 'Save ho gaya');
+};
+
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  const t = b.dataset.t;
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  const isCards = t === 'tool' || t === 'service';
+  $('cards').hidden = !isCards; $('track').hidden = t !== 'track'; $('set').hidden = t !== 'set'; $('setup').hidden = t !== 'setup';
+  say('');
+  if (isCards) { tab = t; $('cf').reset(); drawCards(); }
+});
+$('copy').onclick = () => navigator.clipboard.writeText($('rules').textContent).then(() => say('Copy ho gaya'), () => say('Text select karke copy karein'));
+$('login').onsubmit = async e => {
+  e.preventDefault();
+  $('lm').textContent = 'Login ho raha hai...';
+  try { await signInWithEmailAndPassword(auth, $('em').value.trim(), $('pw').value); $('lm').textContent = ''; $('pw').value = ''; }
+  catch (err) { $('lm').textContent = 'Login nahi hua: ' + (err.code || err.message); }
+};
+$('logout').onclick = () => signOut(auth);
+onAuthStateChanged(auth, user => {
+  $('login').hidden = !!user; $('panel').hidden = $('logout').hidden = !user;
+  if (!user) return;
+  $('rules').textContent = `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function admin() { return request.auth != null && request.auth.uid == '${user.uid}'; }
+    match /cards/{id} { allow read: if true; allow write: if admin(); }
+    match /site/{id}  { allow read: if true; allow write: if admin(); }
+    match /track/{id} { allow get: if true; allow list, write: if admin(); }
+  }
+}`;
+  drawCards(); preview();
+  run(async () => { await loadCards(); await loadTrack(); await loadSettings(); });
+});
+</script>
+</body>
+</html>
