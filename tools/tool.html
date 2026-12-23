@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tool | Arpana Jan Seva Kendra</title>
+<style>*{box-sizing:border-box;margin:0}body{font-family:system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh}header{display:flex;gap:12px;align-items:center;background:#0650d8;color:#fff;padding:12px}header a{color:#fff;font-weight:800;text-decoration:none}h1{font-size:17px}iframe{flex:1;border:0;width:100%}</style>
+</head>
+<body>
+<header><a href="index.html">&larr; Back</a><h1 id="t">Load ho raha hai...</h1></header>
+<iframe id="f" sandbox="allow-scripts allow-downloads allow-forms allow-modals" title="Tool"></iframe>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getFirestore, collection, doc, getDoc, getDocs } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyAEuA1NYBTJSDzPgBG4aUfTjdBDFqopPic",
+  authDomain: "arpana-tols.firebaseapp.com",
+  projectId: "arpana-tols",
+  storageBucket: "arpana-tols.firebasestorage.app",
+  messagingSenderId: "779141603465",
+  appId: "1:779141603465:web:ee181559fe9ff15c39e658",
+  measurementId: "G-HNWZPYGLQ3"
+};
+const db = getFirestore(initializeApp(firebaseConfig));
+const id = new URLSearchParams(location.search).get('id') || '';
+const t = document.getElementById('t');
+try {
+  const d = /^\w+$/.test(id) ? await getDoc(doc(db, 'cards', id)) : null;
+  if (!d?.exists() || d.data().hidden || !d.data().code) t.textContent = 'Tool nahi mila';
+  else { t.textContent = d.data().title; document.title = d.data().title + ' | Arpana Jan Seva Kendra'; document.getElementById('f').srcdoc = d.data().code; }
+} catch { t.textContent = 'Tool load nahi hua'; }
+</script>
+</body>
+</html>
