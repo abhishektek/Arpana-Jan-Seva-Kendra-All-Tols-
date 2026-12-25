@@ -8,38 +8,274 @@
 <link rel="canonical" href="https://abhishektek.github.io/Arpana-Jan-Seva-Kendra-All-Tols-/tools/image.html">
 <meta property="og:title" content="Photo aur Signature Compress KB me Free | Arpana">
 <meta property="og:description" content="Form ke liye photo aur signature ka size KB me ghatayein.">
-<link rel="stylesheet" href="style.css">
+<style>
+:root{--b:#3f37e0;--g:#0f8a68;--ink:#171a35}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#f4f5fd;color:var(--ink)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0}a{color:inherit;text-decoration:none}
+header{display:flex;align-items:center;gap:24px;padding:14px 22px;background:linear-gradient(100deg,#2a22b8,#5a4ff0);color:#fff}
+.logo{font-weight:900;font-size:20px;white-space:nowrap}header nav{display:flex;gap:22px;font-weight:700;font-size:14px;margin-left:auto}
+.back{background:#ffffff2e;border-radius:30px;padding:8px 16px;font-weight:800;white-space:nowrap}
+main{max-width:920px;margin:0 auto;padding:22px 14px 40px}
+h1{text-align:center;font-size:clamp(25px,4.5vw,36px);font-weight:900}.sub{text-align:center;color:#55597a;margin-top:6px}
+.card{background:#fff;border-radius:20px;box-shadow:0 6px 24px #2a22b814;padding:18px;margin-top:20px}
+#drop{border:2px dashed #8d86f0;border-radius:16px;padding:30px 12px;text-align:center}#drop.over{background:#eceafe}
+.sel{background:var(--g);color:#fff;font-weight:800;font-size:19px;border-radius:10px;padding:15px 38px;margin:12px 0 8px}
+#drop small{display:block;color:#666a88}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:16px}
+.it{position:relative;border:1px solid #e1e2f3;border-radius:14px;padding:10px;text-align:center;font-size:13px}
+.it img{width:100%;height:150px;object-fit:contain;background:#f6f7fc;border-radius:8px}
+.it b{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-top:6px}.it span{color:#666a88;display:block}
+.it .x{position:absolute;top:4px;right:4px;width:32px;height:32px;border-radius:50%;background:#fff;box-shadow:0 2px 8px #0003;font-weight:900}
+.pill{background:#e9e8fd;color:var(--b);border-radius:30px;padding:8px 14px;font-weight:800;font-size:13px}
+.it .pill{margin-top:8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.size{margin-top:18px}.size label{font-weight:800}
+.size input,.size select,.f{border:1px solid #c9cbe8;border-radius:10px;padding:12px;font-size:16px;background:#fff}.size input{width:120px}
+.main{background:var(--b);color:#fff;font-weight:800;border-radius:10px;padding:14px 30px}.main:disabled{opacity:.6}
+.pill.on{background:var(--b);color:#fff}
+#status{text-align:center;font-weight:700;margin-top:10px;color:#b91c1c}#status:empty{display:none}
+.res{display:flex;gap:16px;align-items:center;border-top:1px solid #e8e9f6;padding:14px 0;flex-wrap:wrap}
+.res img{width:96px;height:96px;object-fit:contain;background:#f6f7fc;border-radius:10px}
+.res .info{flex:1;min-width:190px}.res big{font-size:26px;font-weight:900}.res s{color:#8b8fab;margin-left:8px}.res small{display:block;color:#666a88}
+.name{display:flex;align-items:center;gap:4px;margin-top:6px}.name input{flex:1;min-width:0}
+.note{text-align:center;color:#666a88;font-size:13px;margin-top:14px}
+dialog{border:0;border-radius:18px;padding:16px;width:min(560px,96vw);max-height:96dvh;margin:auto;color:var(--ink)}dialog::backdrop{background:#000a}
+#area{position:relative;margin:12px auto;width:fit-content;touch-action:none;user-select:none;line-height:0}
+#cv{max-width:100%;max-height:48dvh}
+#box{position:absolute;border:2px solid #fff;box-shadow:0 0 0 2000px #0008;cursor:move}
+#area .clip{position:absolute;inset:0;overflow:hidden}
+#handle{position:absolute;right:-14px;bottom:-14px;width:30px;height:30px;border-radius:50%;background:var(--b);border:3px solid #fff;cursor:nwse-resize}
+.dims{margin-top:12px}.dims .f{width:100px}
+@media(max-width:600px){header{padding:12px;gap:10px}header nav{display:none}.back{margin-left:auto}.logo{font-size:17px}
+.card{padding:12px}#list{grid-template-columns:repeat(2,minmax(0,1fr))}.it img{height:120px}.size .main{width:100%}}
+</style>
 </head>
 <body>
-<header><a href="index.html">&larr; Back</a><h1>Image Compress / Resize</h1></header>
+<header><a class="logo" href="../arpana-jan-seva-kendra.html">Arpana Image Tool</a><nav><a href="img-to-pdf.html">Image to PDF</a><a href="edit.html">Image Edit</a><a href="index.html">All Tools</a></nav><a class="back" href="index.html">&larr; Tools</a></header>
 <main>
-<div class="card"><p>Form ke liye photo / signature chhota karein.</p><label>Photo</label><input type="file" id="f" accept="image/*">
-<div class="row"><div><label>Width px (khali = same)</label><input id="wd" type="number" min="1"></div><div><label>Max size KB</label><input id="kb" type="number" min="5" value="50"></div></div>
-<button onclick="go()">Chhota karein</button><div class="out" id="o"></div></div>
+<h1>Image ka Size KB me Kam Karein</h1>
+<p class="sub">20KB, 50KB, 100KB, 200KB ya apni marzi ka size. Sarkari form ke liye.</p>
+<section class="card" id="work">
+<div id="drop"><p>Photo chunein ya yahan drag karke chhodein</p><button class="sel" type="button" id="pick">Select Images</button><small>JPG, PNG, WebP | Ek saath kai photo | Ctrl+V se paste bhi</small></div>
+<input type="file" id="file" accept="image/*" multiple hidden>
+<div id="list"></div>
+<div class="row size"><label for="size">Size:</label><input id="size" type="number" min="1" value="100" inputmode="decimal"><select id="unit" aria-label="KB ya MB"><option value="1024">KB</option><option value="1048576">MB</option></select><button class="main" type="button" id="go">Reduce Size</button></div>
+<div class="row" id="presets" style="margin-top:12px"></div>
+<div id="status" role="status"></div>
+</section>
+<section class="card" id="done" hidden><div id="results"></div><div class="row"><button class="main" type="button" id="all">Sab Download karein</button><button class="pill" type="button" id="more">Aur photo compress karein</button></div></section>
+<p class="note">Photo aapke device me hi compress hoti hai. Kahin upload nahi hoti.</p>
 </main>
-<script src="common.js"></script>
+<dialog id="dlg">
+<div class="row"><button class="pill" type="button" data-r="free">Free crop</button><button class="pill" type="button" data-r="0.77778">Passport 3.5x4.5</button><button class="pill" type="button" data-r="1">Square</button><button class="pill" type="button" data-r="3">Signature</button><button class="pill" type="button" id="rot">&#8635; Ghumayein</button></div>
+<div id="area"><canvas id="cv"></canvas><div class="clip"><div id="box"></div></div><div id="handle"></div></div>
+<div class="row dims"><b>Resize:</b><input class="f" id="dw" type="number" min="1" placeholder="Width" aria-label="Width"><input class="f" id="dh" type="number" min="1" placeholder="Height" aria-label="Height"><select class="f" id="du" aria-label="Naap"><option value="px">Pixels</option><option value="mm">MM</option><option value="cm">CM</option></select></div>
+<p class="note">Khali chhodein to size apne aap. MM / CM 200 DPI par gine jaate hain.</p>
+<div class="row" style="margin-top:12px"><button class="main" type="button" id="ok">Lagayein</button><button class="pill" type="button" id="cancel">Cancel</button></div>
+</dialog>
 <script>
-async function go() {
-  try {
-    say('o', 'Ban raha hai...');
-    const im = await loadImage($('f').files[0]);
-    const max = (+$('kb').value || 50) * 1024;
-    let width = +$('wd').value || im.width, q = 0.92, blob;
-    const c = document.createElement('canvas');
-    for (let i = 0; i < 40; i++) {
-      c.width = Math.max(1, Math.round(width));
-      c.height = Math.max(1, Math.round(width * im.height / im.width));
-      const x = c.getContext('2d');
-      x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
-      x.drawImage(im, 0, 0, c.width, c.height);
-      blob = await toBlob(c, 'image/jpeg', q);
-      if (blob.size <= max) break;
-      if (q > 0.5) q -= 0.1; else width *= 0.85;
-    }
-    link('o', blob, 'photo.jpg', c.width + ' x ' + c.height + ' px, ' + (blob.size / 1024).toFixed(1) + ' KB' + (blob.size > max ? ' (itna chhota nahi ho paya)' : ''));
-  } catch (e) { say('o', e.message); }
+const $ = i => document.getElementById(i);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const kb = n => n >= 1048576 ? (n / 1048576).toFixed(2) + ' MB' : (n / 1024).toFixed(1) + ' KB';
+let items = [], results = [], busy = false;
+
+async function add(files) {
+  if (busy) return;
+  const bad = [];
+  for (const f of files) {
+    try {
+      const url = URL.createObjectURL(f), img = new Image();
+      img.src = url; await img.decode();
+      items.push({ f, url, img, rot: 0, crop: null, dw: '', dh: '', du: 'px' });
+    } catch { bad.push(f.name); }
+  }
+  $('status').textContent = bad.length ? 'Ye photo nahi khuli: ' + bad.join(', ') : '';
+  $('done').hidden = true; draw();
 }
+function draw() {
+  $('drop').style.padding = items.length ? '12px' : '';
+  $('list').replaceChildren(...items.map(x => el('div', { className: 'it' },
+    el('button', { type: 'button', className: 'x', textContent: '✕', title: 'Hatayein', onclick: () => { if (busy) return; items.splice(items.indexOf(x), 1); draw(); $('done').hidden = true; } }),
+    el('img', { src: x.url, alt: '' }),
+    el('b', { textContent: x.f.name }),
+    el('span', { textContent: kb(x.f.size) + ' · ' + x.img.naturalWidth + ' × ' + x.img.naturalHeight + ' px' }),
+    el('button', { type: 'button', className: 'pill' + (x.crop || x.rot || x.dw || x.dh ? ' on' : ''), textContent: '✂ Crop / Resize', onclick: () => { if (!busy) openEdit(x); } }))));
+}
+
+/* ---- rotate, crop, resize ---- */
+function rotated(x, max) {
+  const side = x.rot % 180 !== 0, iw = x.img.naturalWidth, ih = x.img.naturalHeight;
+  const s = max ? Math.min(1, max / Math.max(iw, ih)) : 1;
+  const c = el('canvas', { width: Math.round((side ? ih : iw) * s), height: Math.round((side ? iw : ih) * s) });
+  const g = c.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+  g.translate(c.width / 2, c.height / 2); g.rotate(x.rot * Math.PI / 180); g.drawImage(x.img, -iw * s / 2, -ih * s / 2, iw * s, ih * s);
+  return c;
+}
+let cur, rot = 0, rect, ratio = 0;
+const FULL = () => ({ x: 0, y: 0, w: 1, h: 1 });
+function show() {
+  const c = rotated({ img: cur.img, rot }, 1000), v = $('cv');
+  v.width = c.width; v.height = c.height; v.getContext('2d').drawImage(c, 0, 0);
+  place();
+}
+function place() {
+  const s = $('box').style, h = $('handle').style;
+  s.left = rect.x * 100 + '%'; s.top = rect.y * 100 + '%'; s.width = rect.w * 100 + '%'; s.height = rect.h * 100 + '%';
+  h.left = 'calc(' + (rect.x + rect.w) * 100 + '% - 16px)'; h.top = 'calc(' + (rect.y + rect.h) * 100 + '% - 16px)'; h.right = h.bottom = 'auto';
+}
+function setRatio(r) {
+  ratio = r;
+  if (!r) rect = FULL();
+  else {
+    const W = $('cv').width, H = $('cv').height;
+    const w = Math.min(1, H * r / W), h = w * W / r / H;
+    rect = { x: (1 - w) / 2, y: (1 - h) / 2, w, h };
+  }
+  document.querySelectorAll('[data-r]').forEach(b => b.classList.toggle('on', (+b.dataset.r || 0) === r));
+  place();
+}
+function openEdit(x) {
+  cur = x; rot = x.rot; ratio = 0; rect = x.crop ? { ...x.crop } : FULL();
+  $('dw').value = x.dw; $('dh').value = x.dh; $('du').value = x.du;
+  document.querySelectorAll('[data-r]').forEach(b => b.classList.remove('on'));
+  $('dlg').showModal(); show();
+}
+function drag(e, resize) {
+  e.preventDefault(); e.stopPropagation();
+  const t = e.currentTarget, a = $('cv').getBoundingClientRect(), start = { ...rect }, px = e.clientX, py = e.clientY;
+  t.setPointerCapture(e.pointerId);
+  t.onpointermove = ev => {
+    const dx = (ev.clientX - px) / a.width, dy = (ev.clientY - py) / a.height;
+    if (!resize) {
+      rect.x = Math.min(1 - start.w, Math.max(0, start.x + dx));
+      rect.y = Math.min(1 - start.h, Math.max(0, start.y + dy));
+    } else {
+      let w = Math.min(1 - start.x, Math.max(0.05, start.w + dx)), h = Math.min(1 - start.y, Math.max(0.05, start.h + dy));
+      if (ratio) {
+        h = w * a.width / ratio / a.height;
+        if (h > 1 - start.y) { h = 1 - start.y; w = h * a.height * ratio / a.width; }
+      }
+      rect.w = w; rect.h = h;
+    }
+    place();
+  };
+  t.onpointerup = t.onpointercancel = () => t.onpointermove = null;
+}
+$('box').onpointerdown = e => drag(e, false);
+$('handle').onpointerdown = e => drag(e, true);
+document.querySelectorAll('[data-r]').forEach(b => b.onclick = () => setRatio(+b.dataset.r || 0));
+$('rot').onclick = () => { rot = (rot + 90) % 360; show(); setRatio(ratio); };
+$('ok').onclick = () => {
+  cur.rot = rot; cur.crop = rect.w > 0.999 && rect.h > 0.999 ? null : { ...rect };
+  cur.dw = $('dw').value; cur.dh = $('dh').value; cur.du = $('du').value;
+  $('dlg').close(); $('done').hidden = true; draw();
+};
+$('cancel').onclick = () => $('dlg').close();
+
+/* ---- compress ---- */
+const toBlob = (c, q) => new Promise(ok => c.toBlob(ok, 'image/jpeg', q));
+function scaled(src, w, h) {
+  const c = el('canvas', { width: Math.max(1, Math.round(w)), height: Math.max(1, Math.round(h)) });
+  const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(src, 0, 0, c.width, c.height);
+  return c;
+}
+async function best(c, max, low) {
+  let top = await toBlob(c, 0.95);
+  if (top.size <= max) return top;
+  let lo = low, hi = 0.95, found = await toBlob(c, low);
+  if (found.size > max) return found;
+  for (let i = 0; i < 6; i++) {
+    const q = (lo + hi) / 2, b = await toBlob(c, q);
+    if (b.size <= max) { found = b; lo = q; } else hi = q;
+  }
+  return found;
+}
+async function compress(x, max) {
+  const fixed = +x.dw > 0 || +x.dh > 0;
+  if (!fixed && !x.crop && !x.rot && x.f.type === 'image/jpeg' && x.f.size <= max)
+    return { blob: x.f, w: x.img.naturalWidth, h: x.img.naturalHeight, note: 'Photo pehle se is size se chhoti thi, waisi hi rakhi hai' };
+  let src = rotated(x);
+  if (x.crop) {
+    const r = x.crop, c = el('canvas', { width: Math.max(1, Math.round(src.width * r.w)), height: Math.max(1, Math.round(src.height * r.h)) });
+    c.getContext('2d').drawImage(src, src.width * r.x, src.height * r.y, c.width, c.height, 0, 0, c.width, c.height);
+    src = c;
+  }
+  const unit = { px: 1, mm: 200 / 25.4, cm: 2000 / 25.4 }[x.du];
+  let w = src.width, h = src.height;
+  if (fixed) {
+    w = +x.dw * unit || +x.dh * unit * src.width / src.height;
+    h = +x.dh * unit || w * src.height / src.width;
+    if (w * h > 36e6) throw new Error('Width / Height bahut bada hai');
+  }
+  let c = scaled(src, w, h), blob = await best(c, max, fixed ? 0.05 : 0.4);
+  for (let i = 0; !fixed && blob.size > max && i < 12; i++) {
+    const k = Math.min(0.9, Math.sqrt(max / blob.size));
+    c = scaled(src, c.width * k, c.height * k);
+    blob = await best(c, max, 0.4);
+  }
+  return { blob, w: c.width, h: c.height, note: blob.size > max ? 'Itna chhota nahi ho paaya. Size badhayein ya width / height ghatayein' : '' };
+}
+function save(r) {
+  const name = (r.name.value.trim() || 'photo').replace(/[\\/:*?"<>|]/g, '-') + '.jpg';
+  el('a', { href: r.url, download: name }).click();
+}
+$('go').onclick = async () => {
+  const max = Math.floor(+$('size').value * +$('unit').value);
+  if (!items.length) return void ($('status').textContent = 'Pehle photo chunein');
+  if (!(max > 0)) return void ($('status').textContent = 'Sahi size likhein');
+  busy = true; $('go').disabled = true; $('done').hidden = true;
+  results.forEach(r => URL.revokeObjectURL(r.url)); results = []; $('results').replaceChildren();
+  let failed = '';
+  for (const [i, x] of items.entries()) {
+    $('status').textContent = 'Compress ho rahi hai ' + (i + 1) + ' / ' + items.length + '...';
+    try {
+      const o = await compress(x, max);
+      const r = { url: URL.createObjectURL(o.blob), name: el('input', { className: 'f', value: x.f.name.replace(/\.[^.]+$/, ''), ariaLabel: 'File ka naam' }) };
+      results.push(r);
+      $('results').append(el('div', { className: 'res' }, el('img', { src: r.url, alt: '' }),
+        el('div', { className: 'info' }, el('big', { textContent: kb(o.blob.size) }), el('s', { textContent: kb(x.f.size) }),
+          el('small', { textContent: o.w + ' × ' + o.h + ' px' + (o.note ? ' · ' + o.note : '') }),
+          el('div', { className: 'name' }, r.name, '.jpg')),
+        el('button', { type: 'button', className: 'main', textContent: 'Download Image', onclick: () => save(r) })));
+    } catch (e) { failed += x.f.name + ': ' + e.message + ' '; }
+  }
+  busy = false; $('go').disabled = false; $('status').textContent = failed;
+  $('done').hidden = !results.length; $('all').hidden = results.length < 2;
+  if (results.length) $('done').scrollIntoView({ behavior: 'smooth' });
+};
+$('all').onclick = () => results.forEach((r, i) => setTimeout(() => save(r), i * 400));
+$('more').onclick = () => { if (busy) return; items = []; draw(); $('done').hidden = true; $('file').click(); };
+for (const n of [20, 50, 100, 200]) $('presets').append(el('button', { type: 'button', className: 'pill' + (n === 100 ? ' on' : ''), textContent: n + ' KB', onclick: e => {
+  $('size').value = n; $('unit').value = '1024';
+  [...$('presets').children].forEach(b => b.classList.toggle('on', b === e.target));
+} }));
+$('size').oninput = $('unit').onchange = () => [...$('presets').children].forEach(b => b.classList.remove('on'));
+$('pick').onclick = () => $('file').click();
+$('file').onchange = () => { add([...$('file').files]); $('file').value = ''; };
+addEventListener('dragover', e => { e.preventDefault(); $('drop').classList.add('over'); });
+addEventListener('dragleave', e => { if (!e.relatedTarget) $('drop').classList.remove('over'); });
+addEventListener('drop', e => { e.preventDefault(); $('drop').classList.remove('over'); add([...e.dataTransfer.files]); });
+addEventListener('paste', e => add([...e.clipboardData.files]));
 </script>
-<script type="module" src="firebase.js"></script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAEuA1NYBTJSDzPgBG4aUfTjdBDFqopPic",
+  authDomain: "arpana-tols.firebaseapp.com",
+  projectId: "arpana-tols",
+  storageBucket: "arpana-tols.firebasestorage.app",
+  messagingSenderId: "779141603465",
+  appId: "1:779141603465:web:ee181559fe9ff15c39e658",
+  measurementId: "G-HNWZPYGLQ3"
+};
+
+const app = initializeApp(firebaseConfig);
+isSupported().then(ok => { if (ok) getAnalytics(app); });
+
+</script>
 </body>
 </html>
