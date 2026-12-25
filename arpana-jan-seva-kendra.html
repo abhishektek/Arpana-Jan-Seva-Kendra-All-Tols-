@@ -1361,6 +1361,20 @@ const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.crea
 const PALETTE = ['#ef1d26', '#12b347', '#8b1cf0', '#ff7a0f', '#08a9b8', '#3b30d8', '#e11d74', '#0650d8'];
 const colorOf = c => /^#[0-9a-f]{6}$/i.test(c.color || '') ? c.color : PALETTE[[...(c.title || '')].reduce((n, ch) => n + ch.charCodeAt(0), 0) % PALETTE.length];
 const iconName = c => /^[a-z0-9_]+$/.test(c.icon || '') ? c.icon : 'widgets';
+/* card ka link theek karein: khali ya adhoora ho to sahi tool pakdein */
+const TOOL_FILES = ['img-to-pdf', 'pdf', 'image', 'calculator', 'text', 'qr', 'converter', 'edit'];
+const GUESS = [[/(image|img|photo|jpg).*pdf/i, 'img-to-pdf'], [/pdf/i, 'pdf'], [/compress|resize/i, 'image'], [/calc|\bemi\b|\bage\b|umar/i, 'calculator'], [/\bqr\b/i, 'qr'], [/convert/i, 'converter'], [/crop|edit/i, 'edit'], [/text|word/i, 'text']];
+function fixUrl(c) {
+  const u = (c.url || '').trim();
+  if (/^(https?:|tel:)/i.test(u)) return u;
+  const name = u.toLowerCase().replace(/^.*\//, '').replace(/\.html$/, '');
+  if (TOOL_FILES.includes(name)) return 'tools/' + name + '.html';
+  if (/^[\w.\/-]+\.html(\?.*)?$/i.test(u)) return u;
+  if (/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(u)) return 'https://' + u;
+  const hit = !u && c.type === 'tool' && GUESS.find(([re]) => re.test(c.title || ''));
+  return hit ? 'tools/' + hit[1] + '.html' : '';
+}
+const noLink = a => { a.href = '#'; a.addEventListener('click', e => { e.preventDefault(); alert('Is card me abhi link nahi juda hai.'); }); };
 const PAGE = document.body.dataset.page;
 const up = PAGE === 'home' ? '' : '../';
 async function load() {
@@ -1392,10 +1406,10 @@ async function load() {
       continue;
     }
     if (!box || c.hidden) continue;
-    const link = safeUrl(c.url);
+    const link = fixUrl(c);
     const href = c.code ? up + 'tools/tool.html?id=' + encodeURIComponent(c.id) : link && (/^(https?|tel):/i.test(link) ? link : up + link);
     const a = el('a', { className: 'added' });
-    if (href) a.href = href;
+    if (href) a.href = href; else noLink(a);
     if (safeImg(c.image)) a.append(el('img', { src: c.image, alt: '' }));
     else { const ic = el('span', { className: 'ms', textContent: iconName(c) }); ic.style.background = colorOf(c); a.append(ic); }
     a.append(el('b', { textContent: c.title || '' }), el('small', { textContent: c.desc || '' }));

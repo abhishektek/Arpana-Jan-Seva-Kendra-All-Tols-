@@ -52,6 +52,7 @@ textarea{font-family:monospace;font-size:13px}input[type=color]{height:46px;padd
 <label for="icon">Material icon ka naam</label><input id="icon" placeholder="jaise picture_as_pdf" autocapitalize="off"><div class="pick" id="pick"></div>
 <label for="color">Colour</label><input id="color" type="color" value="#0650d8"><label class="chk"><input type="checkbox" id="auto" checked>Colour apne aap chune</label>
 <label for="pic">Photo (icon ki jagah, zaroori nahi)</label><input id="pic" type="file" accept="image/*">
+<label for="ready">Card dabane par kaunsa tool khule?</label><select id="ready"><option value="">Khud link likhunga</option><option value="tools/pdf.html">PDF Tools</option><option value="tools/img-to-pdf.html">Image to PDF</option><option value="tools/image.html">Image Compress / Resize</option><option value="tools/calculator.html">Calculator</option><option value="tools/text.html">Text Tools</option><option value="tools/qr.html">QR Code Maker</option><option value="tools/converter.html">Converters</option><option value="tools/edit.html">Image Edit</option></select>
 <label for="url">Link (https://... ya tools/pdf.html)</label><input id="url">
 <div id="codebox"><label for="code">Ya apne tool ka chhota HTML code (link ki jagah)</label><textarea id="code" rows="5" maxlength="200000" placeholder="<h2>Mera tool</h2>"></textarea></div>
 <label class="chk"><input type="checkbox" id="trending">Trending Tools me dikhayein</label><label class="chk"><input type="checkbox" id="popular">Popular Tools me dikhayein</label>
@@ -115,6 +116,8 @@ function preview() {
 }
 $('pick').append(...ICONS.map(n => el('button', { type: 'button', title: n, onclick: () => { $('icon').value = n; preview(); } }, el('span', { className: 'ms', textContent: n }))));
 $('cf').addEventListener('input', preview);
+$('ready').onchange = () => { $('url').value = $('ready').value; };
+$('url').addEventListener('input', () => { $('ready').value = ''; });
 $('impb').onclick = () => run(async () => {
   let order = Date.now();
   for (const [id, title, desc, category, icon, color, file] of READY)
@@ -145,6 +148,7 @@ function drawCards() {
   stats();
   $('imp').hidden = tab !== 'tool' || list.length > 0;
   $('codebox').hidden = tab !== 'tool';
+  $('ready').hidden = $('ready').previousElementSibling.hidden = tab !== 'tool';
   $('cl').replaceChildren(el('h2', { textContent: (tab === 'tool' ? 'Sabhi Tools (' : 'Sabhi Services (') + list.length + ')' }));
   for (const c of list) {
     const row = el('div', { className: 'item' });
@@ -160,6 +164,7 @@ function edit(c) {
   $('ch').textContent = 'Edit: ' + c.title;
   $('title').value = c.title; $('desc').value = c.desc || ''; $('url').value = c.url || ''; $('hide').checked = !!c.hidden;
   for (const k of ['category', 'icon', 'code']) $(k).value = c[k] || '';
+  $('ready').value = c.url || ''; if ($('ready').selectedIndex < 0) $('ready').value = '';
   $('auto').checked = !c.color; if (c.color) $('color').value = c.color;
   $('trending').checked = !!c.trending; $('popular').checked = !!c.popular;
   $('extra').hidden = !!c.builtin; preview();
