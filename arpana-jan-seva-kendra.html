@@ -1406,14 +1406,15 @@ async function load() {
       continue;
     }
     if (!box || c.hidden) continue;
-    const link = fixUrl(c);
+    const link = fixUrl(c) || (type === 'service' && !c.code ? 'services/apply.html?id=' + encodeURIComponent(c.id) : '');
     const href = c.code ? up + 'tools/tool.html?id=' + encodeURIComponent(c.id) : link && (/^(https?|tel):/i.test(link) ? link : up + link);
     const a = el('a', { className: 'added' });
     if (href) a.href = href; else noLink(a);
     if (safeImg(c.image)) a.append(el('img', { src: c.image, alt: '' }));
     else { const ic = el('span', { className: 'ms', textContent: iconName(c) }); ic.style.background = colorOf(c); a.append(ic); }
     a.append(el('b', { textContent: c.title || '' }), el('small', { textContent: c.desc || '' }));
-    if (href) a.append(el('i', { textContent: 'Kholein →' }));
+    if (href) a.append(el('i', { textContent: type === 'service' ? 'Apply karein →' : 'Kholein →' }));
+    if (PAGE === 'services') a.style.borderBottomColor = colorOf(c);
     if (PAGE === 'tools') { a.classList.add('card'); a.dataset.c = 'other'; a.dataset.k = ((c.title || '') + ' ' + (c.desc || '')).toLowerCase(); box.insertBefore(a, box.querySelector('.promo')); }
     else if (PAGE === 'home') box.insertBefore(a, box.querySelector('.tool-card:not(.added)'));
     else box.append(a);

@@ -35,6 +35,7 @@ body{padding-bottom:90px}
 .ico{width:58px;height:58px;border-radius:16px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0;overflow:hidden}.ico img{width:100%;height:100%;object-fit:cover}
 .item .ico{width:44px;height:44px;font-size:24px;border-radius:12px}
 textarea{font-family:monospace;font-size:13px}input[type=color]{height:46px;padding:4px}
+.pick{max-height:200px;overflow:auto}#inote{display:block;color:#55618c;margin-top:4px}.row2{margin-bottom:14px}
 </style>
 </head>
 <body>
@@ -49,7 +50,8 @@ textarea{font-family:monospace;font-size:13px}input[type=color]{height:46px;padd
 <div class="box" id="imp" hidden><h2>Pehle se bane tools</h2><p>Website khali hai? 8 ready tools ek click me card bana kar jodein. Baad me edit ya delete kar sakte hain.</p><button class="b" type="button" id="impb">8 ready tools jodein</button></div>
 <form class="box" id="cf"><h2 id="ch">Naya card jodein</h2><label for="title">Naam</label><input id="title" required maxlength="60"><label for="desc">Chhoti jaankari</label><input id="desc" maxlength="120">
 <div id="extra"><label for="category">Category (jaise PDF, Image)</label><input id="category" maxlength="30">
-<label for="icon">Material icon ka naam</label><input id="icon" placeholder="jaise picture_as_pdf" autocapitalize="off"><div class="pick" id="pick"></div>
+<label for="icon">Material icon ka naam</label><input id="icon" placeholder="jaise picture_as_pdf" autocapitalize="off"><label for="isearch">Icon khojein</label><input id="isearch" type="search" placeholder="jaise ghar, bijli, pension, car" autocapitalize="off"><div class="pick" id="pick"></div><small id="inote"></small>
+<div id="docsbox"><label for="docs">Zaroori documents (ek line me ek)</label><textarea id="docs" rows="5" maxlength="2000" placeholder="Aadhaar Card&#10;Passport size photo&#10;Mobile number"></textarea></div>
 <label for="color">Colour</label><input id="color" type="color" value="#0650d8"><label class="chk"><input type="checkbox" id="auto" checked>Colour apne aap chune</label>
 <label for="pic">Photo (icon ki jagah, zaroori nahi)</label><input id="pic" type="file" accept="image/*">
 <label for="ready">Card dabane par kaunsa tool khule?</label><select id="ready"><option value="">Khud link likhunga</option><option value="tools/pdf.html">PDF Tools</option><option value="tools/img-to-pdf.html">Image to PDF</option><option value="tools/image.html">Image Compress / Resize</option><option value="tools/calculator.html">Calculator</option><option value="tools/text.html">Text Tools</option><option value="tools/qr.html">QR Code Maker</option><option value="tools/converter.html">Converters</option><option value="tools/edit.html">Image Edit</option></select>
@@ -58,7 +60,8 @@ textarea{font-family:monospace;font-size:13px}input[type=color]{height:46px;padd
 <label class="chk"><input type="checkbox" id="trending">Trending Tools me dikhayein</label><label class="chk"><input type="checkbox" id="popular">Popular Tools me dikhayein</label>
 <label>Aisa dikhega</label><div id="prev"></div></div>
 <label class="chk"><input type="checkbox" id="hide">Website par chhupayein</label><button class="b">Save</button><button class="b alt" type="reset">Cancel</button></form>
-<div class="box" id="cl"></div></section>
+<div class="box" id="cl"></div>
+<div class="row2" id="defs" hidden><button class="b red" type="button" id="deldef">Sab default sevayein hatayein</button><button class="b alt" type="button" id="restore">Hatayi hui default wapas laayein</button></div></section>
 <section id="track" hidden>
 <form class="box" id="tf"><h2 id="th">Naya application</h2><label for="tn">Customer ka naam</label><input id="tn" required maxlength="60"><label for="ts">Seva</label><input id="ts" required maxlength="60"><label for="tst">Status</label><select id="tst"><option>Jama hua</option><option>Process me hai</option><option>Document chahiye</option><option>Ban gaya</option><option>Reject hua</option></select><label for="tno">Note (Aadhaar / PAN number na likhein)</label><input id="tno" maxlength="150"><button class="b">Save</button><button class="b alt" type="reset">Cancel</button></form>
 <div class="box" id="tl"></div></section>
@@ -93,7 +96,7 @@ let tab = 'tool', cards = {}, editing = null, image = '', tracking = null;
 const PALETTE = ['#ef1d26', '#12b347', '#8b1cf0', '#ff7a0f', '#08a9b8', '#3b30d8', '#e11d74', '#0650d8'];
 const colorOf = c => /^#[0-9a-f]{6}$/i.test(c.color || '') ? c.color : PALETTE[[...(c.title || '')].reduce((n, ch) => n + ch.charCodeAt(0), 0) % PALETTE.length];
 const iconName = c => /^[a-z0-9_]+$/.test(c.icon || '') ? c.icon : 'widgets';
-const ICONS = ['picture_as_pdf', 'image', 'compress', 'crop', 'calculate', 'text_fields', 'qr_code_2', 'sync_alt', 'photo_camera', 'badge', 'description', 'print', 'school', 'currency_rupee', 'how_to_vote', 'credit_card', 'home_work', 'download', 'keyboard', 'link'];
+const ICONS = [["badge","id pehchan card"],["credit_card","pan card atm"],["contact_page","aadhaar form"],["fingerprint","aadhaar biometric angutha"],["how_to_vote","voter vote chunav"],["groups","jati caste parivar log"],["group","log parivar"],["person","vyakti user"],["person_add","naya sadasya"],["family_restroom","parivar family"],["elderly","vridha pension budhapa"],["elderly_woman","vidhwa pension mahila"],["woman","mahila"],["man","purush"],["child_care","bachcha janm"],["pregnant_woman","garbh mahila"],["accessible","divyang viklang"],["home","ghar niwas"],["home_work","niwas residence"],["house","awas ghar"],["location_on","pata address"],["map","naksha jamin"],["landscape","jamin zameen bhumi"],["agriculture","kisan kheti"],["grass","kheti fasal"],["pets","pashu"],["water_drop","pani jal"],["bolt","bijli light"],["lightbulb","bijli"],["local_fire_department","gas ujjwala"],["propane_tank","gas cylinder"],["directions_car","gadi licence driving"],["two_wheeler","bike license"],["directions_bus","bus ticket yatra"],["train","rail ticket irctc"],["flight","hawai ticket passport yatra"],["travel","passport"],["public","passport videsh"],["currency_rupee","paisa aay income rupee"],["payments","bhugtan payment"],["account_balance","bank sarkar"],["account_balance_wallet","wallet paisa"],["savings","bachat"],["atm","atm paisa nikasi"],["receipt_long","bill rasid"],["request_quote","loan"],["calculate","hisab calculator"],["percent","byaj"],["trending_up","vyapar"],["store","dukan udyam"],["storefront","dukan business"],["business_center","business vyapar"],["work","naukri job"],["engineering","mazdoor shramik labour"],["construction","mazdoor majdur"],["handyman","kaam mistri"],["school","padhai admission scholarship"],["menu_book","kitab padhai"],["workspace_premium","certificate praman patra"],["verified","satyapan certificate"],["military_tech","inam"],["assignment","form aavedan"],["assignment_turned_in","status aavedan"],["description","document kagaz"],["article","document"],["edit_document","sudhaar form"],["task","kaam"],["fact_check","jaanch"],["gavel","court kanoon affidavit"],["balance","nyay kanoon"],["local_police","police charitra"],["security","suraksha bima"],["health_and_safety","ayushman health bima"],["local_hospital","hospital aspatal"],["medical_services","ilaj dawa"],["vaccines","tika"],["favorite","health vivah"],["volunteer_activism","yojna sahayata daan"],["redeem","yojna labh"],["diversity_3","jan seva samaj"],["support_agent","madad help"],["help","sahayata"],["info","jaankari"],["call","phone"],["smartphone","mobile recharge"],["phone_android","mobile"],["sim_card","sim"],["wifi","internet"],["language","website online"],["computer","computer"],["laptop_mac","laptop"],["print","print xerox"],["scanner","scan"],["content_copy","xerox photocopy"],["photo_camera","photo camera"],["image","photo image"],["crop","crop photo"],["compress","size kam"],["picture_as_pdf","pdf"],["qr_code_2","qr"],["qr_code_scanner","scan qr"],["text_fields","text"],["keyboard","typing"],["translate","anuvaad"],["draw","sign hastakshar"],["signature","sign hastakshar"],["ink_pen","kalam sign"],["upload_file","upload"],["download","download"],["folder","file"],["search","khojein"],["link","link"],["sync_alt","convert badlein"],["event","tarikh date"],["cake","janm tithi birth"],["celebration","vivah shadi"],["deceased","mrityu"],["church","dharm"],["temple_hindu","mandir"],["mosque","masjid"],["shopping_cart","kharid"],["local_shipping","courier tracking"],["mail","email dak"],["markunread_mailbox","post dak"],["chat","whatsapp sandesh"],["forum","baat"],["star","special"],["new_releases","naya"],["thumb_up","pasand"],["rocket_launch","fast"],["flag","desh"],["apartment","office building"],["corporate_fare","vibhag office"],["factory","udyog"],["restaurant","khana ration"],["rice_bowl","ration anaj"],["grocery","ration"],["card_membership","card sadasyata"],["loyalty","card"],["key","password"],["lock","suraksha"],["manage_accounts","khata"],["app_registration","registration panjikaran"],["how_to_reg","registration panjikaran"],["new_window","naya"],["pin_drop","pata"],["sports_esports","game"],["tv","dth recharge"],["satellite_alt","dth"],["solar_power","solar"],["cloud","cloud"],["build","tools"],["settings","setting"],["apps","sab"],["widgets","anya"]];
 const READY = [
   ['pdf', 'PDF Tools', 'Merge aur page nikalein', 'PDF', 'picture_as_pdf', '#ef1d26'],
   ['imgpdf', 'Image to PDF', 'Photo se PDF banayein', 'PDF', 'image', '#e11d74', 'img-to-pdf'],
@@ -114,7 +117,25 @@ function preview() {
   const c = { title: $('title').value || 'Card ka naam', desc: $('desc').value || 'Chhoti jaankari', icon: $('icon').value.trim(), color: $('auto').checked ? '' : $('color').value, image };
   $('prev').replaceChildren(iconBox(c), el('div', {}, el('b', { textContent: c.title }), el('small', { textContent: ' ' + c.desc })));
 }
-$('pick').append(...ICONS.map(n => el('button', { type: 'button', title: n, onclick: () => { $('icon').value = n; preview(); } }, el('span', { className: 'ms', textContent: n }))));
+let allNames = null, loading = null;
+function loadNames() {
+  loading ||= fetch('https://cdn.jsdelivr.net/npm/@material-symbols/metadata@latest/versions.json')
+    .then(r => { if (!r.ok) throw 0; return r.json(); })
+    .then(j => { allNames = [...new Set((Array.isArray(j) ? j : Object.keys(j)).map(n => String(n).split('/').pop()).filter(n => /^[a-z0-9_]+$/.test(n)))]; })
+    .catch(() => { loading = null; });
+  return loading;
+}
+function showIcons() {
+  const q = $('isearch').value.trim().toLowerCase(), key = q.replace(/\s+/g, '_');
+  let names = ICONS.filter(([n, k]) => !q || n.includes(key) || k.includes(q)).map(x => x[0]);
+  if (q && allNames) names = [...new Set([...names, ...allNames.filter(n => n.includes(key))])];
+  if (q && !names.length && /^[a-z0-9_]+$/.test(key)) names = [key];
+  $('pick').replaceChildren(...names.slice(0, 180).map(n => el('button', { type: 'button', title: n, onclick: () => { $('icon').value = n; preview(); } }, el('span', { className: 'ms', textContent: n }))));
+  $('inote').textContent = !q ? ICONS.length + ' icons. Aur ke liye upar khojein.' : allNames ? names.length + ' icon mile' : 'Internet ki poori list load nahi hui, abhi saved icons dikh rahe hain';
+}
+$('isearch').oninput = async () => { showIcons(); if (!allNames && $('isearch').value.trim()) { await loadNames(); showIcons(); } };
+$('isearch').onkeydown = e => { if (e.key === 'Enter') e.preventDefault(); };
+showIcons();
 $('cf').addEventListener('input', preview);
 $('ready').onchange = () => { $('url').value = $('ready').value; };
 $('url').addEventListener('input', () => { $('ready').value = ''; });
@@ -143,27 +164,34 @@ async function loadCards() {
   drawCards();
 }
 function drawCards() {
-  const list = BUILTIN[tab].map(([id, title]) => ({ id, type: tab, builtin: true, ...cards[id], title: cards[id]?.title || title }))
+  const list = BUILTIN[tab].filter(([id]) => !cards[id]?.deleted).map(([id, title]) => ({ id, type: tab, builtin: true, ...cards[id], title: cards[id]?.title || title }))
     .concat(Object.entries(cards).filter(([, c]) => c.type === tab && !c.builtin).map(([id, c]) => ({ id, ...c })));
   stats();
   $('imp').hidden = tab !== 'tool' || list.length > 0;
   $('codebox').hidden = tab !== 'tool';
+  $('docsbox').hidden = tab !== 'service';
+  $('defs').hidden = tab !== 'service';
   $('ready').hidden = $('ready').previousElementSibling.hidden = tab !== 'tool';
+  document.querySelector('label[for=url]').textContent = tab === 'service' ? 'Link (khali chhodein to Apply page apne aap banega)' : 'Link (https://... ya tools/pdf.html)';
   $('cl').replaceChildren(el('h2', { textContent: (tab === 'tool' ? 'Sabhi Tools (' : 'Sabhi Services (') + list.length + ')' }));
   for (const c of list) {
     const row = el('div', { className: 'item' });
     row.append(iconBox(c));
     row.append(el('div', { className: 't' }, el('b', { textContent: c.title }), el('small', { textContent: (c.builtin ? 'Pehle se bana' : 'Aapka joda') + (c.hidden ? ' • Chhupa hua' : '') })), btn('Edit', '', () => edit(c)));
+    if (c.builtin) row.append(btn('Delete', 'red', () => { if (confirm(c.title + ' website se hatayein?')) run(async () => { await removeDefault(c.id); $('cf').reset(); await loadCards(); }, 'Hata diya'); }));
     if (!c.builtin) row.append(btn('Delete', 'red', () => { if (confirm(c.title + ' delete karein?')) run(async () => { await deleteDoc(doc(db, 'cards', c.id)); $('cf').reset(); await loadCards(); }, 'Delete ho gaya'); }));
     $('cl').append(row);
   }
 }
+const removeDefault = id => setDoc(doc(db, 'cards', id), { type: 'service', builtin: true, hidden: true, deleted: true });
+$('deldef').onclick = () => { if (confirm('Sabhi default sevayein website se hatayein?')) run(async () => { for (const [id] of BUILTIN.service) await removeDefault(id); $('cf').reset(); await loadCards(); }, 'Sab hata di'); };
+$('restore').onclick = () => run(async () => { for (const [id] of BUILTIN.service) if (cards[id]?.deleted) await deleteDoc(doc(db, 'cards', id)); $('cf').reset(); await loadCards(); }, 'Wapas aa gayi');
 function edit(c) {
   $('cf').reset();
   editing = c; image = c.image || '';
   $('ch').textContent = 'Edit: ' + c.title;
   $('title').value = c.title; $('desc').value = c.desc || ''; $('url').value = c.url || ''; $('hide').checked = !!c.hidden;
-  for (const k of ['category', 'icon', 'code']) $(k).value = c[k] || '';
+  for (const k of ['category', 'icon', 'code', 'docs']) $(k).value = c[k] || '';
   $('ready').value = c.url || ''; if ($('ready').selectedIndex < 0) $('ready').value = '';
   $('auto').checked = !c.color; if (c.color) $('color').value = c.color;
   $('trending').checked = !!c.trending; $('popular').checked = !!c.popular;
@@ -188,7 +216,7 @@ $('cf').onsubmit = e => {
   const url = $('url').value.trim();
   if (url && !safeUrl(url)) return say('Link https:// se shuru karein ya .html page ka naam dein');
   const id = editing ? editing.id : 'c' + Date.now();
-  const data = { type: tab, builtin: !!editing?.builtin, title: $('title').value.trim(), desc: $('desc').value.trim(), url, image, category: $('category').value.trim(), icon: $('icon').value.trim(), color: $('auto').checked ? '' : $('color').value, code: tab === 'tool' ? $('code').value.trim() : '', trending: $('trending').checked, popular: $('popular').checked, hidden: $('hide').checked, order: editing?.order || Date.now() };
+  const data = { type: tab, builtin: !!editing?.builtin, title: $('title').value.trim(), desc: $('desc').value.trim(), url, image, category: $('category').value.trim(), icon: $('icon').value.trim(), color: $('auto').checked ? '' : $('color').value, code: tab === 'tool' ? $('code').value.trim() : '', docs: tab === 'service' ? $('docs').value.trim() : '', trending: $('trending').checked, popular: $('popular').checked, hidden: $('hide').checked, order: editing?.order || Date.now() };
   run(async () => { await setDoc(doc(db, 'cards', id), data); $('cf').reset(); await loadCards(); }, 'Save ho gaya');
 };
 
