@@ -39,6 +39,7 @@ main{width:100%;max-width:1120px;margin:-56px auto 0;padding:0 16px 30px;flex:1}
 .grid .added img{max-height:92px}.grid .added b{font-size:19px}.grid .added small{font-size:13.5px}
 @media(max-width:600px){.grid .added{padding:18px 8px 14px}.grid .added .ms{width:66px;height:66px;font-size:34px}.grid .added b{font-size:14.5px}}
 </style>
+<style>.grid .added i{margin-top:auto;border-radius:40px;padding:9px 22px;font-size:14px;font-weight:600;color:#fff;background:#2352d9}@media(max-width:600px){.grid .added i{padding:7px 14px;font-size:12px}}</style>
 </head>
 <body data-page="services">
 <header class="top"><a class="back" href="../arpana-jan-seva-kendra.html">&larr; Back</a><span class="brand">Arpana Jan Seva Kendra</span><a class="call" href="tel:+919102952861">&#128222; 91029 52861</a></header>
@@ -116,14 +117,15 @@ async function load() {
       continue;
     }
     if (!box || c.hidden) continue;
-    const link = fixUrl(c);
+    const link = fixUrl(c) || (type === 'service' && !c.code ? 'services/apply.html?id=' + encodeURIComponent(c.id) : '');
     const href = c.code ? up + 'tools/tool.html?id=' + encodeURIComponent(c.id) : link && (/^(https?|tel):/i.test(link) ? link : up + link);
     const a = el('a', { className: 'added' });
     if (href) a.href = href; else noLink(a);
     if (safeImg(c.image)) a.append(el('img', { src: c.image, alt: '' }));
     else { const ic = el('span', { className: 'ms', textContent: iconName(c) }); ic.style.background = colorOf(c); a.append(ic); }
     a.append(el('b', { textContent: c.title || '' }), el('small', { textContent: c.desc || '' }));
-    if (href) a.append(el('i', { textContent: 'Kholein →' }));
+    if (href) a.append(el('i', { textContent: type === 'service' ? 'Apply karein →' : 'Kholein →' }));
+    if (PAGE === 'services') a.style.borderBottomColor = colorOf(c);
     if (PAGE === 'tools') { a.classList.add('card'); a.dataset.c = 'other'; a.dataset.k = ((c.title || '') + ' ' + (c.desc || '')).toLowerCase(); box.insertBefore(a, box.querySelector('.promo')); }
     else if (PAGE === 'home') box.insertBefore(a, box.querySelector('.tool-card:not(.added)'));
     else box.append(a);
