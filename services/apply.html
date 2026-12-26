@@ -13,11 +13,11 @@ main{max-width:620px;margin:-60px auto 30px;padding:0 14px}.card{background:#fff
 .ico{width:92px;height:92px;margin:0 auto 12px;border-radius:28px;display:flex;align-items:center;justify-content:center;color:#fff;overflow:hidden}.ico img{width:100%;height:100%;object-fit:cover}
 .ms{font-family:"Material Symbols Rounded";font-size:48px;width:1em;overflow:hidden;white-space:nowrap}
 h1{font-size:24px}h2{font-size:17px;margin:18px 0 6px;text-align:left}ul{text-align:left;padding-left:22px}
-.wa{display:block;background:#15803d;color:#fff;border-radius:40px;padding:14px;margin-top:20px;font-weight:700;text-decoration:none}p.d{color:#666b8f}</style>
+.wa{display:block;background:#15803d;color:#fff;border-radius:40px;padding:14px;margin-top:20px;font-weight:700;text-decoration:none}p.d{color:#666b8f}.wa.on{background:#2352d9}#h{background:#2352d9;color:#fff;border-radius:14px;padding:10px 16px;margin:20px 0 10px}ul#l{list-style:none;padding:0;counter-reset:d}#l li{counter-increment:d;display:flex;gap:12px;align-items:center;background:#f3f6ff;border:1px solid #dbe4f8;border-radius:14px;padding:11px 14px;margin-bottom:8px;font-weight:600;overflow-wrap:anywhere}#l li::before{content:counter(d);flex-shrink:0;width:28px;height:28px;border-radius:50%;background:#15803d;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}#h{background:#fff;border:2px solid #1e3a8a;border-radius:18px;overflow:hidden;padding:0;margin:20px 0 0;color:inherit}#h h2{background:#1e3a8a;color:#fff;margin:0;padding:12px;text-align:center;font-size:19px}#h h2 small{display:block;font-size:14px;font-weight:400;color:#fde68a}ul#l{padding:12px 10px 4px;margin:0}#l li::before{background:#1e3a8a}#l li span{display:block;min-width:0}#l li em{display:block;font-style:normal;font-weight:400;color:#9a3412;font-size:14.5px}</style>
 </head>
 <body>
 <header><a href="index.html">&larr; Services</a></header>
-<main><div class="card"><div class="ico" id="ico" hidden></div><h1 id="t">Load ho raha hai...</h1><p class="d" id="d"></p><h2 id="h" hidden>Zaroori documents</h2><ul id="l"></ul><a class="wa" id="wa" target="_blank" rel="noopener" hidden>WhatsApp par apply karein</a></div></main>
+<main><div class="card"><div class="ico" id="ico" hidden></div><h1 id="t">Load ho raha hai...</h1><p class="d" id="d"></p><section id="h" hidden><h2>📄 Zaroori Documents<small>ज़रूरी दस्तावेज़</small></h2><ul id="l"></ul></section><a class="wa on" id="link" target="_blank" rel="noopener" hidden>Online link kholein</a><a class="wa" id="wa" target="_blank" rel="noopener" hidden>WhatsApp par apply karein</a></div></main>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
@@ -32,6 +32,21 @@ const firebaseConfig = {
 };
 const db = getFirestore(initializeApp(firebaseConfig));
 const $ = i => document.getElementById(i);
+/* English document naam ka Hindi: sirf tab dikhta hai jab poori line pehchani jaye */
+const HI = {'aadhaar card':'आधार कार्ड','aadhar card':'आधार कार्ड','adhar card':'आधार कार्ड','aadhaar':'आधार','aadhar':'आधार','pan card':'पैन कार्ड','pan':'पैन','voter id card':'वोटर आईडी कार्ड','voter id':'वोटर आईडी','voter card':'वोटर कार्ड','ration card':'राशन कार्ड','passport size photo':'पासपोर्ट साइज़ फोटो','passport size photograph':'पासपोर्ट साइज़ फोटो','passport':'पासपोर्ट','photos':'फोटो','photo':'फोटो','photograph':'फोटो','signature':'हस्ताक्षर','thumb impression':'अंगूठे का निशान','mobile number':'मोबाइल नंबर','mobile no':'मोबाइल नंबर','mobile':'मोबाइल','email id':'ईमेल आईडी','email':'ईमेल','date of birth proof':'जन्म तिथि का प्रमाण','proof of date of birth':'जन्म तिथि का प्रमाण','date of birth':'जन्म तिथि','dob proof':'जन्म तिथि का प्रमाण','birth certificate':'जन्म प्रमाण पत्र','death certificate':'मृत्यु प्रमाण पत्र','marriage certificate':'विवाह प्रमाण पत्र','address proof':'पते का प्रमाण','identity proof':'पहचान का प्रमाण','id proof':'पहचान का प्रमाण','bank passbook':'बैंक पासबुक','passbook':'पासबुक','bank account':'बैंक खाता','income certificate':'आय प्रमाण पत्र','caste certificate':'जाति प्रमाण पत्र','residence certificate':'निवास प्रमाण पत्र','residential certificate':'निवास प्रमाण पत्र','school leaving certificate':'स्कूल छोड़ने का प्रमाण पत्र','transfer certificate':'स्थानांतरण प्रमाण पत्र','character certificate':'चरित्र प्रमाण पत्र','disability certificate':'दिव्यांग प्रमाण पत्र','certificate':'प्रमाण पत्र','10th marksheet':'10वीं की मार्कशीट','12th marksheet':'12वीं की मार्कशीट','marksheet':'मार्कशीट','admit card':'एडमिट कार्ड','land receipt':'ज़मीन की रसीद','electricity bill':'बिजली बिल','driving licence':'ड्राइविंग लाइसेंस','driving license':'ड्राइविंग लाइसेंस','self declaration':'स्व-घोषणा पत्र','affidavit':'शपथ पत्र','application form':'आवेदन पत्र','father name':'पिता का नाम','fathers name':'पिता का नाम',"father's name":'पिता का नाम','mother name':'माता का नाम','mothers name':'माता का नाम',"mother's name":'माता का नाम','husband name':'पति का नाम','full address':'पूरा पता','address':'पता','original':'मूल','photocopy':'फोटोकॉपी','xerox':'ज़ेरॉक्स','copy':'कॉपी','or':'या','and':'और'};
+const KEYS = Object.keys(HI).sort((a, b) => b.length - a.length);
+function hindi(line) {
+  let rest = line.toLowerCase().trim(), out = '';
+  let found = false;
+  while (rest) {
+    const k = KEYS.find(k => rest.startsWith(k) && !/^[a-z]/.test(rest.slice(k.length)));
+    if (k) { out += HI[k]; found = true; rest = rest.slice(k.length); continue; }
+    const gap = rest.match(/^([\s,.\/&+()\-:]+|\d+(?![\da-z]))/);
+    if (!gap) return '';
+    out += gap[0]; rest = rest.slice(gap[0].length);
+  }
+  return found ? out : '';
+}
 const id = new URLSearchParams(location.search).get('id') || '';
 try {
   const [snap, set] = await Promise.all([/^\w+$/.test(id) ? getDoc(doc(db, 'cards', id)) : null, getDoc(doc(db, 'site', 'settings'))]);
@@ -46,8 +61,15 @@ try {
       ico.style.background = /^#[0-9a-f]{6}$/i.test(c.color || '') ? c.color : '#2352d9';
     }
     const docs = (c.docs || '').split('\n').map(x => x.trim()).filter(Boolean);
-    $('h').hidden = !docs.length;
-    for (const x of docs) { const li = document.createElement('li'); li.textContent = x; $('l').append(li); }
+    $('h').hidden = false;
+    if (!docs.length) docs.push('Documents ki list ke liye WhatsApp par poochhein');
+    const u = (c.url || '').trim();
+    if (/^(https?:\/\/|[\w-]+(\.[\w-]+)+(\/|$))/i.test(u) && !/\.html$/i.test(u)) { $('link').href = /^https?:/i.test(u) ? u : 'https://' + u; $('link').hidden = false; }
+    for (const x of docs) { const li = document.createElement('li'); const [en, own] = x.split('|').map(t => t.trim());
+      const box = document.createElement('span'); box.textContent = en;
+      const h = own || hindi(en);
+      if (h) { const m = document.createElement('em'); m.textContent = h; box.append(m); }
+      li.append(box); $('l').append(li); }
     const p = set.exists() && /^\d{10}$/.test(set.data().phone || '') ? set.data().phone : '9102952861';
     $('wa').href = 'https://wa.me/91' + p + '?text=' + encodeURIComponent('Namaste, mujhe ' + c.title + ' ke liye apply karna hai.'); $('wa').hidden = false;
   }
