@@ -37,6 +37,41 @@ body{padding-bottom:90px}
 textarea{font-family:monospace;font-size:13px}input[type=color]{height:46px;padding:4px}
 .pick{max-height:200px;overflow:auto}#inote{display:block;color:#55618c;margin-top:4px}.row2{margin-bottom:14px}
 </style>
+<style>
+/* premium app design */
+:root{--ink:#0b1437;--mut:#6b7299;--line:#e6e9f7;--pri:#4f46e5;--grad:linear-gradient(135deg,#1e1b6e,#4f46e5 60%,#7c3aed)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+body{font-family:Poppins,'Segoe UI',system-ui,sans-serif;background:#f4f5fc;color:var(--ink)}
+header{background:var(--grad);padding:18px 18px 56px;border-radius:0 0 28px 28px}
+header h1{font-size:19px;font-weight:700;display:flex;align-items:center;gap:10px}
+header h1::before{content:"A";width:40px;height:40px;border-radius:13px;background:#fff;color:#4f46e5;display:flex;align-items:center;justify-content:center;font-weight:800;box-shadow:0 8px 18px #0003}
+main{margin-top:-40px}
+.box{border-radius:22px;padding:20px;border:1px solid var(--line);box-shadow:0 14px 34px #1e1b6e14;animation:up .35s ease both}
+h2{font-weight:700}
+input,select,textarea{border:1.5px solid var(--line);border-radius:14px;background:#f8f9ff;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--pri);box-shadow:0 0 0 4px #4f46e526;background:#fff}
+button.b{background:var(--grad);box-shadow:0 8px 18px #4f46e540;transition:transform .15s}button.b:active{transform:scale(.95)}
+button.b.alt{background:#eef0ff;color:#312e81;box-shadow:none}button.b.red{background:#fee2e2;color:#b91c1c;box-shadow:none}
+#login{max-width:420px;margin:0 auto}#login button.b{width:100%}
+.stats div{background:#fff!important;color:var(--mut)!important;border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 12px 26px #1e1b6e17;animation:up .4s ease both}
+.stats b{font-size:30px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats div:nth-child(2){animation-delay:.07s}.stats div:nth-child(3){animation-delay:.14s}
+.tabs{border-radius:24px 24px 0 0;box-shadow:0 -10px 30px #1e1b6e1f}.tabs button{color:var(--mut);background:transparent}
+.tabs button.on{background:var(--grad);color:#fff;box-shadow:0 8px 18px #4f46e54d}
+.item{border:1px solid var(--line);border-radius:18px;padding:12px;margin-top:10px;background:#fff;animation:up .3s ease both}
+#m{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;z-index:20;background:#0b1437;color:#fff;border-radius:40px;padding:11px 20px;font-size:13px;max-width:92vw;width:max-content;box-shadow:0 12px 30px #0005;animation:up .25s ease}#m:empty{display:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px}.chips button{border:1.5px solid var(--line);background:#fff;border-radius:40px;padding:8px 14px;font:inherit;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;color:var(--ink)}.chips button.on{background:#0b1437;border-color:#0b1437;color:#fff}
+.app{border:1px solid var(--line);border-radius:20px;padding:14px;margin-top:12px;background:#fff;box-shadow:0 8px 20px #1e1b6e0f;animation:up .3s ease both}
+.app .top{display:flex;gap:12px;align-items:center}.app .av{width:46px;height:46px;border-radius:15px;background:var(--grad);color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.app .who{flex:1;min-width:0;overflow-wrap:anywhere}.app small{display:block;color:var(--mut);font-size:12px}
+.badge{font-size:11.5px;font-weight:700;border-radius:40px;padding:5px 11px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,#fff);white-space:nowrap}
+.bar{height:8px;background:#eef0f8;border-radius:10px;margin:12px 0;overflow:hidden}.bar i{display:block;height:100%;width:var(--w);background:var(--c);border-radius:10px;animation:grow .9s ease both}@keyframes grow{from{width:0}}
+.acts{display:flex;flex-wrap:wrap;gap:8px}.acts button{border:1.5px solid var(--line);background:#fff;border-radius:40px;padding:8px 13px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--ink)}
+.acts button.ok{background:#16a34a;border-color:#16a34a;color:#fff}.acts button.wa{background:#e7f8ee;border-color:#bbe8cc;color:#15803d}.acts button.del{color:#b91c1c}
+@media(min-width:900px){body{padding-bottom:0}body:has(#panel:not([hidden])){padding-left:220px}.tabs{top:0;right:auto;width:220px;flex-direction:column;justify-content:flex-start;gap:6px;padding:100px 12px 12px;border-radius:0}.tabs button{flex:0 0 auto;flex-direction:row;gap:12px;font-size:14px;padding:13px 16px}#m{bottom:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 <header><h1>Arpana Admin Panel</h1><span><a href="arpana-jan-seva-kendra.html">Website</a> <button id="logout" hidden>Logout</button></span></header>
@@ -63,7 +98,7 @@ textarea{font-family:monospace;font-size:13px}input[type=color]{height:46px;padd
 <div class="box" id="cl"></div></section>
 <section id="track" hidden>
 <form class="box" id="tf"><h2 id="th">Naya application</h2><label for="tn">Customer ka naam</label><input id="tn" required maxlength="60"><label for="ts">Seva</label><input id="ts" required maxlength="60"><label for="tst">Status</label><select id="tst"><option>Jama hua</option><option>Process me hai</option><option>Document chahiye</option><option>Ban gaya</option><option>Reject hua</option></select><label for="tno">Note (Aadhaar / PAN number na likhein)</label><input id="tno" maxlength="150"><button class="b">Save</button><button class="b alt" type="reset">Cancel</button></form>
-<div class="box" id="tl"></div></section>
+<div class="box"><input id="tq" type="search" placeholder="Naam, seva ya Tracking ID khojein"><div class="chips" id="tc"></div><div id="tl"></div></div></section>
 <section id="set" hidden><form class="box" id="sf"><h2>Website ki jaankari</h2><label for="name">Kendra ka naam</label><input id="name"><label for="tagline">Tagline</label><input id="tagline"><label for="phone">Mobile (10 ank)</label><input id="phone" inputmode="numeric" pattern="[0-9]{10}"><label for="news">Latest Update (All Tools page)</label><input id="news"><button class="b">Save</button></form></section>
 <section id="setup" hidden><div class="box"><h2>Firestore Rules</h2><p>Ise Firebase Console &rarr; Firestore Database &rarr; Rules me paste karke Publish karein.</p><pre id="rules"></pre><button class="b" id="copy" type="button">Copy</button></div></section>
 </div></main>
@@ -210,26 +245,52 @@ $('cf').onsubmit = e => {
 };
 
 const newId = () => 'AJ' + Array.from(crypto.getRandomValues(new Uint8Array(8)), n => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[n % 32]).join('');
+const ST = { 'Jama hua': ['#2563eb', 25], 'Process me hai': ['#7c3aed', 65], 'Document chahiye': ['#d97706', 40], 'Ban gaya': ['#16a34a', 100], 'Reject hua': ['#dc2626', 100] };
+let apps = [], filter = 'Sab';
+const today = () => new Date().toLocaleDateString('en-IN');
 async function loadTrack() {
-  const list = [];
-  (await getDocs(collection(db, 'track'))).forEach(d => list.push({ id: d.id, ...d.data() }));
-  list.sort((a, b) => b.created - a.created);
-  $('n3').textContent = list.length;
-  $('tl').replaceChildren(el('h2', { textContent: 'Applications (' + list.length + ')' }));
-  for (const x of list) {
-    const msg = `Namaste ${x.name}, aapki ${x.service} ki Tracking ID: ${x.id}. Status: ${x.status}`;
-    $('tl').append(el('div', { className: 'item' },
-      el('div', { className: 't' }, el('b', { textContent: x.name + ' • ' + x.service }), el('small', { textContent: x.id + ' • ' + x.status + ' • ' + x.updated })),
-      btn('Edit', '', () => { tracking = x; $('th').textContent = 'Edit: ' + x.id; $('tn').value = x.name; $('ts').value = x.service; $('tst').value = x.status; $('tno').value = x.note || ''; $('tf').scrollIntoView({ behavior: 'smooth' }); }),
-      btn('WhatsApp', 'alt', () => window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank')),
-      btn('Delete', 'red', () => { if (confirm(x.id + ' delete karein?')) run(async () => { await deleteDoc(doc(db, 'track', x.id)); $('tf').reset(); await loadTrack(); }, 'Delete ho gaya'); })));
-  }
+  apps = [];
+  (await getDocs(collection(db, 'track'))).forEach(d => apps.push({ id: d.id, ...d.data() }));
+  apps.sort((a, b) => b.created - a.created);
+  drawTrack();
 }
+function drawTrack() {
+  $('n3').textContent = apps.length;
+  $('tc').replaceChildren(...['Sab', ...Object.keys(ST)].map(k => el('button', { type: 'button', className: k === filter ? 'on' : '', textContent: k + ' (' + (k === 'Sab' ? apps.length : apps.filter(x => x.status === k).length) + ')', onclick: () => { filter = k; drawTrack(); } })));
+  const q = $('tq').value.trim().toLowerCase();
+  const list = apps.filter(x => (filter === 'Sab' || x.status === filter) && (x.name + ' ' + x.service + ' ' + x.id).toLowerCase().includes(q));
+  $('tl').replaceChildren(...list.map(appCard));
+  if (!list.length) $('tl').append(el('p', { textContent: 'Koi application nahi hai.' }));
+}
+function setStatus(x, status) {
+  const { id, ...data } = x;
+  run(async () => { await setDoc(doc(db, 'track', id), { ...data, status, updated: today(), history: { ...x.history, [status]: today() } }); await loadTrack(); }, x.name + ': ' + status);
+}
+function appCard(x) {
+  const [color, w] = ST[x.status] || ST['Jama hua'];
+  const link = new URL('track.html?id=' + x.id, location.href).href;
+  const msg = `Namaste ${x.name}, aapki ${x.service} ki Tracking ID: ${x.id}. Status: ${x.status}. Yahan dekhein: ${link}`;
+  const act = (text, cls, fn) => el('button', { type: 'button', className: cls, textContent: text, onclick: fn });
+  const card = el('div', { className: 'app' },
+    el('div', { className: 'top' }, el('span', { className: 'av', textContent: (x.name || '?')[0].toUpperCase() }),
+      el('div', { className: 'who' }, el('b', { textContent: x.name }), el('small', { textContent: x.service + ' • ' + x.updated }), el('small', { textContent: x.id })),
+      el('span', { className: 'badge', textContent: x.status })),
+    el('div', { className: 'bar' }, el('i')),
+    el('div', { className: 'acts' },
+      ...[['Process me hai', '⏳ Process', ''], ['Document chahiye', '📄 Document chahiye', ''], ['Ban gaya', '✔ Complete', 'ok'], ['Reject hua', '✖ Reject', 'del']].filter(([k]) => k !== x.status).map(([k, t, c]) => act(t, c, () => setStatus(x, k))),
+      act('WhatsApp', 'wa', () => window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank')),
+      act('Edit', '', () => { tracking = x; $('th').textContent = 'Edit: ' + x.id; $('tn').value = x.name; $('ts').value = x.service; $('tst').value = x.status; $('tno').value = x.note || ''; $('tf').scrollIntoView({ behavior: 'smooth' }); }),
+      act('Delete', 'del', () => { if (confirm(x.id + ' delete karein?')) run(async () => { await deleteDoc(doc(db, 'track', x.id)); $('tf').reset(); await loadTrack(); }, 'Delete ho gaya'); })));
+  card.style.setProperty('--c', color); card.style.setProperty('--w', w + '%');
+  return card;
+}
+$('tq').oninput = drawTrack;
 $('tf').onreset = () => { tracking = null; $('th').textContent = 'Naya application'; };
 $('tf').onsubmit = e => {
   e.preventDefault();
   const id = tracking?.id || newId();
-  const data = { name: $('tn').value.trim(), service: $('ts').value.trim(), status: $('tst').value, note: $('tno').value.trim(), updated: new Date().toLocaleDateString('en-IN'), created: tracking?.created || Date.now() };
+  const data = { name: $('tn').value.trim(), service: $('ts').value.trim(), status: $('tst').value, note: $('tno').value.trim(), updated: today(), created: tracking?.created || Date.now() };
+  data.history = { ...tracking?.history, ...(tracking?.status !== data.status && { [data.status]: today() }) };
   run(async () => { await setDoc(doc(db, 'track', id), data); $('tf').reset(); await loadTrack(); }, 'Save ho gaya. Tracking ID: ' + id);
 };
 
