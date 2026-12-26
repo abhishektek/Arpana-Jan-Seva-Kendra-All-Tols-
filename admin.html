@@ -43,7 +43,7 @@ textarea{font-family:monospace;font-size:13px}input[type=color]{height:46px;padd
 <main>
 <form class="box" id="login"><h2>Admin Login</h2><label for="em">Email</label><input id="em" type="email" required autocomplete="username"><label for="pw">Password</label><input id="pw" type="password" required autocomplete="current-password"><button class="b">Login</button><div class="msg" id="lm"></div></form>
 <div id="panel" hidden>
-<div class="stats"><div><b id="n1">0</b>Tools</div><div><b id="n2">0</b>Services jodi</div><div><b id="n3">0</b>Applications</div></div>
+<div class="stats"><div><b id="n1">0</b>Tools</div><div><b id="n2">0</b>Services</div><div><b id="n3">0</b>Applications</div></div>
 <nav class="tabs"><button data-t="tool" class="on"><span class="ms">construction</span>Tools</button><button data-t="service"><span class="ms">business_center</span>Services</button><button data-t="track"><span class="ms">local_shipping</span>Tracking</button><button data-t="set"><span class="ms">language</span>Website</button><button data-t="setup"><span class="ms">settings</span>Setup</button></nav>
 <div class="msg" id="m" role="status"></div>
 <section id="cards">
@@ -60,8 +60,7 @@ textarea{font-family:monospace;font-size:13px}input[type=color]{height:46px;padd
 <label class="chk"><input type="checkbox" id="trending">Trending Tools me dikhayein</label><label class="chk"><input type="checkbox" id="popular">Popular Tools me dikhayein</label>
 <label>Aisa dikhega</label><div id="prev"></div></div>
 <label class="chk"><input type="checkbox" id="hide">Website par chhupayein</label><button class="b">Save</button><button class="b alt" type="reset">Cancel</button></form>
-<div class="box" id="cl"></div>
-<div class="row2" id="defs" hidden><button class="b red" type="button" id="deldef">Sab default sevayein hatayein</button><button class="b alt" type="button" id="restore">Hatayi hui default wapas laayein</button></div></section>
+<div class="box" id="cl"></div></section>
 <section id="track" hidden>
 <form class="box" id="tf"><h2 id="th">Naya application</h2><label for="tn">Customer ka naam</label><input id="tn" required maxlength="60"><label for="ts">Seva</label><input id="ts" required maxlength="60"><label for="tst">Status</label><select id="tst"><option>Jama hua</option><option>Process me hai</option><option>Document chahiye</option><option>Ban gaya</option><option>Reject hua</option></select><label for="tno">Note (Aadhaar / PAN number na likhein)</label><input id="tno" maxlength="150"><button class="b">Save</button><button class="b alt" type="reset">Cancel</button></form>
 <div class="box" id="tl"></div></section>
@@ -88,10 +87,6 @@ const safeImg = s => /^data:image\/jpeg;base64,/.test(s || '') ? s : '';
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const auth = getAuth(app);
 const $ = i => document.getElementById(i);
-const BUILTIN = {
-  tool: [],
-  service: [['pan', 'PAN Card'], ['voter', 'Voter ID'], ['caste', 'Jati Praman Patra'], ['residence', 'Niwas Praman Patra'], ['income', 'Aay Praman Patra'], ['forms', 'Job / Admission Form']]
-};
 let tab = 'tool', cards = {}, editing = null, image = '', tracking = null;
 const PALETTE = ['#ef1d26', '#12b347', '#8b1cf0', '#ff7a0f', '#08a9b8', '#3b30d8', '#e11d74', '#0650d8'];
 const colorOf = c => /^#[0-9a-f]{6}$/i.test(c.color || '') ? c.color : PALETTE[[...(c.title || '')].reduce((n, ch) => n + ch.charCodeAt(0), 0) % PALETTE.length];
@@ -164,28 +159,22 @@ async function loadCards() {
   drawCards();
 }
 function drawCards() {
-  const list = BUILTIN[tab].filter(([id]) => !cards[id]?.deleted).map(([id, title]) => ({ id, type: tab, builtin: true, ...cards[id], title: cards[id]?.title || title }))
-    .concat(Object.entries(cards).filter(([, c]) => c.type === tab && !c.builtin).map(([id, c]) => ({ id, ...c })));
+  const list = Object.entries(cards).filter(([, c]) => c.type === tab && !c.builtin).map(([id, c]) => ({ id, ...c }));
   stats();
   $('imp').hidden = tab !== 'tool' || list.length > 0;
   $('codebox').hidden = tab !== 'tool';
   $('docsbox').hidden = tab !== 'service';
-  $('defs').hidden = tab !== 'service';
   $('ready').hidden = $('ready').previousElementSibling.hidden = tab !== 'tool';
   document.querySelector('label[for=url]').textContent = tab === 'service' ? 'Link (khali chhodein to Apply page apne aap banega)' : 'Link (https://... ya tools/pdf.html)';
   $('cl').replaceChildren(el('h2', { textContent: (tab === 'tool' ? 'Sabhi Tools (' : 'Sabhi Services (') + list.length + ')' }));
   for (const c of list) {
     const row = el('div', { className: 'item' });
     row.append(iconBox(c));
-    row.append(el('div', { className: 't' }, el('b', { textContent: c.title }), el('small', { textContent: (c.builtin ? 'Pehle se bana' : 'Aapka joda') + (c.hidden ? ' • Chhupa hua' : '') })), btn('Edit', '', () => edit(c)));
-    if (c.builtin) row.append(btn('Delete', 'red', () => { if (confirm(c.title + ' website se hatayein?')) run(async () => { await removeDefault(c.id); $('cf').reset(); await loadCards(); }, 'Hata diya'); }));
-    if (!c.builtin) row.append(btn('Delete', 'red', () => { if (confirm(c.title + ' delete karein?')) run(async () => { await deleteDoc(doc(db, 'cards', c.id)); $('cf').reset(); await loadCards(); }, 'Delete ho gaya'); }));
+    row.append(el('div', { className: 't' }, el('b', { textContent: c.title }), el('small', { textContent: (c.hidden ? 'Chhupa hua' : 'Website par dikh raha hai') })), btn('Edit', '', () => edit(c)));
+    row.append(btn('Delete', 'red', () => { if (confirm(c.title + ' delete karein?')) run(async () => { await deleteDoc(doc(db, 'cards', c.id)); $('cf').reset(); await loadCards(); }, 'Delete ho gaya'); }));
     $('cl').append(row);
   }
 }
-const removeDefault = id => setDoc(doc(db, 'cards', id), { type: 'service', builtin: true, hidden: true, deleted: true });
-$('deldef').onclick = () => { if (confirm('Sabhi default sevayein website se hatayein?')) run(async () => { for (const [id] of BUILTIN.service) await removeDefault(id); $('cf').reset(); await loadCards(); }, 'Sab hata di'); };
-$('restore').onclick = () => run(async () => { for (const [id] of BUILTIN.service) if (cards[id]?.deleted) await deleteDoc(doc(db, 'cards', id)); $('cf').reset(); await loadCards(); }, 'Wapas aa gayi');
 function edit(c) {
   $('cf').reset();
   editing = c; image = c.image || '';
@@ -195,10 +184,10 @@ function edit(c) {
   $('ready').value = c.url || ''; if ($('ready').selectedIndex < 0) $('ready').value = '';
   $('auto').checked = !c.color; if (c.color) $('color').value = c.color;
   $('trending').checked = !!c.trending; $('popular').checked = !!c.popular;
-  $('extra').hidden = !!c.builtin; preview();
+  preview();
   $('cf').scrollIntoView({ behavior: 'smooth' });
 }
-$('cf').onreset = () => { editing = null; image = ''; $('ch').textContent = 'Naya card jodein'; $('extra').hidden = false; setTimeout(preview); };
+$('cf').onreset = () => { editing = null; image = ''; $('ch').textContent = 'Naya card jodein'; setTimeout(preview); };
 $('pic').onchange = async () => {
   const f = $('pic').files[0];
   if (!f) return;
@@ -216,7 +205,7 @@ $('cf').onsubmit = e => {
   const url = $('url').value.trim();
   if (url && !safeUrl(url)) return say('Link https:// se shuru karein ya .html page ka naam dein');
   const id = editing ? editing.id : 'c' + Date.now();
-  const data = { type: tab, builtin: !!editing?.builtin, title: $('title').value.trim(), desc: $('desc').value.trim(), url, image, category: $('category').value.trim(), icon: $('icon').value.trim(), color: $('auto').checked ? '' : $('color').value, code: tab === 'tool' ? $('code').value.trim() : '', docs: tab === 'service' ? $('docs').value.trim() : '', trending: $('trending').checked, popular: $('popular').checked, hidden: $('hide').checked, order: editing?.order || Date.now() };
+  const data = { type: tab, builtin: false, title: $('title').value.trim(), desc: $('desc').value.trim(), url, image, category: $('category').value.trim(), icon: $('icon').value.trim(), color: $('auto').checked ? '' : $('color').value, code: tab === 'tool' ? $('code').value.trim() : '', docs: tab === 'service' ? $('docs').value.trim() : '', trending: $('trending').checked, popular: $('popular').checked, hidden: $('hide').checked, order: editing?.order || Date.now() };
   run(async () => { await setDoc(doc(db, 'cards', id), data); $('cf').reset(); await loadCards(); }, 'Save ho gaya');
 };
 
