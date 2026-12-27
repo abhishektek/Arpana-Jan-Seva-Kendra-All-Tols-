@@ -20,37 +20,42 @@ nav{display:flex;gap:22px;font-weight:700;font-size:13px;text-transform:uppercas
 #drop{max-width:860px;margin:0 auto 30px;text-align:center;padding:20px 14px 36px;border:2px dashed transparent;border-radius:20px}#drop.over{border-color:var(--red);background:#fdeceb}
 .big{background:var(--red);color:#fff;font-weight:700;font-size:22px;border-radius:14px;padding:22px 44px;box-shadow:0 8px 20px #e5322d40}
 #drop p{margin-top:12px;font-size:14px;color:#666}
-.work{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;max-width:1280px;margin:0 auto;padding:0 14px 30px;align-items:start}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;margin:0 auto;padding:0 14px 30px;align-items:start}.work aside{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}
 .card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 6px 20px #0000000f}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}.bar b{margin-right:auto;overflow-wrap:anywhere;min-width:0}
 .sm{background:#f0f0f5;border-radius:30px;padding:7px 14px;font-size:13px;font-weight:600}
-#pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+#pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;padding:8px 8px 0 0}
 .pg{position:relative;background:#f7f7fa;border:2px solid #e4e4ec;border-radius:12px;padding:8px;text-align:center;font-size:12px;font-weight:600}
-.pg .pic{height:140px;display:flex;align-items:center;justify-content:center;font-size:30px;color:#b4b4c4;overflow:hidden}
-.pg canvas{max-width:100%;max-height:100%;box-shadow:0 1px 6px #0003}
+.pg .pic{height:350px;display:flex;align-items:center;justify-content:center;font-size:30px;color:#b4b4c4;overflow:hidden}
+.pg canvas{max-width:100%;max-height:100%;box-shadow:0 2px 10px #0004;background:#fff}
+.pg{cursor:pointer}.pg>span{display:block;margin-top:8px;font-size:15px}
+.zoom{display:inline-block;margin-top:6px;background:var(--ink);color:#fff;border-radius:30px;padding:6px 12px;font-size:12px;font-weight:600}
+#view{position:fixed;inset:0;background:#000d;z-index:20;display:flex;flex-direction:column}#vbar{display:flex;gap:10px;justify-content:center;align-items:center;padding:10px;color:#fff;font-weight:700}#vbar button{background:#fff;border-radius:30px;padding:9px 18px;font-weight:700}#vbody{flex:1;overflow:auto;text-align:center;padding:0 10px 20px}#vbody canvas{width:min(900px,100%);background:#fff}
 .pg.on{border-color:var(--red);background:#fdeceb}.pg.on::after{content:"✓";position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
 h2{font-size:20px;text-align:center;margin-bottom:12px}
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}.modes button{border:2px solid #e4e4ec;background:#fff;border-radius:12px;padding:12px 6px;font-size:13px;font-weight:600}.modes button.on{border-color:var(--red);background:#fdeceb;color:var(--red)}
 .opt{margin-top:14px;font-size:14px}input{width:100%;margin-top:6px;padding:12px;border:1.5px solid #d8d8e2;border-radius:10px;font:inherit;font-size:16px}
 .go{width:100%;margin-top:16px;background:var(--red);color:#fff;border-radius:14px;padding:17px;font-weight:800;font-size:19px}.go:disabled{opacity:.6}
 #msg{text-align:center;font-weight:600;margin-top:10px;color:#b91c1c}#msg:empty{display:none}
-#out{margin-top:12px;max-height:320px;overflow:auto}#out a{display:flex;justify-content:space-between;gap:10px;background:#f4f4f8;border-radius:10px;padding:11px 14px;margin-top:8px;font-weight:600;font-size:13px;overflow-wrap:anywhere}
-#out a.zip{background:#16a34a;color:#fff;justify-content:center;font-size:15px}
-@media(max-width:850px){header{gap:10px;padding:0 12px}nav{display:none}.work{grid-template-columns:minmax(0,1fr)}#pages{grid-template-columns:repeat(3,minmax(0,1fr));max-height:52vh;overflow:auto;padding:8px 8px 0 0}.pg .pic{height:100px}}
+#out{margin-top:12px}#out a.main{background:#16a34a;color:#fff;justify-content:center;text-align:center;font-size:20px;font-weight:800;padding:18px 14px;box-shadow:0 8px 20px #16a34a55}#out a{display:flex;justify-content:space-between;gap:10px;background:#f4f4f8;border-radius:10px;padding:11px 14px;margin-top:8px;font-weight:600;font-size:13px;overflow-wrap:anywhere}
+
+@media(max-width:850px){header{gap:10px;padding:0 12px}nav{display:none}.work{grid-template-columns:minmax(0,1fr)}#pages{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-height:62vh;overflow:auto}.pg .pic{height:210px}.work aside{position:static;max-height:none}}
 </style>
 </head>
 <body>
 <header><a class="logo" href="../arpana-jan-seva-kendra.html">Arpana <b>PDF</b></a>
-<nav><a href="img-to-pdf.html">Image to PDF</a><a href="pdf.html">Merge PDF</a><a href="image.html">Compress Image</a></nav>
+<nav><a href="img-to-pdf.html">Image to PDF</a><a href="merge-pdf.html">Merge PDF</a><a href="image.html">Compress Image</a></nav>
 <a class="home" href="index.html">&larr; Tools</a></header>
 <section class="hero"><h1>Split PDF</h1><p>PDF ke page alag karein ya chune hue page ka naya PDF banayein.</p></section>
 <div id="drop"><button class="big pick" type="button">PDF file chunein</button><p>ya PDF yahan drag karke chhodein</p><p>Aapki file kahin upload nahi hoti</p></div>
 <input type="file" id="f" accept="application/pdf,.pdf" hidden>
+<div id="view" hidden><div id="vbar"><button type="button" id="prev">&larr;</button><span id="vn"></span><button type="button" id="next">&rarr;</button><button type="button" id="close">✕ Band karein</button></div><div id="vbody"></div></div>
 <div class="work" id="work" hidden>
 <section class="card"><div class="bar"><b id="name"></b><button class="sm" type="button" id="all">Sab chunein</button><button class="sm" type="button" id="none">Saaf karein</button><button class="sm pick" type="button">Dusri PDF</button></div><div id="pages"></div></section>
 <aside class="card"><h2>Split kaise karein?</h2>
-<div class="modes" id="modes"><button type="button" data-m="pick" class="on">Chune hue page<br>(1 PDF)</button><button type="button" data-m="each">Har page<br>alag file</button><button type="button" data-m="range">Range se<br>files</button><button type="button" data-m="every">Har N page<br>ki file</button></div>
+<div class="modes" id="modes"><button type="button" data-m="pick" class="on">Chune hue page<br>(1 PDF)</button><button type="button" data-m="each">Har page<br>alag file</button><button type="button" data-m="range">Range se<br>files</button><button type="button" data-m="every">Har N page<br>ki file</button><button type="button" data-m="remove" style="grid-column:1/-1">🗑 Chune page hatayein (baaki ka PDF)</button></div>
 <div class="opt" id="o-pick">Page par tap karke chunein. <b id="cnt">0 page chune</b></div>
+<div class="opt" id="o-remove" hidden>Jo page hatana hai us par tap karein. <b id="cnt2">0 page chune</b></div>
 <div class="opt" id="o-each" hidden>Har page ki alag PDF banegi.</div>
 <label class="opt" id="o-range" hidden>Page range (har range ki alag file)<input id="range" placeholder="jaise 1-3, 4, 5-8"></label>
 <label class="opt" id="o-every" hidden>Ek file me kitne page<input id="every" type="number" min="1" value="2" inputmode="numeric"></label>
@@ -80,7 +85,7 @@ const msg = t => $('msg').textContent = t;
 function clearOut() { urls.forEach(URL.revokeObjectURL); urls = []; $('out').replaceChildren(); msg(''); }
 function marks() {
   [...$('pages').children].forEach((d, i) => d.classList.toggle('on', picked.has(i)));
-  $('cnt').textContent = picked.size + ' page chune';
+  $('cnt').textContent = $('cnt2').textContent = picked.size + ' page chune';
 }
 async function open(file) {
   if (!file) return;
@@ -94,10 +99,13 @@ async function open(file) {
   $('drop').hidden = true; $('work').hidden = false;
   watch?.disconnect(); viewer = null;
   $('pages').replaceChildren(...Array.from({ length: total }, (_, i) => {
-    const d = document.createElement('button'); d.type = 'button'; d.className = 'pg';
+    const d = document.createElement('div'); d.tabIndex = 0; d.className = 'pg';
     const pic = document.createElement('div'); pic.className = 'pic'; pic.textContent = '📄';
-    d.append(pic, 'Page ' + (i + 1));
-    d.onclick = () => { if (mode !== 'pick') setMode('pick'); picked.has(i) ? picked.delete(i) : picked.add(i); clearOut(); marks(); };
+    const label = document.createElement('span'); label.textContent = 'Page ' + (i + 1);
+    const z = document.createElement('span'); z.className = 'zoom'; z.textContent = '🔍 Bada dekhein';
+    z.onclick = e => { e.stopPropagation(); zoom(i); };
+    d.append(pic, label, z);
+    d.onclick = () => { if (mode !== 'pick' && mode !== 'remove') setMode('pick'); picked.has(i) ? picked.delete(i) : picked.add(i); clearOut(); marks(); };
     return d;
   }));
   marks();
@@ -110,25 +118,44 @@ async function thumbs(mine) {
   lib.GlobalWorkerOptions.workerSrc = cdn + 'pdf.worker.min.mjs';
   const doc = await lib.getDocument({ data: bytes.slice(0) }).promise;
   if (mine !== run) return;
+  viewer = doc;
   watch = new IntersectionObserver(list => list.forEach(async e => {
     if (!e.isIntersecting) return;
     watch.unobserve(e.target);
     const page = await doc.getPage([...$('pages').children].indexOf(e.target) + 1);
-    const v = page.getViewport({ scale: 1 }), view = page.getViewport({ scale: 220 / Math.max(v.width, v.height) });
+    const v = page.getViewport({ scale: 1 }), view = page.getViewport({ scale: 800 / Math.max(v.width, v.height) });
     const c = document.createElement('canvas'); c.width = view.width; c.height = view.height;
     await page.render({ canvasContext: c.getContext('2d'), viewport: view }).promise;
     e.target.querySelector('.pic').replaceChildren(c);
   }), { rootMargin: '200px' });
   [...$('pages').children].forEach(d => watch.observe(d));
 }
+let at = 0;
+async function zoom(i) {
+  if (!viewer) {
+    const one = await PDFLib.PDFDocument.create(); one.addPage((await one.copyPages(src, [i]))[0]);
+    const u = URL.createObjectURL(new Blob([await one.save()], { type: 'application/pdf' }));
+    return void window.open(u, '_blank');
+  }
+  at = i; $('view').hidden = false; $('vn').textContent = 'Page ' + (i + 1) + ' / ' + total;
+  const page = await viewer.getPage(i + 1), v = page.getViewport({ scale: 1 }), view = page.getViewport({ scale: 1400 / v.width });
+  const c = document.createElement('canvas'); c.width = view.width; c.height = view.height;
+  await page.render({ canvasContext: c.getContext('2d'), viewport: view }).promise;
+  if (at === i) $('vbody').replaceChildren(c);
+}
+$('prev').onclick = () => at > 0 && zoom(at - 1);
+$('next').onclick = () => at < total - 1 && zoom(at + 1);
+$('close').onclick = () => { $('view').hidden = true; $('vbody').replaceChildren(); };
+addEventListener('keydown', e => { if ($('view').hidden) return; if (e.key === 'Escape') $('close').click(); if (e.key === 'ArrowLeft') $('prev').click(); if (e.key === 'ArrowRight') $('next').click(); });
 function setMode(m) {
   mode = m; clearOut();
   [...$('modes').children].forEach(b => b.classList.toggle('on', b.dataset.m === m));
-  for (const k of ['pick', 'each', 'range', 'every']) $('o-' + k).hidden = k !== m;
+  for (const k of ['pick', 'each', 'range', 'every', 'remove']) $('o-' + k).hidden = k !== m;
 }
 const span = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 function groups() {
   if (mode === 'pick') { if (!picked.size) throw 'Pehle page chunein'; return [[...picked].sort((a, b) => a - b)]; }
+  if (mode === 'remove') { if (!picked.size) throw 'Hatane wale page chunein'; const keep = span(0, total - 1).filter(i => !picked.has(i)); if (!keep.length) throw 'Sab page nahi hata sakte'; return [keep]; }
   if (mode === 'each') return span(0, total - 1).map(i => [i]);
   if (mode === 'every') { const n = +$('every').value; if (!Number.isInteger(n) || n < 1) throw 'Page ki sankhya sahi likhein'; return Array.from({ length: Math.ceil(total / n) }, (_, i) => span(i * n, Math.min(total, (i + 1) * n) - 1)); }
   const parts = $('range').value.split(',').map(x => x.trim()).filter(Boolean);
@@ -168,11 +195,12 @@ $('go').onclick = async () => {
     for (const [n, pages] of list.entries()) {
       const out = await PDFLib.PDFDocument.create();
       (await out.copyPages(src, pages)).forEach(p => out.addPage(p));
-      const tag = mode === 'pick' ? 'chune-page' : pages.length > 1 ? 'page-' + (pages[0] + 1) + '-' + (pages.at(-1) + 1) : 'page-' + (pages[0] + 1);
+      const tag = mode === 'pick' ? 'chune-page' : mode === 'remove' ? 'naya' : pages.length > 1 ? 'page-' + (pages[0] + 1) + '-' + (pages.at(-1) + 1) : 'page-' + (pages[0] + 1);
       files.push({ name: base + '-' + tag + (mode === 'range' ? '-' + (n + 1) : '') + '.pdf', data: await out.save(), count: pages.length });
     }
-    if (files.length > 1) link(zip(files), base + '-split.zip', '⬇ Sab ' + files.length + ' files (ZIP)', 'zip');
-    for (const f of files) link(new Blob([f.data], { type: 'application/pdf' }), f.name, '⬇ ' + f.name + ' (' + f.count + ' page)');
+    if (files.length > 1) link(zip(files), base + '-split.zip', '⬇ Sab ' + files.length + ' files Download (ZIP)', 'main');
+    for (const f of files) link(new Blob([f.data], { type: 'application/pdf' }), f.name, files.length > 1 ? '⬇ ' + f.name + ' (' + f.count + ' page)' : '⬇ Download PDF (' + f.count + ' page)', files.length > 1 ? '' : 'main');
+    $('out').firstChild.click();
     $('out').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   } catch (e) { msg('PDF nahi ban payi: ' + e.message); }
   $('go').disabled = false; $('go').textContent = 'PDF banayein';
