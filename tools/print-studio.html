@@ -9,58 +9,61 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
-:root{--pri:#4f46e5;--ink:#17173a}
-body{font-family:Poppins,'Segoe UI',system-ui,sans-serif;background:#f4f5fc;color:var(--ink);line-height:1.5}
-button,select,input{font:inherit;color:inherit}button{cursor:pointer;border:0}a{text-decoration:none}
-header{display:flex;justify-content:space-between;align-items:center;gap:10px;background:linear-gradient(135deg,#1e1b6e,#4f46e5 60%,#7c3aed);color:#fff;padding:14px 18px}
-header h1{font-size:20px}header a{color:#fff;background:#ffffff2e;border-radius:30px;padding:8px 16px;font-weight:600;white-space:nowrap}
-main{padding:14px;max-width:1400px;margin:0 auto}
-.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.modes button{background:#fff;border:2px solid #e6e9f7;border-radius:18px;padding:12px 6px;font-weight:700}.modes i{display:block;font-style:normal;font-size:28px}.modes small{display:block;font-weight:400;font-size:11px;color:#6b7299}.modes button.on{border-color:var(--pri);background:#eef0ff;box-shadow:0 8px 20px #4f46e533}
-#drop{margin-top:12px;border:2px dashed #b9bdf0;border-radius:20px;background:#fff;text-align:center;padding:22px 12px}#drop.over{background:#eef0ff;border-color:var(--pri)}
-.big{background:var(--pri);color:#fff;border-radius:40px;padding:14px 30px;font-weight:700;font-size:17px}#drop p{font-size:13px;color:#6b7299;margin-top:8px}
-.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:14px;margin-top:14px;align-items:start}
-.card{background:#fff;border-radius:20px;padding:14px;box-shadow:0 8px 24px #1e1b6e14}h2{font-size:16px;margin-bottom:10px}
-#items{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.it{cursor:grab;border:1.5px solid #e6e9f7;border-radius:16px;padding:10px;text-align:center}
-.it .pic{height:180px;display:flex;align-items:center;justify-content:center;background:#f4f5fc;border-radius:10px;cursor:pointer;overflow:hidden}.it canvas{max-width:100%;max-height:100%;box-shadow:0 2px 8px #0003}
-.it .note{font-size:11px;font-weight:600;margin:6px 0;color:#16a34a}.it .note.warn{color:#b45309}
-.row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}.row button,.row select,.row input{border:1px solid #d9dcf2;background:#fff;border-radius:30px;padding:6px 10px;font-size:12px;font-weight:600}.row input{width:64px}.row .x{color:#b91c1c}
-.prev{position:sticky;top:10px}#sheets{max-height:62vh;overflow:auto;background:#d9dcea;border-radius:12px;padding:10px}.pg{position:relative;width:100%;background:#fff;margin:0 auto 12px;box-shadow:0 3px 12px #0004;container-type:inline-size;overflow:hidden}
+:root{--pri:#4f46e5;--ink:#17173a;--mut:#6b7299;--line:#e3e6f5}
+body{font-family:Poppins,'Segoe UI',system-ui,sans-serif;background:#eef0f8;color:var(--ink);line-height:1.45;min-height:100vh;display:flex;flex-direction:column}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer;border:0}a{text-decoration:none}svg{width:1.35em;height:1.35em;flex-shrink:0}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;background:linear-gradient(135deg,#1e1b6e,#4f46e5 60%,#7c3aed);color:#fff;padding:10px 16px}
+header h1{font-size:18px}header a{color:#fff;background:#ffffff2e;border-radius:30px;padding:7px 14px;font-weight:600;white-space:nowrap;font-size:14px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;padding:10px 14px;box-shadow:0 2px 10px #1e1b6e14}
+.modes{display:flex;gap:4px;background:#eef0f8;border-radius:14px;padding:4px}.modes button{display:flex;align-items:center;gap:7px;background:none;border-radius:11px;padding:9px 16px;font-weight:600;font-size:14px}.modes button.on{background:var(--pri);color:#fff;box-shadow:0 6px 14px #4f46e54d}
+.adds{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}.btn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:10px 16px;font-weight:700;font-size:14px;background:#eef0ff;color:#312e81}.btn.pri{background:var(--pri);color:#fff}
+#scanbar{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;background:#dcfce7;color:#166534;font-weight:600;font-size:13px;padding:8px}#scanbar b{width:9px;height:9px;border-radius:50%;background:#16a34a;animation:blink 1s infinite alternate}@keyframes blink{to{opacity:.2}}#scanbar button{background:#fff;border-radius:20px;padding:4px 14px;font-weight:700;color:#b91c1c}
+#drop{margin:auto;width:min(760px,calc(100% - 28px));border:2px dashed #b9bdf0;border-radius:24px;background:#fff;text-align:center;padding:36px 16px}#drop.over{background:#eef0ff;border-color:var(--pri)}
+#drop h2{font-size:22px}#drop>p{color:var(--mut);font-size:13px;margin-top:6px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}.pair button{display:flex;flex-direction:column;align-items:center;gap:8px;border-radius:18px;padding:24px 10px;font-weight:700;background:var(--pri);color:#fff}.pair button+button{background:#0f766e}.pair svg{width:44px;height:44px}.pair small{font-weight:400;font-size:12px;opacity:.85}
+.work{display:grid;grid-template-columns:330px minmax(0,1fr) 300px;gap:12px;padding:12px;align-items:start}
+.card{background:#fff;border-radius:18px;padding:12px;box-shadow:0 6px 18px #1e1b6e12;min-width:0}h3{font-size:15px;margin-bottom:8px}
+#items{display:flex;flex-direction:column;gap:10px}.it{cursor:grab;border:1.5px solid var(--line);border-radius:14px;padding:8px;text-align:center}
+.it .pic{height:130px;display:flex;align-items:center;justify-content:center;background:#f1f2f9;border-radius:10px;cursor:pointer;overflow:hidden}.it canvas{max-width:100%;max-height:100%;box-shadow:0 2px 8px #0003;background:#fff}
+.it .note{font-size:11px;font-weight:600;margin:5px 0;color:#16a34a}.it .note.warn{color:#b45309}
+.row{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:5px}.row button,.row select,.row input{border:1px solid #d9dcf2;background:#fff;border-radius:9px;padding:5px 9px;font-size:12px;font-weight:600}.row input{width:60px}.row .x{color:#b91c1c}
+.mid{background:#cfd3e6;padding:0;overflow:hidden}.mid #tools{background:#fff;padding:8px 10px;text-align:center;border-bottom:1px solid var(--line)}#tools b{font-size:12px;font-weight:600;display:block}#tools .row button{padding:6px 11px;font-size:13px}
+#sheets{padding:16px}.pg{position:relative;width:100%;background:#fff;margin:0 auto 16px;box-shadow:0 6px 22px #0004;container-type:inline-size;overflow:hidden}
 .ob{position:absolute;cursor:grab;touch-action:none;user-select:none}.ob canvas{display:block;width:100%;height:100%;pointer-events:none;outline:1px solid #999}.ob.on{z-index:2}.ob.on canvas{outline:3px solid var(--pri)}
 .pg.guide::after{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:2px dashed #f43f5e}
-.set{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.set label{font-size:12px;font-weight:600}.set select{display:block;width:100%;margin-top:3px;border:1.5px solid #d9dcf2;border-radius:10px;padding:8px;background:#fff;font-size:13px}
-#tools{background:#eef0ff;border-radius:12px;padding:8px;margin-bottom:8px;text-align:center}#tools b{font-size:12px;font-weight:600;display:block}#tools .row button{padding:8px 11px;font-size:13px}
-.go{width:100%;margin-top:10px;border-radius:14px;padding:15px;font-weight:800;font-size:18px;background:#16a34a;color:#fff}.go.alt{background:var(--pri)}.go:disabled{opacity:.5}
-.tip{font-size:12px;color:#6b7299;margin-top:8px}
+.set label{display:block;font-size:12px;font-weight:600;margin-bottom:8px}.set select{display:block;width:100%;margin-top:3px;border:1.5px solid #d9dcf2;border-radius:10px;padding:8px;background:#fff;font-size:13px}
+.go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;border-radius:13px;padding:14px;font-weight:800;font-size:17px;background:#16a34a;color:#fff}.go.alt{background:var(--pri)}.go.soft{background:#eef0ff;color:#312e81;font-size:13px;padding:10px}.go:disabled{opacity:.5}
+.tip{font-size:11.5px;color:var(--mut);margin-top:8px}
 #ed{position:fixed;inset:0;background:#0b0b1fee;z-index:30;display:flex;flex-direction:column}#ed .row{padding:10px}#ed .row button{font-size:14px;padding:10px 16px}#ed .ok{background:#16a34a;border-color:#16a34a;color:#fff}
 #edbox{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:20px}#edc{max-width:100%;max-height:100%;touch-action:none}#ed p{color:#fff;text-align:center;font-size:13px;padding-top:10px}
 #print{display:none}
-@media(max-width:900px){.work{grid-template-columns:minmax(0,1fr)}.prev{position:static}}
-@media(max-width:560px){#items{grid-template-columns:repeat(2,minmax(0,1fr))}.it .pic{height:130px}header h1{font-size:16px}}
-@media print{body{background:#fff}body>*{display:none!important}#print{display:block!important}#print img{display:block;break-after:page}#print img:last-child{break-after:auto}}
+@media(min-width:1101px){body.has{height:100vh}body.has .work{flex:1;min-height:0;grid-template-rows:minmax(0,1fr);align-items:stretch}.work>*{overflow:auto;min-height:0}.mid{display:flex;flex-direction:column}#sheets{flex:1;overflow:auto;min-height:0}}
+@media(max-width:1100px){.work{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mid{grid-column:1/-1;order:-1}}
+@media(max-width:700px){.work{grid-template-columns:minmax(0,1fr)}.modes{width:100%}.modes button{flex:1;flex-direction:column;gap:2px;padding:7px 4px;font-size:12px}.adds{width:100%;margin:0}.adds .btn{flex:1}.pair{grid-template-columns:1fr}}
+@media print{body{background:#fff;display:block;height:auto!important}body>*{display:none!important}#print{display:block!important}#print img{display:block;break-after:page}#print img:last-child{break-after:auto}}
 </style>
 </head>
 <body>
-<header><h1>🖨 Arpana Print Studio</h1><a href="index.html">&larr; Tools</a></header>
-<main>
-<div class="modes" id="modes">
-<button type="button" data-m="id" class="on"><i>🪪</i>ID Card<small>asli size me</small></button>
-<button type="button" data-m="doc"><i>📄</i>Document<small>poora A4 page</small></button>
-<button type="button" data-m="photo"><i>🖼</i>Photo<small>passport size</small></button></div>
-<div id="drop"><button type="button" class="big" id="pick">+ Photo ya PDF daalein</button><p>Upar type chunein, phir file daalein (kai file ek saath). Drag ya Ctrl+V bhi chalega. File kahin upload nahi hoti.</p></div>
+<header><h1>Arpana Print Studio</h1><a href="index.html">&larr; Tools</a></header>
+<div class="top">
+<div class="modes" id="modes"><button type="button" data-m="id" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.6-1.6 1.7-2.3 3-2.3s2.4.7 3 2.3M14 10h4.5M14 13.5h4.5"/></svg>ID Card</button><button type="button" data-m="doc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>Document</button><button type="button" data-m="photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>Photo</button></div>
+<div class="adds" id="adds" hidden><button type="button" class="btn pri" id="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5M7.5 9.5L12 5l4.5 4.5M5 19h14"/></svg>Aur file</button><button type="button" class="btn" id="scan2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h16v5H4zM5 14L18 7M7 17h.01"/></svg>Scanner se</button></div></div>
+<div id="scanbar" hidden><b></b><span id="scantext"></span><button type="button" id="stop">Band karein</button></div>
+<div id="drop"><h2>Pehle upar type chunein, phir file laayein</h2><p>ID card ka aage aur peeche ek saath bhi daal sakte hain.</p>
+<div class="pair"><button type="button" id="pick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5M7.5 9.5L12 5l4.5 4.5M5 19h14"/></svg><span>Photo ya PDF daalein</span><small>WhatsApp se aayi file, drag ya Ctrl+V</small></button><button type="button" id="scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h16v5H4zM5 14L18 7M7 17h.01"/></svg><span>Scanner se lein</span><small>Scan hote hi apne aap yahan aayegi</small></button></div>
+<p>File kahin upload nahi hoti.</p></div>
 <input type="file" id="f" accept="image/*,application/pdf,.pdf" multiple hidden>
 <div class="work" id="work" hidden>
-<section class="card"><h2 id="count"></h2><div id="items"></div></section>
-<aside class="card prev"><h2 id="pc">Page preview</h2>
+<section class="card"><h3 id="count"></h3><div id="items"></div></section>
+<section class="card mid"><div id="tools"><b id="sel"></b>
+<div class="row" id="ctl" hidden><button type="button" data-a="left">◀</button><button type="button" data-a="up">▲</button><button type="button" data-a="down">▼</button><button type="button" data-a="right">▶</button><button type="button" data-a="small">− Chhota</button><button type="button" data-a="big">+ Bada</button><button type="button" data-a="center">Beech me</button><button type="button" data-a="real">100%</button></div></div>
+<div id="sheets"></div></section>
+<aside class="card"><h3 id="pc">Page preview</h3>
 <div class="set"><label>Paper size<select id="paper"><option value="210x297">A4</option><option value="215.9x279.4">Letter</option><option value="215.9x355.6">Legal</option><option value="148x210">A5</option><option value="297x420">A3</option><option value="101.6x152.4">4×6 inch (photo)</option><option value="127x177.8">5×7 inch (photo)</option></select></label>
+<label>ID card aage-peeche<select id="cardlay"><option value="side">Saath-saath</option><option value="stack">Upar-niche</option></select></label>
 <label>Automatic jagah<select id="align"><option value="mid">Page ke beech me</option><option value="top">Upar se</option></select></label></div>
-<div id="tools"><b id="sel">Preview me kisi card ya photo ko dabayein, ya pakad kar kheenchein</b>
-<div class="row" id="ctl" hidden><button type="button" data-a="left">◀</button><button type="button" data-a="up">▲</button><button type="button" data-a="down">▼</button><button type="button" data-a="right">▶</button><button type="button" data-a="small">➖ Chhota</button><button type="button" data-a="big">➕ Bada</button><button type="button" data-a="center">◎ Beech me</button><button type="button" data-a="real">100%</button></div>
-<div class="row"><button type="button" id="reset">✨ Sab automatic lagayein</button></div></div>
-<div id="sheets"></div>
-<button type="button" class="go" id="doprint">🖨 Print karein</button><button type="button" class="go alt" id="save">⬇ PDF Download</button>
+<button type="button" class="go" id="doprint">Print karein</button><button type="button" class="go alt" id="save">PDF Download</button>
+<button type="button" class="go soft" id="reset">Sab automatic lagayein</button><button type="button" class="go soft" id="clear">Sab hatayein (naya customer)</button>
 <p class="tip">Print box me <b>wahi Paper size</b> aur <b>Scale: 100% / Actual size</b> rakhein, tabhi ID card asli size me niklega.</p></aside></div>
-</main>
 <div id="ed" hidden><p>Chaaron gol nishaan ko card ya kagaz ke chaar kono par le jaayein</p><div id="edbox"><canvas id="edc"></canvas></div>
 <div class="row"><button type="button" id="edauto">✨ Auto</button><button type="button" id="edfull">Poori photo</button><button type="button" id="edrot">↻ Ghumayein</button><button type="button" id="edcancel">Cancel</button><button type="button" class="ok" id="edok">✔ Theek hai</button></div></div>
 <div id="print"></div><style id="pagecss"></style>
@@ -211,9 +214,49 @@ function settle(it) {
   const q = it.quad;
   if (dist(q[0], q[3]) > dist(q[0], q[1]) * 1.15) turn(it, 1);
 }
-function addCanvas(src, name) {
-  const it = { src, name, scale: 1, pos: {}, mode, filter: mode === 'doc' ? 'clean' : 'orig', size: 'p', copies: 6 };
-  auto(it); settle(it); make(it); items.push(it);
+/* safed scanner bed par rakhe ek ya kai card alag alag dhoondhna */
+function detectScan(src) {
+  const k = 600 / Math.max(src.width, src.height), c = canvas(src.width * k, src.height * k), x = c.getContext('2d', { willReadFrequently: true });
+  x.filter = 'blur(1px)'; x.drawImage(src, 0, 0, c.width, c.height);
+  const W = c.width, H = c.height, d = x.getImageData(0, 0, W, H).data, edge = [[], [], []];
+  for (let i = 3; i < W - 3; i++) for (const j of [3, H - 4]) for (let n = 0; n < 3; n++) edge[n].push(d[(j * W + i) * 4 + n]);
+  for (let j = 3; j < H - 3; j++) for (const i of [3, W - 4]) for (let n = 0; n < 3; n++) edge[n].push(d[(j * W + i) * 4 + n]);
+  const bg = edge.map(a => a.sort((p, q) => p - q)[a.length >> 1]);
+  if (bg[0] * .3 + bg[1] * .59 + bg[2] * .11 < 205) return [];
+  let mask = new Uint8Array(W * H);
+  for (let j = 3; j < H - 3; j++) for (let i = 3; i < W - 3; i++) { const p = (j * W + i) * 4; mask[j * W + i] = Math.hypot(d[p] - bg[0], d[p + 1] - bg[1], d[p + 2] - bg[2]) > 11 ? 1 : 0; }
+  for (let t = 0; t < 3; t++) { const n = mask.slice(); for (let p = W; p < W * H - W; p++) if (mask[p - 1] || mask[p + 1] || mask[p - W] || mask[p + W]) n[p] = 1; mask = n; }
+  const seen = new Uint8Array(W * H), found = [];
+  for (let s = 0; s < W * H; s++) {
+    if (seen[s] || !mask[s]) continue;
+    const stack = [s], rows = new Map(); seen[s] = 1;
+    while (stack.length) {
+      const p = stack.pop(), px = p % W, py = (p / W) | 0, r = rows.get(py);
+      if (!r) rows.set(py, [px, px]); else { r[0] = Math.min(r[0], px); r[1] = Math.max(r[1], px); }
+      for (const q of [px > 0 && p - 1, px < W - 1 && p + 1, py > 0 && p - W, py < H - 1 && p + W]) if (q !== false && !seen[q] && mask[q]) { seen[q] = 1; stack.push(q); }
+    }
+    const pts = []; let area = 0; for (const [py, [a, b]] of rows) { pts.push([a, py], [b + 1, py]); area += b - a + 1; }
+    const pick = f => pts.reduce((m, p) => f(p) < f(m) ? p : m);
+    const q = [pick(p => p[0] + p[1]), pick(p => p[1] - p[0]), pick(p => -p[0] - p[1]), pick(p => p[0] - p[1])];
+    let qa = 0; q.forEach((p, i) => { const n = q[(i + 1) % 4]; qa += p[0] * n[1] - n[0] * p[1]; }); qa = Math.abs(qa) / 2;
+    const wide = (dist(q[0], q[1]) + dist(q[3], q[2])) / 2, tall = (dist(q[0], q[3]) + dist(q[1], q[2])) / 2, ratio = Math.max(wide, tall) / Math.min(wide, tall);
+    if (qa < W * H * .025 || qa > W * H * .45 || ratio < 1.25 || ratio > 2 || area / qa < .85 || area / qa > 1.2) continue;
+    const cx = q.reduce((v, p) => v + p[0], 0) / 4, cy = q.reduce((v, p) => v + p[1], 0) / 4;
+    found.push({ cx, cy, quad: q.map(p => { const L = Math.hypot(p[0] - cx, p[1] - cy) || 1, cut = 3.5 / L; return [(p[0] + (cx - p[0]) * cut) / k, (p[1] + (cy - p[1]) * cut) / k]; }) });
+  }
+  /* upar se niche, phir baayein se daayein */
+  return found.sort((a, b) => Math.abs(a.cy - b.cy) > 40 ? a.cy - b.cy : a.cx - b.cx).map(f => f.quad);
+}
+function addCanvas(src, name, isPdf) {
+  const base = () => ({ src, name, scale: 1, pos: {}, mode, filter: mode === 'doc' ? 'clean' : 'orig', size: 'p', copies: 6 });
+  const cards = mode === 'id' ? detectScan(src) : [];
+  for (const quad of cards.length ? cards : [null]) {
+    const it = base();
+    if (quad) { it.quad = quad; it.found = true; }
+    else if (isPdf && mode === 'doc') { it.quad = full(src); it.found = false; }
+    else auto(it);
+    settle(it); make(it); items.push(it);
+  }
 }
 function shrink(source, w, h) {
   const k = Math.min(1, 2400 / Math.max(w, h)), c = canvas(w * k, h * k), x = c.getContext('2d', { willReadFrequently: true });
@@ -232,13 +275,14 @@ async function addPdf(file) {
     const page = await doc.getPage(n), v = page.getViewport({ scale: 1 }), view = page.getViewport({ scale: 2200 / Math.max(v.width, v.height) });
     const c = canvas(view.width, view.height);
     await page.render({ canvasContext: c.getContext('2d', { willReadFrequently: true }), viewport: view }).promise;
-    addCanvas(c, file.name + ' • page ' + n);
+    addCanvas(c, file.name + ' • page ' + n, true);
   }
 }
 async function add(files) {
   const bad = [];
   for (const f of files) {
-    $('pick').textContent = 'Lag raha hai...';
+    $('more').lastChild.textContent = 'Lag raha hai...';
+    $('pick').querySelector('span').textContent = 'Lag raha hai...';
     await new Promise(r => setTimeout(r, 30));
     try {
       if (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) await addPdf(f);
@@ -246,18 +290,21 @@ async function add(files) {
     } catch { bad.push(f.name); }
     draw();
   }
-  $('pick').textContent = '+ Photo ya PDF daalein';
+  $('more').lastChild.textContent = 'Aur file';
+  $('pick').querySelector('span').textContent = 'Photo ya PDF daalein';
   if (bad.length) alert('Ye file nahi khuli:\n' + bad.join('\n'));
 }
 function change(it) { make(it); draw(); }
 function draw() {
-  $('work').hidden = !items.length;
-  $('count').textContent = 'Aapki files (' + items.length + ')';
+  $('work').hidden = $('adds').hidden = !items.length;
+  $('drop').hidden = !!items.length;
+  document.body.classList.toggle('has', !!items.length);
+  $('count').textContent = 'Files (' + items.length + ')';
   $('items').replaceChildren(...items.map((it, i) => {
     const btn = (text, fn, cls = '') => el('button', { type: 'button', textContent: text, className: cls, onclick: fn });
     const sel = (value, opts, fn) => { const s = el('select', {}, ...opts.map(([v, t]) => el('option', { value: v, textContent: t }))); s.value = value; s.onchange = () => fn(s.value); return s; };
     const view = canvas(it.out.width, it.out.height); view.getContext('2d').drawImage(it.out, 0, 0);
-    const note = it.mode === 'photo' ? 'Kone ya crop badalne ke liye photo dabayein' : it.found ? '✔ Apne aap sidha kiya, ek baar dekh lein' : 'Kone apne aap nahi mile, "Sidha karein" dabayein';
+    const note = it.mode === 'photo' ? 'Kone ya crop badalne ke liye photo dabayein' : it.mode === 'doc' && !it.found ? '✔ Poora page liya gaya' : it.found ? '✔ Apne aap sidha kiya, ek baar dekh lein' : 'Kone apne aap nahi mile, "Sidha karein" dabayein';
     const row = el('div', { className: 'row' },
       sel(it.mode, [['id', 'ID Card'], ['doc', 'Document'], ['photo', 'Photo']], v => { it.mode = v; it.filter = v === 'doc' ? 'clean' : 'orig'; auto(it); settle(it); change(it); }),
       sel(it.filter, [['orig', 'Asli rang'], ['clean', 'Saaf'], ['bw', 'B&W']], v => { it.filter = v; change(it); }));
@@ -268,7 +315,7 @@ function draw() {
     }
     const card = el('div', { className: 'it', draggable: true },
       el('div', { className: 'pic', onclick: () => edit(it) }, view),
-      el('div', { className: 'note' + (it.found || it.mode === 'photo' ? '' : ' warn'), textContent: note }),
+      el('div', { className: 'note' + (it.found || it.mode !== 'id' ? '' : ' warn'), textContent: note }),
       row,
       el('div', { className: 'row' }, btn('✂ Sidha karein', () => edit(it)), btn('↻', () => { turn(it, 1); change(it); }),
         btn('←', () => { if (i) { items.splice(i - 1, 0, items.splice(i, 1)[0]); draw(); } }), btn('→', () => { if (i < items.length - 1) { items.splice(i + 1, 0, items.splice(i, 1)[0]); draw(); } }),
@@ -301,7 +348,7 @@ function layout() {
       const cw = Math.min(base[0], base[0] * ratio / (base[0] / base[1])), ch = cw / ratio;
       const k = Math.min(it.scale, PW / cw, PH / ch), w = cw * k, h = ch * k;
       if (page < 0 || row === 'full') fresh();
-      if (row && row.w + G + w > PW - 2 * M + .5) { y += row.h + G; row = null; }
+      if (row && (row.w + G + w > PW - 2 * M + .5 || ($('cardlay').value === 'stack' && it.mode === 'id'))) { y += row.h + G; row = null; }
       if (y + h > PH - M + .5 && y > M) fresh();
       if (!row) { row = { page, y, h: 0, w: -G, list: [] }; rows.push(row); }
       row.list.push({ it, n, w, h }); row.w += G + w; row.h = Math.max(row.h, h);
@@ -327,7 +374,7 @@ function place(div, o) {
   Object.assign(div.style, { left: o.x / PW * 100 + '%', top: o.y / PH * 100 + '%', width: o.w / PW * 100 + '%', height: o.h / PH * 100 + '%' });
 }
 function preview() {
-  const boxes = Array.from({ length: pageCount }, () => { const d = el('div', { className: 'pg' }); d.style.aspectRatio = paper[0] + ' / ' + paper[1]; d.style.maxWidth = 60 * paper[0] / paper[1] + 'vh'; return d; });
+  const boxes = Array.from({ length: pageCount }, () => { const d = el('div', { className: 'pg' }); d.style.aspectRatio = paper[0] + ' / ' + paper[1]; d.style.maxWidth = 'calc((100vh - 270px) * ' + paper[0] / paper[1] + ')'; return d; });
   for (const o of spots) {
     const c = canvas(Math.min(500, o.it.out.width), Math.min(500, o.it.out.width) * o.it.out.height / o.it.out.width);
     c.getContext('2d').drawImage(o.it.out, 0, 0, c.width, c.height);
@@ -342,7 +389,7 @@ function preview() {
 function controls() {
   const o = spots.find(isPicked);
   $('ctl').hidden = !o;
-  $('sel').textContent = o ? (o.it.mode === 'doc' ? 'Document chuna hai (kheench kar ya ◀▲▼▶ se khiskayein)' : 'Size: ' + Math.round(o.it.scale * 100) + '% (100% = asli size)') : 'Preview me kisi card ya photo ko dabayein, ya pakad kar kheenchein';
+  $('sel').textContent = o ? (o.it.mode === 'doc' ? 'Document chuna hai (kheench kar ya ◀▲▼▶ se khiskayein)' : 'Size: ' + Math.round(o.it.scale * 100) + '% (100% = asli size)') : 'Card ya photo ko pakad kar kheenchein, ya dabakar button se khiskayein';
   for (const b of $('ctl').children) if (['small', 'big', 'real'].includes(b.dataset.a)) b.hidden = o?.it.mode === 'doc';
 }
 const keep = o => o.it.pos[o.n] = { page: o.page, cx: o.x + o.w / 2, cy: o.y + o.h / 2 };
@@ -389,6 +436,8 @@ $('ctl').onclick = e => {
 };
 const resetAll = () => { items.forEach(it => { it.pos = {}; it.scale = 1; }); picked = null; layout(); };
 $('reset').onclick = resetAll;
+$('cardlay').onchange = () => { items.forEach(it => it.pos = {}); layout(); };
+$('clear').onclick = () => { if (confirm('Saari files hata dein?')) { items = []; picked = null; draw(); } };
 $('align').onchange = () => { items.forEach(it => it.pos = {}); layout(); };
 $('paper').onchange = () => { paper = $('paper').value.split('x').map(Number); items.forEach(it => it.pos = {}); layout(); };
 /* print / PDF ke liye poori quality wale page */
@@ -438,7 +487,35 @@ $('edrot').onclick = () => { turn(E, 1); load(); };
 $('edcancel').onclick = () => $('ed').hidden = true;
 $('edok').onclick = () => { Object.assign(E.it, { src: E.src, quad: E.quad, found: true }); $('ed').hidden = true; change(E.it); };
 [...$('modes').children].forEach(b => b.onclick = () => { mode = b.dataset.m; [...$('modes').children].forEach(x => x.classList.toggle('on', x === b)); });
-$('pick').onclick = () => $('f').click();
+$('pick').onclick = $('more').onclick = () => $('f').click();
+/* scanner: website scanner ko khud nahi chala sakti, isliye scan wale folder par nazar rakhti hai */
+let watcher = null;
+function stopScan() { clearInterval(watcher); watcher = null; $('scanbar').hidden = true; }
+async function startScan() {
+  if (!window.showDirectoryPicker) return alert('Ye suvidha computer ke Chrome ya Edge me chalti hai. Yahan scan ki hui file "Photo ya PDF daalein" se daalein.');
+  alert('1. Agle box me wo folder chunein jisme scan save hota hai (jaise Pictures > Scans).\n2. Phir apne scanner software se JPG, PNG ya PDF me scan karein.\nNayi scan apne aap yahan aa jayegi.');
+  let dir; try { dir = await showDirectoryPicker(); } catch { return; }
+  stopScan();
+  const list = async () => { const out = []; for await (const h of dir.values()) if (h.kind === 'file' && /\.(jpe?g|png|bmp|webp|pdf)$/i.test(h.name)) out.push(await h.getFile()); return out; };
+  const key = f => f.name + '|' + f.lastModified + '|' + f.size;
+  const seen = new Set((await list()).map(key)), waiting = new Set();
+  let busy = false;
+  watcher = setInterval(async () => {
+    if (busy) return; busy = true;
+    try {
+      for (const f of await list()) {
+        const k = key(f);
+        if (seen.has(k) || !f.size) continue;
+        if (!waiting.has(k)) { waiting.add(k); continue; } /* file poori likhne ka intezaar */
+        seen.add(k); await add([f]);
+      }
+    } catch { stopScan(); alert('Scan folder ab nahi khul raha.'); }
+    busy = false;
+  }, 1500);
+  $('scanbar').hidden = false; $('scantext').textContent = '"' + dir.name + '" folder par nazar hai. Ab scan karein.';
+}
+$('scan').onclick = $('scan2').onclick = startScan;
+$('stop').onclick = stopScan;
 $('f').onchange = () => { add([...$('f').files]); $('f').value = ''; };
 addEventListener('dragover', e => { e.preventDefault(); if (dragFrom === null) $('drop').classList.add('over'); });
 addEventListener('dragleave', () => $('drop').classList.remove('over'));
