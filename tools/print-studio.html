@@ -18,6 +18,8 @@ header h1{font-size:18px}header a{color:#fff;background:#ffffff2e;border-radius:
 .modes{display:flex;gap:4px;background:#eef0f8;border-radius:14px;padding:4px}.modes button{display:flex;align-items:center;gap:7px;background:none;border-radius:11px;padding:9px 16px;font-weight:600;font-size:14px}.modes button.on{background:var(--pri);color:#fff;box-shadow:0 6px 14px #4f46e54d}
 .adds{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}.btn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:10px 16px;font-weight:700;font-size:14px;background:#eef0ff;color:#312e81}.btn.pri{background:var(--pri);color:#fff}
 #scanbar{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;background:#dcfce7;color:#166534;font-weight:600;font-size:13px;padding:8px}#scanbar b{width:9px;height:9px;border-radius:50%;background:#16a34a;animation:blink 1s infinite alternate}@keyframes blink{to{opacity:.2}}#scanbar button{background:#fff;border-radius:20px;padding:4px 14px;font-weight:700;color:#b91c1c}
+#help{position:fixed;inset:0;background:#0b0b1fb3;z-index:40;display:flex;align-items:center;justify-content:center;padding:16px}#help>div{background:#fff;border-radius:20px;padding:22px;max-width:470px;max-height:100%;overflow:auto}#help h2{font-size:19px;margin-bottom:6px}#help ol{margin:10px 0 10px 20px}#help li{margin-bottom:8px}#help a{color:var(--pri);font-weight:700}#help .row{margin-top:14px;justify-content:flex-start}#help .row .btn{font-size:14px;padding:10px 16px;border:0}#help .row .pri{background:var(--pri);color:#fff}
+.over{position:fixed;inset:0;background:#0b0b1fb3;z-index:41;display:flex;align-items:center;justify-content:center;padding:16px}.over>div{background:#fff;border-radius:20px;padding:22px;width:min(420px,100%)}#devlist{display:flex;flex-direction:column;gap:8px;margin-top:12px}#devlist .btn{border:0}
 #drop{margin:auto;width:min(760px,calc(100% - 28px));border:2px dashed #b9bdf0;border-radius:24px;background:#fff;text-align:center;padding:36px 16px}#drop.over{background:#eef0ff;border-color:var(--pri)}
 #drop h2{font-size:22px}#drop>p{color:var(--mut);font-size:13px;margin-top:6px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}.pair button{display:flex;flex-direction:column;align-items:center;gap:8px;border-radius:18px;padding:24px 10px;font-weight:700;background:var(--pri);color:#fff}.pair button+button{background:#0f766e}.pair svg{width:44px;height:44px}.pair small{font-weight:400;font-size:12px;opacity:.85}
 .work{display:grid;grid-template-columns:330px minmax(0,1fr) 300px;gap:12px;padding:12px;align-items:start}
@@ -46,11 +48,16 @@ header h1{font-size:18px}header a{color:#fff;background:#ffffff2e;border-radius:
 <header><h1>Arpana Print Studio</h1><a href="index.html">&larr; Tools</a></header>
 <div class="top">
 <div class="modes" id="modes"><button type="button" data-m="id" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.6-1.6 1.7-2.3 3-2.3s2.4.7 3 2.3M14 10h4.5M14 13.5h4.5"/></svg>ID Card</button><button type="button" data-m="doc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>Document</button><button type="button" data-m="photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>Photo</button></div>
-<div class="adds" id="adds" hidden><button type="button" class="btn pri" id="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5M7.5 9.5L12 5l4.5 4.5M5 19h14"/></svg>Aur file</button><button type="button" class="btn" id="scan2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h16v5H4zM5 14L18 7M7 17h.01"/></svg>Scanner se</button></div></div>
-<div id="scanbar" hidden><b></b><span id="scantext"></span><button type="button" id="stop">Band karein</button></div>
+<div class="adds" id="adds" hidden><button type="button" class="btn" id="dev" hidden>Scanner badlein</button><button type="button" class="btn pri" id="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5M7.5 9.5L12 5l4.5 4.5M5 19h14"/></svg>Aur file</button><button type="button" class="btn" id="scan2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h16v5H4zM5 14L18 7M7 17h.01"/></svg>Scan karein</button></div></div>
+<div id="scanbar" hidden><b></b><span>Scan ho raha hai... scanner ka dhakkan band rakhein</span></div>
+<div id="help" hidden><div><h2>Scanner helper chalu nahi hai</h2><p>Is computer par ek baar ye karein:</p>
+<ol><li>Helper file apne aap download ho rahi hai. Na ho to <a id="dl" href="Arpana-Scanner.bat" download>yahan dabayein</a>.</li><li>Us file par double click karein. Windows roke to <b>More info → Run anyway</b>.</li><li>Kaali window me <b>Y</b> likhkar Enter dabayein (agli baar apne aap chalega). Scan khud shuru ho jayega.</li></ol>
+<p>Browser poochhe "access this device / local network" to <b>Allow</b> karein.</p>
+<div class="row"><button type="button" id="retry" class="btn pri">Dobara Scan karein</button><button type="button" id="helpclose" class="btn">Band karein</button></div></div></div>
 <div id="drop"><h2>Pehle upar type chunein, phir file laayein</h2><p>ID card ka aage aur peeche ek saath bhi daal sakte hain.</p>
-<div class="pair"><button type="button" id="pick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5M7.5 9.5L12 5l4.5 4.5M5 19h14"/></svg><span>Photo ya PDF daalein</span><small>WhatsApp se aayi file, drag ya Ctrl+V</small></button><button type="button" id="scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h16v5H4zM5 14L18 7M7 17h.01"/></svg><span>Scanner se lein</span><small>Scan hote hi apne aap yahan aayegi</small></button></div>
+<div class="pair"><button type="button" id="pick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5M7.5 9.5L12 5l4.5 4.5M5 19h14"/></svg><span>Photo ya PDF daalein</span><small>WhatsApp se aayi file, drag ya Ctrl+V</small></button><button type="button" id="scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h16v5H4zM5 14L18 7M7 17h.01"/></svg><span>Scan karein</span><small>Scanner par rakhein aur dabayein</small></button></div>
 <p>File kahin upload nahi hoti.</p></div>
+<div id="devs" class="over" hidden><div><h2>Kaunsa scanner?</h2><div id="devlist"></div></div></div>
 <input type="file" id="f" accept="image/*,application/pdf,.pdf" multiple hidden>
 <div class="work" id="work" hidden>
 <section class="card"><h3 id="count"></h3><div id="items"></div></section>
@@ -488,34 +495,56 @@ $('edcancel').onclick = () => $('ed').hidden = true;
 $('edok').onclick = () => { Object.assign(E.it, { src: E.src, quad: E.quad, found: true }); $('ed').hidden = true; change(E.it); };
 [...$('modes').children].forEach(b => b.onclick = () => { mode = b.dataset.m; [...$('modes').children].forEach(x => x.classList.toggle('on', x === b)); });
 $('pick').onclick = $('more').onclick = () => $('f').click();
-/* scanner: website scanner ko khud nahi chala sakti, isliye scan wale folder par nazar rakhti hai */
-let watcher = null;
-function stopScan() { clearInterval(watcher); watcher = null; $('scanbar').hidden = true; }
-async function startScan() {
-  if (!window.showDirectoryPicker) return alert('Ye suvidha computer ke Chrome ya Edge me chalti hai. Yahan scan ki hui file "Photo ya PDF daalein" se daalein.');
-  alert('1. Agle box me wo folder chunein jisme scan save hota hai (jaise Pictures > Scans).\n2. Phir apne scanner software se JPG, PNG ya PDF me scan karein.\nNayi scan apne aap yahan aa jayegi.');
-  let dir; try { dir = await showDirectoryPicker(); } catch { return; }
-  stopScan();
-  const list = async () => { const out = []; for await (const h of dir.values()) if (h.kind === 'file' && /\.(jpe?g|png|bmp|webp|pdf)$/i.test(h.name)) out.push(await h.getFile()); return out; };
-  const key = f => f.name + '|' + f.lastModified + '|' + f.size;
-  const seen = new Set((await list()).map(key)), waiting = new Set();
-  let busy = false;
-  watcher = setInterval(async () => {
-    if (busy) return; busy = true;
-    try {
-      for (const f of await list()) {
-        const k = key(f);
-        if (seen.has(k) || !f.size) continue;
-        if (!waiting.has(k)) { waiting.add(k); continue; } /* file poori likhne ka intezaar */
-        seen.add(k); await add([f]);
-      }
-    } catch { stopScan(); alert('Scan folder ab nahi khul raha.'); }
-    busy = false;
-  }, 1500);
-  $('scanbar').hidden = false; $('scantext').textContent = '"' + dir.name + '" folder par nazar hai. Ab scan karein.';
+/* scan: computer par chal rahe Arpana Scanner helper se seedha scanner chalta hai */
+let scanning = false, scans = 0;
+const scanLabel = t => { $('scan').querySelector('span').textContent = t || 'Scan karein'; $('scan2').lastChild.textContent = t || 'Scan karein'; };
+const HELPER = 'http://localhost:8765', ask = path => fetch(HELPER + path, { headers: { 'X-Arpana': '1' }, cache: 'no-store' });
+let downloaded = false, polling = null;
+const saved = () => { try { return localStorage.getItem('scanner'); } catch { return null; } };
+let chosen = saved();
+const scanners = async () => { const r = await ask('/list'); if (!r.ok) throw new Error('helper'); return r.json(); };
+function choose(list) {
+  return new Promise(done => {
+    const close = id => { $('devs').hidden = true; if (id) { chosen = id; try { localStorage.setItem('scanner', id); } catch {} } done(id); };
+    $('devlist').replaceChildren(...list.map(d => el('button', { type: 'button', className: 'btn', textContent: d.name, onclick: () => close(d.id) })), el('button', { type: 'button', className: 'btn', textContent: 'Cancel', onclick: () => close(null) }));
+    $('devs').hidden = false;
+  });
 }
-$('scan').onclick = $('scan2').onclick = startScan;
-$('stop').onclick = stopScan;
+/* helper na mile to download karwa kar uske chalu hone ka intezaar */
+function waitForHelper() {
+  $('help').hidden = false;
+  if (!downloaded) { downloaded = true; $('dl').click(); }
+  clearInterval(polling);
+  const until = Date.now() + 300000;
+  let busy = false;
+  polling = setInterval(async () => {
+    if ($('help').hidden || Date.now() > until) return clearInterval(polling);
+    if (busy) return; busy = true;
+    try { await scanners(); clearInterval(polling); $('help').hidden = true; scanNow(); } catch {}
+    busy = false;
+  }, 2500);
+}
+async function scanNow() {
+  if (scanning) return;
+  scanning = true; $('help').hidden = true; clearInterval(polling); $('scan').disabled = $('scan2').disabled = true;
+  try {
+    let list;
+    try { list = await scanners(); } catch { waitForHelper(); return; }
+    if (!list.length) return alert('Scanner nahi mila. Printer on karein aur USB cable check karein.');
+    $('dev').hidden = list.length < 2;
+    let id = list.find(d => d.id === chosen)?.id || (list.length === 1 ? list[0].id : await choose(list));
+    if (!id) return;
+    scanLabel('Scan ho raha hai...'); $('scanbar').hidden = false;
+    const r = await ask('/scan?id=' + encodeURIComponent(id));
+    if (!r.ok) return alert(await r.text() || 'Scan nahi hua.');
+    const blob = await r.blob();
+    await add([new File([blob], 'Scan ' + (++scans) + (blob.type === 'image/bmp' ? '.bmp' : '.jpg'), { type: blob.type })]);
+  } catch { alert('Scan beech me ruk gaya. Helper ki kaali window check karein.'); }
+  finally { scanning = false; $('scan').disabled = $('scan2').disabled = false; scanLabel(); $('scanbar').hidden = true; }
+}
+$('scan').onclick = $('scan2').onclick = $('retry').onclick = scanNow;
+$('dev').onclick = async () => { try { await choose(await scanners()); } catch { waitForHelper(); } };
+$('helpclose').onclick = () => $('help').hidden = true;
 $('f').onchange = () => { add([...$('f').files]); $('f').value = ''; };
 addEventListener('dragover', e => { e.preventDefault(); if (dragFrom === null) $('drop').classList.add('over'); });
 addEventListener('dragleave', () => $('drop').classList.remove('over'));
