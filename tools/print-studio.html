@@ -17,9 +17,18 @@ header h1{font-size:18px}header a{color:#fff;background:#ffffff2e;border-radius:
 .top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;padding:10px 14px;box-shadow:0 2px 10px #1e1b6e14}
 .modes{display:flex;gap:4px;background:#eef0f8;border-radius:14px;padding:4px}.modes button{display:flex;align-items:center;gap:7px;background:none;border-radius:11px;padding:9px 16px;font-weight:600;font-size:14px}.modes button.on{background:var(--pri);color:#fff;box-shadow:0 6px 14px #4f46e54d}
 .adds{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}.btn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:10px 16px;font-weight:700;font-size:14px;background:#eef0ff;color:#312e81}.btn.pri{background:var(--pri);color:#fff}
-#scanbar{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;background:#dcfce7;color:#166534;font-weight:600;font-size:13px;padding:8px}#scanbar b{width:9px;height:9px;border-radius:50%;background:#16a34a;animation:blink 1s infinite alternate}@keyframes blink{to{opacity:.2}}#scanbar button{background:#fff;border-radius:20px;padding:4px 14px;font-weight:700;color:#b91c1c}
+#scanbar>div{text-align:center}#scanbar h2{font-size:18px;margin-top:10px}#scanbar p{font-size:13px;color:var(--mut);margin-bottom:14px}#scanbar .btn{margin:0 auto;border:0}
+.glass{position:relative;width:130px;height:160px;margin:0 auto 12px;border:3px solid var(--ink);border-radius:12px;padding:20px 16px;overflow:hidden;background:#f8fafc}.glass i{display:block;height:9px;border-radius:5px;background:#cbd5e1;margin-bottom:15px}
+.glass b{position:absolute;left:0;right:0;top:0;height:5px;background:#22c55e;box-shadow:0 0 18px 8px #22c55e88;animation:sweep 1.6s ease-in-out infinite alternate}@keyframes sweep{to{top:calc(100% - 5px)}}
+#pct{display:block;font-size:40px;font-weight:800;color:#16a34a;line-height:1.2}.track{height:16px;background:#e7efe9;border-radius:20px;overflow:hidden;margin-top:6px}
+#fill{height:100%;width:0;border-radius:20px;background:repeating-linear-gradient(45deg,#16a34a 0 12px,#22c55e 12px 24px);background-size:34px 34px;transition:width .3s;animation:stripes .8s linear infinite}@keyframes stripes{to{background-position:34px 0}}
+#scanbar.done .glass b{display:none}#scanbar.done .btn{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.glass b,#fill{animation:none}}
 #help{position:fixed;inset:0;background:#0b0b1fb3;z-index:40;display:flex;align-items:center;justify-content:center;padding:16px}#help>div{background:#fff;border-radius:20px;padding:22px;max-width:470px;max-height:100%;overflow:auto}#help h2{font-size:19px;margin-bottom:6px}#help ol{margin:10px 0 10px 20px}#help li{margin-bottom:8px}#help a{color:var(--pri);font-weight:700}#help .row{margin-top:14px;justify-content:flex-start}#help .row .btn{font-size:14px;padding:10px 16px;border:0}#help .row .pri{background:var(--pri);color:#fff}
 .over{position:fixed;inset:0;background:#0b0b1fb3;z-index:41;display:flex;align-items:center;justify-content:center;padding:16px}.over>div{background:#fff;border-radius:20px;padding:22px;width:min(420px,100%)}#devlist{display:flex;flex-direction:column;gap:8px;margin-top:12px}#devlist .btn{border:0}
+#fit{border-radius:10px;padding:7px 10px;margin-bottom:6px;font-size:13px;font-weight:700;background:#dcfce7;color:#166534}#fit.warn{background:#fef3c7;color:#92400e}#fit.bad{background:#fee2e2;color:#b91c1c}#fit:empty{display:none}
+#zoombar{display:flex;gap:6px;justify-content:center;align-items:center;background:#fff;padding:6px;border-bottom:1px solid var(--line)}#zoombar button{background:var(--pri);color:#fff;border-radius:10px;min-width:42px;height:36px;font-size:20px;font-weight:700;padding:0 10px}#zoombar #zfit{font-size:12px;background:#eef0ff;color:#312e81}#zoombar b{min-width:58px;text-align:center}
+#sheets{overflow:auto;max-height:75vh;touch-action:pan-x pan-y}@media(min-width:1101px){#sheets{max-height:none}}
 #drop{margin:auto;width:min(760px,calc(100% - 28px));border:2px dashed #b9bdf0;border-radius:24px;background:#fff;text-align:center;padding:36px 16px}#drop.over{background:#eef0ff;border-color:var(--pri)}
 #drop h2{font-size:22px}#drop>p{color:var(--mut);font-size:13px;margin-top:6px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}.pair button{display:flex;flex-direction:column;align-items:center;gap:8px;border-radius:18px;padding:24px 10px;font-weight:700;background:var(--pri);color:#fff}.pair button+button{background:#0f766e}.pair svg{width:44px;height:44px}.pair small{font-weight:400;font-size:12px;opacity:.85}
 .work{display:grid;grid-template-columns:330px minmax(0,1fr) 300px;gap:12px;padding:12px;align-items:start}
@@ -49,7 +58,11 @@ header h1{font-size:18px}header a{color:#fff;background:#ffffff2e;border-radius:
 <div class="top">
 <div class="modes" id="modes"><button type="button" data-m="id" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.6-1.6 1.7-2.3 3-2.3s2.4.7 3 2.3M14 10h4.5M14 13.5h4.5"/></svg>ID Card</button><button type="button" data-m="doc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>Document</button><button type="button" data-m="photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>Photo</button></div>
 <div class="adds" id="adds" hidden><button type="button" class="btn" id="dev" hidden>Scanner badlein</button><button type="button" class="btn pri" id="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5M7.5 9.5L12 5l4.5 4.5M5 19h14"/></svg>Aur file</button><button type="button" class="btn" id="scan2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h16v5H4zM5 14L18 7M7 17h.01"/></svg>Scan karein</button></div></div>
-<div id="scanbar" hidden><b></b><span>Scan ho raha hai... scanner ka dhakkan band rakhein</span></div>
+<div id="scanbar" class="over" hidden><div role="status">
+<div class="glass"><i></i><i></i><i></i><i></i><b></b></div>
+<strong id="pct">0%</strong><div class="track"><div id="fill"></div></div>
+<h2 id="stage">Scan ho raha hai...</h2><p id="hint">Scanner ka dhakkan band rakhein aur card na hilayein</p>
+<button type="button" id="cancel" class="btn">Cancel</button></div></div>
 <div id="help" hidden><div><h2>Scanner helper chalu nahi hai</h2><p>Is computer par ek baar ye karein:</p>
 <ol><li>Helper file apne aap download ho rahi hai. Na ho to <a id="dl" href="Arpana-Scanner.bat" download>yahan dabayein</a>.</li><li>Us file par double click karein. Windows roke to <b>More info → Run anyway</b>.</li><li>Kaali window me <b>Y</b> likhkar Enter dabayein (agli baar apne aap chalega). Scan khud shuru ho jayega.</li></ol>
 <p>Browser poochhe "access this device / local network" to <b>Allow</b> karein.</p>
@@ -61,12 +74,14 @@ header h1{font-size:18px}header a{color:#fff;background:#ffffff2e;border-radius:
 <input type="file" id="f" accept="image/*,application/pdf,.pdf" multiple hidden>
 <div class="work" id="work" hidden>
 <section class="card"><h3 id="count"></h3><div id="items"></div></section>
-<section class="card mid"><div id="tools"><b id="sel"></b>
+<section class="card mid"><div id="tools"><div id="fit" role="status"></div><b id="sel"></b>
 <div class="row" id="ctl" hidden><button type="button" data-a="left">◀</button><button type="button" data-a="up">▲</button><button type="button" data-a="down">▼</button><button type="button" data-a="right">▶</button><button type="button" data-a="small">− Chhota</button><button type="button" data-a="big">+ Bada</button><button type="button" data-a="center">Beech me</button><button type="button" data-a="real">100%</button></div></div>
+<div id="zoombar"><button type="button" id="zout" aria-label="Zoom out">−</button><b id="zval">100%</b><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zfit">Poora page</button></div>
 <div id="sheets"></div></section>
 <aside class="card"><h3 id="pc">Page preview</h3>
 <div class="set"><label>Paper size<select id="paper"><option value="210x297">A4</option><option value="215.9x279.4">Letter</option><option value="215.9x355.6">Legal</option><option value="148x210">A5</option><option value="297x420">A3</option><option value="101.6x152.4">4×6 inch (photo)</option><option value="127x177.8">5×7 inch (photo)</option></select></label>
 <label>ID card aage-peeche<select id="cardlay"><option value="side">Saath-saath</option><option value="stack">Upar-niche</option></select></label>
+<label>Document ek page par<select id="docup"><option value="1">1 document</option><option value="2">2 document (jod kar)</option></select></label>
 <label>Automatic jagah<select id="align"><option value="mid">Page ke beech me</option><option value="top">Upar se</option></select></label></div>
 <button type="button" class="go" id="doprint">Print karein</button><button type="button" class="go alt" id="save">PDF Download</button>
 <button type="button" class="go soft" id="reset">Sab automatic lagayein</button><button type="button" class="go soft" id="clear">Sab hatayein (naya customer)</button>
@@ -339,17 +354,19 @@ function draw() {
 function layout() {
   const [PW, PH] = paper, M = Math.min(8, PW * .05), G = 4;
   const auto = [], rows = [];
-  let page = -1, row = null, y = 0;
+  let page = -1, row = null, y = 0, slot = 0;
+  const up = +$('docup').value;
   const fresh = () => { page++; y = M; row = null; };
   for (const it of items) {
     const ratio = it.out.width / it.out.height;
     if (it.mode === 'doc') {
-      fresh();
-      const w = Math.min(PW - 2 * M, (PH - 2 * M) * ratio);
-      rows.push({ page, y: M, h: w / ratio, w, list: [{ it, n: 0, w, h: w / ratio }] });
-      row = 'full';
+      if (slot === 0 || row !== 'full') { fresh(); slot = 0; }
+      const room = (PH - 2 * M - G * (up - 1)) / up, w = Math.min(PW - 2 * M, room * ratio), top = M + slot * (room + G);
+      rows.push({ page, y: top, h: w / ratio, w, list: [{ it, n: 0, w, h: w / ratio }] });
+      row = 'full'; slot = (slot + 1) % up;
       continue;
     }
+    slot = 0;
     const base = it.mode === 'id' ? (ratio < 1 ? [CARD[1], CARD[0]] : CARD) : PHOTO[it.size];
     for (let n = 0; n < (it.mode === 'photo' ? it.copies : 1); n++) {
       const cw = Math.min(base[0], base[0] * ratio / (base[0] / base[1])), ch = cw / ratio;
@@ -381,7 +398,7 @@ function place(div, o) {
   Object.assign(div.style, { left: o.x / PW * 100 + '%', top: o.y / PH * 100 + '%', width: o.w / PW * 100 + '%', height: o.h / PH * 100 + '%' });
 }
 function preview() {
-  const boxes = Array.from({ length: pageCount }, () => { const d = el('div', { className: 'pg' }); d.style.aspectRatio = paper[0] + ' / ' + paper[1]; d.style.maxWidth = 'calc((100vh - 270px) * ' + paper[0] / paper[1] + ')'; return d; });
+  const boxes = Array.from({ length: pageCount }, () => { const d = el('div', { className: 'pg' }); d.style.aspectRatio = paper[0] + ' / ' + paper[1];  return d; });
   for (const o of spots) {
     const c = canvas(Math.min(500, o.it.out.width), Math.min(500, o.it.out.width) * o.it.out.height / o.it.out.width);
     c.getContext('2d').drawImage(o.it.out, 0, 0, c.width, c.height);
@@ -389,11 +406,51 @@ function preview() {
     place(d, o); grab(d, o); boxes[o.page].append(d);
   }
   $('sheets').replaceChildren(...boxes);
+  sizePages();
   $('pc').textContent = 'Page preview • ' + pageCount + ' page';
   $('doprint').disabled = $('save').disabled = !pageCount;
   controls();
 }
+/* note: sab poora fit hai ya kuch kat / dhak raha hai */
+function fitNote() {
+  const [PW, PH] = paper, box = $('fit'), where = n => 'page ' + (n + 1);
+  const over = spots.find((a, i) => spots.some((b, j) => j > i && a.page === b.page && a.x < b.x + b.w - .5 && b.x < a.x + a.w - .5 && a.y < b.y + b.h - .5 && b.y < a.y + a.h - .5));
+  const edge = spots.find(o => o.x < 4 || o.y < 4 || o.x + o.w > PW - 4 || o.y + o.h > PH - 4);
+  const count = Array.from({ length: pageCount }, (_, i) => spots.filter(o => o.page === i).length);
+  box.className = over ? 'bad' : edge ? 'warn' : '';
+  box.textContent = !spots.length ? '' : over ? '✖ Do cheezein ek dusre ke upar hain (' + where(over.page) + '). Kheench kar alag karein.'
+    : edge ? '⚠ Kinare ke bahut paas hai (' + where(edge.page) + '). Print me kat sakta hai, thoda andar karein.'
+    : '✔ Sab poora fit hai, kuch nahi kat raha • ' + count.map((n, i) => where(i) + ': ' + n).join(', ');
+}
+/* zoom: 100% = poora page screen par */
+let zoom = 1;
+function sizePages() {
+  const box = $('sheets'), ratio = paper[0] / paper[1], wide = box.clientWidth - 34;
+  const tall = innerWidth > 1100 ? Math.max(260, box.clientHeight - 34) : innerHeight * .68;
+  const w = Math.max(80, Math.min(wide, tall * ratio)) * zoom;
+  for (const d of box.children) d.style.width = w + 'px';
+  $('zval').textContent = Math.round(zoom * 100) + '%';
+}
+function setZoom(z) {
+  const box = $('sheets'), old = zoom;
+  zoom = Math.max(.5, Math.min(4, Math.round(z * 100) / 100));
+  const cx = box.scrollLeft + box.clientWidth / 2, cy = box.scrollTop + box.clientHeight / 2;
+  sizePages();
+  box.scrollLeft = cx * zoom / old - box.clientWidth / 2; box.scrollTop = cy * zoom / old - box.clientHeight / 2;
+}
+$('zin').onclick = () => setZoom(zoom + .25);
+$('zout').onclick = () => setZoom(zoom - .25);
+$('zfit').onclick = () => setZoom(1);
+$('sheets').addEventListener('wheel', e => { if (!e.ctrlKey) return; e.preventDefault(); setZoom(zoom * (e.deltaY < 0 ? 1.12 : 1 / 1.12)); }, { passive: false });
+/* phone par do ungli se */
+let pinch = 0;
+const gap = e => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+$('sheets').addEventListener('touchstart', e => { if (e.touches.length === 2) pinch = gap(e); }, { passive: true });
+$('sheets').addEventListener('touchmove', e => { if (e.touches.length !== 2 || !pinch) return; e.preventDefault(); const now = gap(e); setZoom(zoom * now / pinch); pinch = now; }, { passive: false });
+$('sheets').addEventListener('touchend', () => pinch = 0);
+addEventListener('resize', sizePages);
 function controls() {
+  fitNote();
   const o = spots.find(isPicked);
   $('ctl').hidden = !o;
   $('sel').textContent = o ? (o.it.mode === 'doc' ? 'Document chuna hai (kheench kar ya ◀▲▼▶ se khiskayein)' : 'Size: ' + Math.round(o.it.scale * 100) + '% (100% = asli size)') : 'Card ya photo ko pakad kar kheenchein, ya dabakar button se khiskayein';
@@ -427,7 +484,7 @@ function grab(div, o) {
     const up = () => {
       removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up);
       document.querySelectorAll('.pg').forEach(b => b.classList.remove('guide'));
-      if (moved) keep(o);
+      if (moved) { keep(o); fitNote(); }
     };
     addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
   };
@@ -443,7 +500,7 @@ $('ctl').onclick = e => {
 };
 const resetAll = () => { items.forEach(it => { it.pos = {}; it.scale = 1; }); picked = null; layout(); };
 $('reset').onclick = resetAll;
-$('cardlay').onchange = () => { items.forEach(it => it.pos = {}); layout(); };
+$('docup').onchange = $('cardlay').onchange = () => { items.forEach(it => it.pos = {}); layout(); };
 $('clear').onclick = () => { if (confirm('Saari files hata dein?')) { items = []; picked = null; draw(); } };
 $('align').onchange = () => { items.forEach(it => it.pos = {}); layout(); };
 $('paper').onchange = () => { paper = $('paper').value.split('x').map(Number); items.forEach(it => it.pos = {}); layout(); };
@@ -524,6 +581,22 @@ function waitForHelper() {
     busy = false;
   }, 2500);
 }
+/* helper scan ke beech ka percent nahi batata, isliye pichhle scan me lage samay se andaza lagate hain */
+let timerId = null, abort = null;
+function percent(v) { $('fill').style.width = v + '%'; $('pct').textContent = Math.round(v) + '%'; }
+function progStart() {
+  let took = 20000; try { took = +localStorage.getItem('scanMs') || took; } catch {}
+  const t0 = Date.now();
+  $('scanbar').classList.remove('done'); $('stage').textContent = 'Scan ho raha hai...'; percent(0); $('scanbar').hidden = false;
+  timerId = setInterval(() => {
+    const x = (Date.now() - t0) / took;
+    percent(x < 1 ? x * 90 : 90 + 8 * (1 - Math.exp(1 - x)));
+    if (x > 1.6) $('stage').textContent = 'Thoda aur... scanner abhi kaam kar raha hai';
+  }, 250);
+  return ms => { try { localStorage.setItem('scanMs', ms || Date.now() - t0); } catch {} };
+}
+function progStop() { clearInterval(timerId); $('scanbar').hidden = true; }
+$('cancel').onclick = () => abort?.abort();
 async function scanNow() {
   if (scanning) return;
   scanning = true; $('help').hidden = true; clearInterval(polling); $('scan').disabled = $('scan2').disabled = true;
@@ -534,13 +607,18 @@ async function scanNow() {
     $('dev').hidden = list.length < 2;
     let id = list.find(d => d.id === chosen)?.id || (list.length === 1 ? list[0].id : await choose(list));
     if (!id) return;
-    scanLabel('Scan ho raha hai...'); $('scanbar').hidden = false;
-    const r = await ask('/scan?id=' + encodeURIComponent(id));
-    if (!r.ok) return alert(await r.text() || 'Scan nahi hua.');
+    scanLabel('Scan ho raha hai...');
+    abort = new AbortController();
+    const remember = progStart();
+    const r = await fetch(HELPER + '/scan?id=' + encodeURIComponent(id), { headers: { 'X-Arpana': '1' }, cache: 'no-store', signal: abort.signal });
+    if (!r.ok) { progStop(); return alert(await r.text() || 'Scan nahi hua.'); }
     const blob = await r.blob();
+    remember(); clearInterval(timerId); percent(96); $('stage').textContent = 'Page par lag raha hai...';
     await add([new File([blob], 'Scan ' + (++scans) + (blob.type === 'image/bmp' ? '.bmp' : '.jpg'), { type: blob.type })]);
-  } catch { alert('Scan beech me ruk gaya. Helper ki kaali window check karein.'); }
-  finally { scanning = false; $('scan').disabled = $('scan2').disabled = false; scanLabel(); $('scanbar').hidden = true; }
+    percent(100); $('scanbar').classList.add('done'); $('stage').textContent = '✔ Scan poora ho gaya';
+    await new Promise(done => setTimeout(done, 900));
+  } catch (e) { progStop(); alert(e.name === 'AbortError' ? 'Cancel kar diya. Scanner apna chalu scan poora karega, uske baad dobara dabayein.' : 'Scan beech me ruk gaya. Helper ki kaali window check karein.'); }
+  finally { scanning = false; $('scan').disabled = $('scan2').disabled = false; scanLabel(); progStop(); }
 }
 $('scan').onclick = $('scan2').onclick = $('retry').onclick = scanNow;
 $('dev').onclick = async () => { try { await choose(await scanners()); } catch { waitForHelper(); } };
