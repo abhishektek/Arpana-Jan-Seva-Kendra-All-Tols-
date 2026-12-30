@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Split PDF Free Online - PDF ke page alag karein | Arpana</title>
-<meta name="description" content="PDF ke page alag karein ya chune hue page ka naya PDF banayein. Free, file aapke phone se bahar nahi jaati.">
+<title>Split PDF Free Online | Arpana</title>
+<meta name="description" content="Separate PDF pages or create a new PDF from selected pages. Free. Your file never leaves your device.">
 <link rel="canonical" href="https://abhishektek.github.io/Arpana-Jan-Seva-Kendra-All-Tols-/tools/split-pdf.html">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--red:#e5322d;--ink:#2b2b36}
+:root{--red:#4f46e5;--ink:#2b2b36}
 *{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
 body{font-family:Poppins,'Segoe UI',system-ui,sans-serif;background:#f4f4f8;color:var(--ink);line-height:1.5}
 button{font:inherit;cursor:pointer;border:0;color:inherit}a{text-decoration:none;color:inherit}
@@ -17,8 +17,8 @@ header{display:flex;align-items:center;gap:24px;background:#fff;padding:0 18px;h
 nav{display:flex;gap:22px;font-weight:700;font-size:13px;text-transform:uppercase;white-space:nowrap}
 .home{margin-left:auto;background:var(--red);color:#fff;border-radius:8px;padding:9px 16px;font-weight:700;font-size:14px;white-space:nowrap}
 .hero{text-align:center;padding:36px 16px 20px}.hero h1{font-size:clamp(30px,5vw,42px);font-weight:800}.hero p{color:#55556a}
-#drop{max-width:860px;margin:0 auto 30px;text-align:center;padding:20px 14px 36px;border:2px dashed transparent;border-radius:20px}#drop.over{border-color:var(--red);background:#fdeceb}
-.big{background:var(--red);color:#fff;font-weight:700;font-size:22px;border-radius:14px;padding:22px 44px;box-shadow:0 8px 20px #e5322d40}
+#drop{max-width:860px;margin:0 auto 30px;text-align:center;padding:20px 14px 36px;border:2px dashed transparent;border-radius:20px}#drop.over{border-color:var(--red);background:#eef0ff}
+.big{background:var(--red);color:#fff;font-weight:700;font-size:22px;border-radius:14px;padding:22px 44px;box-shadow:0 8px 20px #4f46e540}
 #drop p{margin-top:12px;font-size:14px;color:#666}
 .work{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;margin:0 auto;padding:0 14px 30px;align-items:start}.work aside{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}
 .card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 6px 20px #0000000f}
@@ -31,9 +31,9 @@ nav{display:flex;gap:22px;font-weight:700;font-size:13px;text-transform:uppercas
 .pg{cursor:pointer}.pg>span{display:block;margin-top:8px;font-size:15px}
 .zoom{display:inline-block;margin-top:6px;background:var(--ink);color:#fff;border-radius:30px;padding:6px 12px;font-size:12px;font-weight:600}
 #view{position:fixed;inset:0;background:#000d;z-index:20;display:flex;flex-direction:column}#vbar{display:flex;gap:10px;justify-content:center;align-items:center;padding:10px;color:#fff;font-weight:700}#vbar button{background:#fff;border-radius:30px;padding:9px 18px;font-weight:700}#vbody{flex:1;overflow:auto;text-align:center;padding:0 10px 20px}#vbody canvas{width:min(900px,100%);background:#fff}
-.pg.on{border-color:var(--red);background:#fdeceb}.pg.on::after{content:"✓";position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+.pg.on{border-color:var(--red);background:#eef0ff}.pg.on::after{content:"✓";position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
 h2{font-size:20px;text-align:center;margin-bottom:12px}
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}.modes button{border:2px solid #e4e4ec;background:#fff;border-radius:12px;padding:12px 6px;font-size:13px;font-weight:600}.modes button.on{border-color:var(--red);background:#fdeceb;color:var(--red)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}.modes button{border:2px solid #e4e4ec;background:#fff;border-radius:12px;padding:12px 6px;font-size:13px;font-weight:600}.modes button.on{border-color:var(--red);background:#eef0ff;color:var(--red)}
 .opt{margin-top:14px;font-size:14px}input{width:100%;margin-top:6px;padding:12px;border:1.5px solid #d8d8e2;border-radius:10px;font:inherit;font-size:16px}
 .go{width:100%;margin-top:16px;background:var(--red);color:#fff;border-radius:14px;padding:17px;font-weight:800;font-size:19px}.go:disabled{opacity:.6}
 #msg{text-align:center;font-weight:600;margin-top:10px;color:#b91c1c}#msg:empty{display:none}
@@ -41,25 +41,43 @@ h2{font-size:20px;text-align:center;margin-bottom:12px}
 
 @media(max-width:850px){header{gap:10px;padding:0 12px}nav{display:none}.work{grid-template-columns:minmax(0,1fr)}#pages{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-height:62vh;overflow:auto}.pg .pic{height:210px}.work aside{position:static;max-height:none}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style id="studio">
+body{font-family:Poppins,'Segoe UI',system-ui,sans-serif!important;background:#eef0f8!important;color:#1b1b3a}
+header{display:flex!important;justify-content:space-between;align-items:center;gap:10px;height:56px;padding:0 16px!important;background:#fff!important;border-bottom:1px solid #e4e6f4;box-shadow:none!important;flex-shrink:0}
+header .brand{display:flex;align-items:center;gap:10px;color:#1b1b3a;min-width:0}header .logo{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:11px;background:linear-gradient(135deg,#4f46e5,#9333ea);color:#fff;font-weight:800;font-size:18px}
+header strong{display:block;font-size:17px;font-weight:700;line-height:1.15;white-space:nowrap}header strong b{color:#4f46e5}header small{display:block!important;font-size:10.5px;font-weight:500;color:#6b7196;white-space:nowrap}
+header .tl{background:#f3f4fd;color:#312e81;border-radius:30px;padding:8px 14px;font-weight:600;font-size:13px;white-space:nowrap;text-decoration:none}
+.hero{padding:24px 16px 14px}.hero h1{font-size:clamp(24px,3.4vw,32px);font-weight:700;color:#1b1b3a}.hero p{font-size:14px!important;color:#6b7196;margin-top:4px}
+#drop{max-width:760px;width:calc(100% - 24px);background:#fff;border:2px dashed #c3c6f0;border-radius:20px;padding:40px 16px;box-shadow:0 10px 30px #1b1b3a0f}#drop.over{background:#eef0ff;border-color:#4f46e5}
+.big{background:linear-gradient(135deg,#4f46e5,#7c3aed)!important;border-radius:14px;font-size:18px;font-weight:700;padding:16px 40px;min-width:min(300px,100%);box-shadow:0 10px 22px #4f46e540}
+.card,.panel{border:1px solid #e4e6f4;box-shadow:0 8px 24px #1b1b3a0d}.card{border-radius:16px}
+.go,.go2{background:linear-gradient(135deg,#16a34a,#15803d)!important;color:#fff;border-radius:12px;font-size:16px;font-weight:700;padding:15px}
+h2{font-size:15px!important;font-weight:700}
+.sm,.th button,.mv button{background:#f3f4fd;color:#312e81;border:1px solid #e4e6f4}
+.pg,.th{background:#fff;border:1.5px solid #e4e6f4;border-radius:14px}.pg.on{border-color:#4f46e5;background:#eef0ff}
+.num,.pg b.no{background:#4f46e5!important}
+.seg button.on{border:2px solid #4f46e5;color:#312e81;background:#eef0ff}
+.round.add{background:#4f46e5}.home{background:#f3f4fd;color:#312e81}
+input,select{border-radius:10px}.pg .mv{gap:4px;flex-wrap:wrap}.mv button{padding:6px 8px;font-size:12px}input[type=checkbox]{accent-color:#4f46e5}
+</style>
 </head>
 <body>
-<header><a class="logo" href="../arpana-jan-seva-kendra.html">Arpana <b>PDF</b></a>
-<nav><a href="img-to-pdf.html">Image to PDF</a><a href="merge-pdf.html">Merge PDF</a><a href="image.html">Compress Image</a></nav>
-<a class="home" href="index.html">&larr; Tools</a></header>
-<section class="hero"><h1>Split PDF</h1><p>PDF ke page alag karein ya chune hue page ka naya PDF banayein.</p></section>
-<div id="drop"><button class="big pick" type="button">PDF file chunein</button><p>ya PDF yahan drag karke chhodein</p><p>Aapki file kahin upload nahi hoti</p></div>
+<header><a class="brand" href="index.html"><span class="logo">A</span><span><strong>Arpana <b>Split PDF</b></strong><small>Arpana Jan Seva Kendra</small></span></a><a class="tl" href="index.html">&larr; All Tools</a></header>
+<section class="hero"><h1>Split PDF</h1><p>Separate PDF pages or create a new PDF from selected pages.</p></section>
+<div id="drop"><button class="big pick" type="button">Select PDF File</button><p>or drag and drop your PDF here</p><p>Your file is never uploaded</p></div>
 <input type="file" id="f" accept="application/pdf,.pdf" hidden>
-<div id="view" hidden><div id="vbar"><button type="button" id="prev">&larr;</button><span id="vn"></span><button type="button" id="next">&rarr;</button><button type="button" id="close">✕ Band karein</button></div><div id="vbody"></div></div>
+<div id="view" hidden><div id="vbar"><button type="button" id="prev">&larr;</button><span id="vn"></span><button type="button" id="next">&rarr;</button><button type="button" id="close">✕ Close</button></div><div id="vbody"></div></div>
 <div class="work" id="work" hidden>
-<section class="card"><div class="bar"><b id="name"></b><button class="sm" type="button" id="all">Sab chunein</button><button class="sm" type="button" id="none">Saaf karein</button><button class="sm pick" type="button">Dusri PDF</button></div><div id="pages"></div></section>
-<aside class="card"><h2>Split kaise karein?</h2>
-<div class="modes" id="modes"><button type="button" data-m="pick" class="on">Chune hue page<br>(1 PDF)</button><button type="button" data-m="each">Har page<br>alag file</button><button type="button" data-m="range">Range se<br>files</button><button type="button" data-m="every">Har N page<br>ki file</button><button type="button" data-m="remove" style="grid-column:1/-1">🗑 Chune page hatayein (baaki ka PDF)</button></div>
-<div class="opt" id="o-pick">Page par tap karke chunein. <b id="cnt">0 page chune</b></div>
-<div class="opt" id="o-remove" hidden>Jo page hatana hai us par tap karein. <b id="cnt2">0 page chune</b></div>
-<div class="opt" id="o-each" hidden>Har page ki alag PDF banegi.</div>
-<label class="opt" id="o-range" hidden>Page range (har range ki alag file)<input id="range" placeholder="jaise 1-3, 4, 5-8"></label>
-<label class="opt" id="o-every" hidden>Ek file me kitne page<input id="every" type="number" min="1" value="2" inputmode="numeric"></label>
-<button class="go" type="button" id="go">PDF banayein</button><div id="msg" role="status"></div><div id="out"></div></aside>
+<section class="card"><div class="bar"><b id="name"></b><button class="sm" type="button" id="all">Select All</button><button class="sm" type="button" id="none">Clear</button><button class="sm pick" type="button">Another PDF</button></div><div id="pages"></div></section>
+<aside class="card"><h2>How to split?</h2>
+<div class="modes" id="modes"><button type="button" data-m="pick" class="on">Selected pages<br>(1 PDF)</button><button type="button" data-m="each">Every page<br>separate file</button><button type="button" data-m="range">By range<br>files</button><button type="button" data-m="every">Every N pages<br>files</button><button type="button" data-m="remove" style="grid-column:1/-1">🗑 Remove selected pages</button></div>
+<div class="opt" id="o-pick">Tap pages to select them. <b id="cnt">0 pages selected</b></div>
+<div class="opt" id="o-remove" hidden>Tap the pages you want to remove. <b id="cnt2">0 pages selected</b></div>
+<div class="opt" id="o-each" hidden>Each page becomes a separate PDF.</div>
+<label class="opt" id="o-range" hidden>Page ranges (one file per range)<input id="range" placeholder="jaise 1-3, 4, 5-8"></label>
+<label class="opt" id="o-every" hidden>Pages per file<input id="every" type="number" min="1" value="2" inputmode="numeric"></label>
+<button class="go" type="button" id="go">Create PDF</button><div id="msg" role="status"></div><div id="out"></div></aside>
 </div>
 <script>!function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"function"==typeof define&&define.amd?define(["exports"],e):e((t=t||self).PDFLib={})}(this,(function(t){"use strict";
 /*! *****************************************************************************
@@ -85,14 +103,14 @@ const msg = t => $('msg').textContent = t;
 function clearOut() { urls.forEach(URL.revokeObjectURL); urls = []; $('out').replaceChildren(); msg(''); }
 function marks() {
   [...$('pages').children].forEach((d, i) => d.classList.toggle('on', picked.has(i)));
-  $('cnt').textContent = $('cnt2').textContent = picked.size + ' page chune';
+  $('cnt').textContent = $('cnt2').textContent = picked.size + ' pages selected';
 }
 async function open(file) {
   if (!file) return;
   clearOut();
-  if (!/pdf$/i.test(file.type) && !/\.pdf$/i.test(file.name)) return alert('Sirf PDF file chunein');
+  if (!/pdf$/i.test(file.type) && !/\.pdf$/i.test(file.name)) return alert('Please choose a PDF file only');
   try { bytes = await file.arrayBuffer(); src = await PDFLib.PDFDocument.load(bytes); total = src.getPageCount(); }
-  catch (e) { return alert(/encrypt/i.test(e.message) ? 'Ye PDF password wali hai. Pehle password hata kar daalein.' : 'Ye PDF nahi khul rahi.'); }
+  catch (e) { return alert(/encrypt/i.test(e.message) ? 'This PDF is password protected. Remove the password first.' : 'This PDF could not be opened.'); }
   const mine = ++run;
   base = file.name.replace(/\.pdf$/i, ''); picked = new Set();
   $('name').textContent = file.name + ' • ' + total + ' page';
@@ -102,7 +120,7 @@ async function open(file) {
     const d = document.createElement('div'); d.tabIndex = 0; d.className = 'pg';
     const pic = document.createElement('div'); pic.className = 'pic'; pic.textContent = '📄';
     const label = document.createElement('span'); label.textContent = 'Page ' + (i + 1);
-    const z = document.createElement('span'); z.className = 'zoom'; z.textContent = '🔍 Bada dekhein';
+    const z = document.createElement('span'); z.className = 'zoom'; z.textContent = '🔍 View Large';
     z.onclick = e => { e.stopPropagation(); zoom(i); };
     d.append(pic, label, z);
     d.onclick = () => { if (mode !== 'pick' && mode !== 'remove') setMode('pick'); picked.has(i) ? picked.delete(i) : picked.add(i); clearOut(); marks(); };
@@ -154,12 +172,12 @@ function setMode(m) {
 }
 const span = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 function groups() {
-  if (mode === 'pick') { if (!picked.size) throw 'Pehle page chunein'; return [[...picked].sort((a, b) => a - b)]; }
-  if (mode === 'remove') { if (!picked.size) throw 'Hatane wale page chunein'; const keep = span(0, total - 1).filter(i => !picked.has(i)); if (!keep.length) throw 'Sab page nahi hata sakte'; return [keep]; }
+  if (mode === 'pick') { if (!picked.size) throw 'Select pages first'; return [[...picked].sort((a, b) => a - b)]; }
+  if (mode === 'remove') { if (!picked.size) throw 'Select the pages to remove'; const keep = span(0, total - 1).filter(i => !picked.has(i)); if (!keep.length) throw 'You cannot remove every page'; return [keep]; }
   if (mode === 'each') return span(0, total - 1).map(i => [i]);
-  if (mode === 'every') { const n = +$('every').value; if (!Number.isInteger(n) || n < 1) throw 'Page ki sankhya sahi likhein'; return Array.from({ length: Math.ceil(total / n) }, (_, i) => span(i * n, Math.min(total, (i + 1) * n) - 1)); }
+  if (mode === 'every') { const n = +$('every').value; if (!Number.isInteger(n) || n < 1) throw 'Enter a valid number of pages'; return Array.from({ length: Math.ceil(total / n) }, (_, i) => span(i * n, Math.min(total, (i + 1) * n) - 1)); }
   const parts = $('range').value.split(',').map(x => x.trim()).filter(Boolean);
-  if (!parts.length) throw 'Range likhein, jaise 1-3, 5';
+  if (!parts.length) throw 'Enter a range, for example 1-3, 5';
   return parts.map(p => {
     const m = p.match(/^(\d+)(?:\s*-\s*(\d+))?$/), a = m && +m[1], b = m && +(m[2] || m[1]);
     if (!m || a < 1 || b < a || b > total) throw 'Galat range: ' + p + ' (kul ' + total + ' page)';
@@ -189,7 +207,7 @@ function link(blob, name, text, cls) {
 $('go').onclick = async () => {
   clearOut();
   let list; try { list = groups(); } catch (e) { return msg(e); }
-  $('go').disabled = true; $('go').textContent = 'Ban raha hai...';
+  $('go').disabled = true; $('go').textContent = 'Creating...';
   try {
     const files = [];
     for (const [n, pages] of list.entries()) {
@@ -198,12 +216,12 @@ $('go').onclick = async () => {
       const tag = mode === 'pick' ? 'chune-page' : mode === 'remove' ? 'naya' : pages.length > 1 ? 'page-' + (pages[0] + 1) + '-' + (pages.at(-1) + 1) : 'page-' + (pages[0] + 1);
       files.push({ name: base + '-' + tag + (mode === 'range' ? '-' + (n + 1) : '') + '.pdf', data: await out.save(), count: pages.length });
     }
-    if (files.length > 1) link(zip(files), base + '-split.zip', '⬇ Sab ' + files.length + ' files Download (ZIP)', 'main');
+    if (files.length > 1) link(zip(files), base + '-split.zip', '⬇ All ' + files.length + ' files Download (ZIP)', 'main');
     for (const f of files) link(new Blob([f.data], { type: 'application/pdf' }), f.name, files.length > 1 ? '⬇ ' + f.name + ' (' + f.count + ' page)' : '⬇ Download PDF (' + f.count + ' page)', files.length > 1 ? '' : 'main');
     $('out').firstChild.click();
     $('out').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  } catch (e) { msg('PDF nahi ban payi: ' + e.message); }
-  $('go').disabled = false; $('go').textContent = 'PDF banayein';
+  } catch (e) { msg('The PDF could not be created: ' + e.message); }
+  $('go').disabled = false; $('go').textContent = 'Create PDF';
 };
 [...$('modes').children].forEach(b => b.onclick = () => setMode(b.dataset.m));
 $('range').oninput = $('every').oninput = clearOut;

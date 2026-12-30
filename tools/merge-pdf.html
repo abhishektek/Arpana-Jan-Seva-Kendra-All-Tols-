@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Merge PDF Free Online - PDF jodein | Arpana</title>
-<meta name="description" content="Kai PDF ko jod kar ek PDF banayein. Free, file aapke phone se bahar nahi jaati.">
+<title>Merge PDF Free Online | Arpana</title>
+<meta name="description" content="Combine several PDFs into one. Free. Your file never leaves your device.">
 <link rel="canonical" href="https://abhishektek.github.io/Arpana-Jan-Seva-Kendra-All-Tols-/tools/merge-pdf.html">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--red:#e5322d;--ink:#2b2b36}
+:root{--red:#4f46e5;--ink:#2b2b36}
 *{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
 body{font-family:Poppins,'Segoe UI',system-ui,sans-serif;background:#f4f4f8;color:var(--ink);line-height:1.5}
 button{font:inherit;cursor:pointer;border:0;color:inherit}a{text-decoration:none;color:inherit}
@@ -17,8 +17,8 @@ header{display:flex;align-items:center;gap:24px;background:#fff;padding:0 18px;h
 nav{display:flex;gap:22px;font-weight:700;font-size:13px;text-transform:uppercase;white-space:nowrap}
 .home{margin-left:auto;background:var(--red);color:#fff;border-radius:8px;padding:9px 16px;font-weight:700;font-size:14px;white-space:nowrap}
 .hero{text-align:center;padding:36px 16px 20px}.hero h1{font-size:clamp(30px,5vw,42px);font-weight:800}.hero p{color:#55556a}
-#drop{max-width:860px;margin:0 auto 30px;text-align:center;padding:20px 14px 36px;border:2px dashed transparent;border-radius:20px}#drop.over{border-color:var(--red);background:#fdeceb}
-.big{background:var(--red);color:#fff;font-weight:700;font-size:22px;border-radius:14px;padding:22px 44px;box-shadow:0 8px 20px #e5322d40}
+#drop{max-width:860px;margin:0 auto 30px;text-align:center;padding:20px 14px 36px;border:2px dashed transparent;border-radius:20px}#drop.over{border-color:var(--red);background:#eef0ff}
+.big{background:var(--red);color:#fff;font-weight:700;font-size:22px;border-radius:14px;padding:22px 44px;box-shadow:0 8px 20px #4f46e540}
 #drop p{margin-top:12px;font-size:14px;color:#666}
 .work{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;margin:0 auto;padding:0 14px 30px;align-items:start}.work aside{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}
 .card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 6px 20px #0000000f}
@@ -31,9 +31,9 @@ nav{display:flex;gap:22px;font-weight:700;font-size:13px;text-transform:uppercas
 .pg{cursor:pointer}.pg>span{display:block;margin-top:8px;font-size:15px}
 .zoom{position:absolute;left:8px;bottom:6px;background:var(--ink);color:#fff;border-radius:30px;padding:6px 12px;font-size:12px;font-weight:600}
 #view{position:fixed;inset:0;background:#000d;z-index:20;display:flex;flex-direction:column}#vbar{display:flex;gap:10px;justify-content:center;align-items:center;padding:10px;color:#fff;font-weight:700}#vbar button{background:#fff;border-radius:30px;padding:9px 18px;font-weight:700}#vbody{flex:1;overflow:auto;text-align:center;padding:0 10px 20px}#vbody canvas{width:min(900px,100%);background:#fff}
-.pg.on{border-color:var(--red);background:#fdeceb}.pg.on::after{content:"✓";position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+.pg.on{border-color:var(--red);background:#eef0ff}.pg.on::after{content:"✓";position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
 h2{font-size:20px;text-align:center;margin-bottom:12px}
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}.modes button{border:2px solid #e4e4ec;background:#fff;border-radius:12px;padding:12px 6px;font-size:13px;font-weight:600}.modes button.on{border-color:var(--red);background:#fdeceb;color:var(--red)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}.modes button{border:2px solid #e4e4ec;background:#fff;border-radius:12px;padding:12px 6px;font-size:13px;font-weight:600}.modes button.on{border-color:var(--red);background:#eef0ff;color:var(--red)}
 .opt{margin-top:14px;font-size:14px}input{width:100%;margin-top:6px;padding:12px;border:1.5px solid #d8d8e2;border-radius:10px;font:inherit;font-size:16px}
 .go{width:100%;margin-top:16px;background:var(--red);color:#fff;border-radius:14px;padding:17px;font-weight:800;font-size:19px}.go:disabled{opacity:.6}
 #msg{text-align:center;font-weight:600;margin-top:10px;color:#b91c1c}#msg:empty{display:none}
@@ -44,19 +44,37 @@ h2{font-size:20px;text-align:center;margin-bottom:12px}
 .pg{cursor:grab}.pg.drag{opacity:.4}.pg b.no{position:absolute;top:-8px;left:-8px;min-width:30px;height:30px;border-radius:15px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center}
 .pg>span{overflow-wrap:anywhere;font-size:13px}.zoom{position:static;display:inline-block;margin-top:6px;border:0}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style id="studio">
+body{font-family:Poppins,'Segoe UI',system-ui,sans-serif!important;background:#eef0f8!important;color:#1b1b3a}
+header{display:flex!important;justify-content:space-between;align-items:center;gap:10px;height:56px;padding:0 16px!important;background:#fff!important;border-bottom:1px solid #e4e6f4;box-shadow:none!important;flex-shrink:0}
+header .brand{display:flex;align-items:center;gap:10px;color:#1b1b3a;min-width:0}header .logo{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:11px;background:linear-gradient(135deg,#4f46e5,#9333ea);color:#fff;font-weight:800;font-size:18px}
+header strong{display:block;font-size:17px;font-weight:700;line-height:1.15;white-space:nowrap}header strong b{color:#4f46e5}header small{display:block!important;font-size:10.5px;font-weight:500;color:#6b7196;white-space:nowrap}
+header .tl{background:#f3f4fd;color:#312e81;border-radius:30px;padding:8px 14px;font-weight:600;font-size:13px;white-space:nowrap;text-decoration:none}
+.hero{padding:24px 16px 14px}.hero h1{font-size:clamp(24px,3.4vw,32px);font-weight:700;color:#1b1b3a}.hero p{font-size:14px!important;color:#6b7196;margin-top:4px}
+#drop{max-width:760px;width:calc(100% - 24px);background:#fff;border:2px dashed #c3c6f0;border-radius:20px;padding:40px 16px;box-shadow:0 10px 30px #1b1b3a0f}#drop.over{background:#eef0ff;border-color:#4f46e5}
+.big{background:linear-gradient(135deg,#4f46e5,#7c3aed)!important;border-radius:14px;font-size:18px;font-weight:700;padding:16px 40px;min-width:min(300px,100%);box-shadow:0 10px 22px #4f46e540}
+.card,.panel{border:1px solid #e4e6f4;box-shadow:0 8px 24px #1b1b3a0d}.card{border-radius:16px}
+.go,.go2{background:linear-gradient(135deg,#16a34a,#15803d)!important;color:#fff;border-radius:12px;font-size:16px;font-weight:700;padding:15px}
+h2{font-size:15px!important;font-weight:700}
+.sm,.th button,.mv button{background:#f3f4fd;color:#312e81;border:1px solid #e4e6f4}
+.pg,.th{background:#fff;border:1.5px solid #e4e6f4;border-radius:14px}.pg.on{border-color:#4f46e5;background:#eef0ff}
+.num,.pg b.no{background:#4f46e5!important}
+.seg button.on{border:2px solid #4f46e5;color:#312e81;background:#eef0ff}
+.round.add{background:#4f46e5}.home{background:#f3f4fd;color:#312e81}
+input,select{border-radius:10px}.pg .mv{gap:4px;flex-wrap:wrap}.mv button{padding:6px 8px;font-size:12px}input[type=checkbox]{accent-color:#4f46e5}
+</style>
 </head>
 <body>
-<header><a class="logo" href="../arpana-jan-seva-kendra.html">Arpana <b>PDF</b></a>
-<nav><a href="img-to-pdf.html">Image to PDF</a><a href="split-pdf.html">Split PDF</a><a href="image.html">Compress Image</a></nav>
-<a class="home" href="index.html">&larr; Tools</a></header>
-<section class="hero"><h1>Merge PDF</h1><p>Kai PDF ko jod kar ek PDF banayein.</p></section>
-<div id="drop"><button class="big pick" type="button">PDF files chunein</button><p>ya PDF yahan drag karke chhodein</p><p>Aapki file kahin upload nahi hoti</p></div>
+<header><a class="brand" href="index.html"><span class="logo">A</span><span><strong>Arpana <b>Merge PDF</b></strong><small>Arpana Jan Seva Kendra</small></span></a><a class="tl" href="index.html">&larr; All Tools</a></header>
+<section class="hero"><h1>Merge PDF</h1><p>Combine several PDFs into one.</p></section>
+<div id="drop"><button class="big pick" type="button">Select PDF Files</button><p>or drag and drop your PDF here</p><p>Your file is never uploaded</p></div>
 <input type="file" id="f" accept="application/pdf,.pdf" multiple hidden>
-<div id="view" hidden><div id="vbar"><button type="button" id="prev">&larr;</button><span id="vn"></span><button type="button" id="next">&rarr;</button><button type="button" id="close">✕ Band karein</button></div><div id="vbody"></div></div>
+<div id="view" hidden><div id="vbar"><button type="button" id="prev">&larr;</button><span id="vn"></span><button type="button" id="next">&rarr;</button><button type="button" id="close">✕ Close</button></div><div id="vbody"></div></div>
 <div class="work" id="work" hidden>
-<section class="card"><div class="bar"><b id="name"></b><button class="sm pick" type="button">+ Aur PDF jodein</button><button class="sm" type="button" id="clear">Sab hatayein</button></div><div id="pages"></div></section>
-<aside class="card"><h2>PDF jodein</h2><p class="opt">Jis order me number hain, usi order me judengi. Card ko kheenchein ya &larr; &rarr; dabayein.</p>
-<button class="go" type="button" id="go">Merge PDF karein</button><div id="msg" role="status"></div><div id="out"></div></aside>
+<section class="card"><div class="bar"><b id="name"></b><button class="sm pick" type="button">+ Add more PDFs</button><button class="sm" type="button" id="clear">Remove All</button></div><div id="pages"></div></section>
+<aside class="card"><h2>Merge PDFs</h2><p class="opt">Files are merged in number order. Drag a card or use &larr; &rarr;.</p>
+<button class="go" type="button" id="go">Merge PDF</button><div id="msg" role="status"></div><div id="out"></div></aside>
 </div>
 <script>!function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"function"==typeof define&&define.amd?define(["exports"],e):e((t=t||self).PDFLib={})}(this,(function(t){"use strict";
 /*! *****************************************************************************
@@ -103,7 +121,7 @@ async function add(files) {
       items.push(it); draw(); preview(it).catch(() => {});
     } catch (e) { bad.push(f.name + (/encrypt/i.test(e.message) ? ' (password wali)' : '')); }
   }
-  if (bad.length) alert('Ye file nahi judi:\n' + bad.join('\n'));
+  if (bad.length) alert('These files were not added:\n' + bad.join('\n'));
 }
 async function preview(it) {
   const lib = await engine();
@@ -117,8 +135,8 @@ function draw() {
   $('pages').replaceChildren(...items.map((it, i) => {
     const b = (text, fn, cls = '') => el('button', { type: 'button', textContent: text, className: cls, onclick: fn });
     const d = el('div', { className: 'pg', draggable: true }, el('b', { className: 'no', textContent: i + 1 }), it.pic, el('span', { textContent: it.name + ' (' + it.total + ' page)' }),
-      b('🔍 Bada dekhein', () => zoom(it, 0), 'zoom'),
-      el('div', { className: 'mv' }, b('←', () => move(i, i - 1)), b('✕ Hatayein', () => { items.splice(i, 1); clearOut(); draw(); }, 'x'), b('→', () => move(i, i + 1))));
+      b('🔍 View Large', () => zoom(it, 0), 'zoom'),
+      el('div', { className: 'mv' }, b('←', () => move(i, i - 1)), b('✕ Remove', () => { items.splice(i, 1); clearOut(); draw(); }, 'x'), b('→', () => move(i, i + 1))));
     d.ondragstart = e => { drag = i; e.dataTransfer.setData('text/plain', i); d.classList.add('drag'); };
     d.ondragend = () => { drag = null; d.classList.remove('drag'); };
     d.ondragover = e => e.preventDefault();
@@ -138,16 +156,16 @@ $('close').onclick = () => { $('view').hidden = true; viewing = null; $('vbody')
 addEventListener('keydown', e => { if ($('view').hidden) return; if (e.key === 'Escape') $('close').click(); if (e.key === 'ArrowLeft') $('prev').click(); if (e.key === 'ArrowRight') $('next').click(); });
 $('go').onclick = async () => {
   clearOut();
-  if (items.length < 2) return msg('Kam se kam 2 PDF jodein');
-  $('go').disabled = true; $('go').textContent = 'Jud raha hai...';
+  if (items.length < 2) return msg('Add at least 2 PDFs');
+  $('go').disabled = true; $('go').textContent = 'Merging...';
   try {
     const out = await PDFLib.PDFDocument.create();
     for (const it of items) (await out.copyPages(it.src, it.src.getPageIndices())).forEach(p => out.addPage(p));
     const url = URL.createObjectURL(new Blob([await out.save()], { type: 'application/pdf' })); urls.push(url);
     const a = el('a', { href: url, download: 'arpana-merged.pdf', className: 'main', textContent: '⬇ Download PDF (' + out.getPageCount() + ' page)' });
     $('out').append(a); a.click();
-  } catch (e) { msg('PDF nahi jud payi: ' + e.message); }
-  $('go').disabled = false; $('go').textContent = 'Merge PDF karein';
+  } catch (e) { msg('The PDFs could not be merged: ' + e.message); }
+  $('go').disabled = false; $('go').textContent = 'Merge PDF';
 };
 $('clear').onclick = () => { items = []; clearOut(); draw(); };
 document.querySelectorAll('.pick').forEach(b => b.onclick = () => $('f').click());
