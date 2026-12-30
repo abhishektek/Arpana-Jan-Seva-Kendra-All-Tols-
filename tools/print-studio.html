@@ -61,7 +61,9 @@ fieldset{border:0;min-width:0}fieldset:disabled{opacity:.45}
 #pct{display:block;font-size:40px;font-weight:800;color:#16a34a;line-height:1.2}.track{height:16px;background:#e7efe9;border-radius:20px;overflow:hidden;margin-top:6px}
 #fill{height:100%;width:0;border-radius:20px;background:repeating-linear-gradient(45deg,#16a34a 0 12px,#22c55e 12px 24px);background-size:34px 34px;transition:width .3s;animation:stripes .8s linear infinite}@keyframes stripes{to{background-position:34px 0}}
 #scanbar.done .glass b{display:none}#scanbar.done .btn{visibility:hidden}
-#ed{position:fixed;inset:0;background:#0b0b1ff2;z-index:30;display:flex;flex-direction:column}#ed p{color:#fff;text-align:center;padding:10px}#edbox{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:16px}#edc{max-width:100%;max-height:100%;touch-action:none}
+#ed{position:fixed;inset:0;background:#0b0b1ff2;z-index:30;display:flex;flex-direction:column}#ed p{color:#fff;text-align:center;padding:10px}#edbox{flex:1;min-height:0;display:flex;overflow:auto;padding:16px;touch-action:none;cursor:grab}#edc{margin:auto;flex:none;user-select:none}
+#edzoom{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;color:#fff}#edzoom button{background:#fff;color:#1b1b3a;min-width:40px;height:36px;border-radius:10px;font-weight:700;padding:0 12px}#edzoom b{min-width:52px;text-align:center}
+#loupe{position:fixed;top:90px;left:14px;width:170px;height:170px;border-radius:50%;border:3px solid #fff;box-shadow:0 10px 30px #000a;pointer-events:none;z-index:31}#loupe.right{left:auto;right:14px}
 #ed .bar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:12px}#ed .bar button{background:#fff;border-radius:10px;padding:10px 16px;font-weight:600}#ed .bar .ok{background:#16a34a;color:#fff}
 #print{display:none}
 @media(max-width:899px){
@@ -77,6 +79,7 @@ body{height:100vh;overflow:hidden}
 @media(min-width:1280px){.work{grid-template-columns:310px minmax(0,1fr) 330px}}
 @media(prefers-reduced-motion:reduce){.glass b,#fill{animation:none}}
 @media print{body{background:#fff;display:block;height:auto!important;overflow:visible!important}body>*{display:none!important}#print{display:block!important}#print img{display:block;break-after:page}#print img:last-child{break-after:auto}}
+#help h3{margin-top:10px}#first{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px}#first summary{font-weight:700;cursor:pointer;color:var(--pri)}#first p{margin-top:6px}#first ol{margin:8px 0 0 20px}#first a.btn{color:#312e81;margin-top:8px}.warnbox{background:#fee2e2;color:#991b1b;border-radius:10px;padding:9px 11px;margin-top:8px;font-weight:600}
 </style>
 </head>
 <body>
@@ -146,13 +149,17 @@ body{height:100vh;overflow:hidden}
 <strong id="pct">0%</strong><div class="track"><div id="fill"></div></div>
 <h2 id="stage">Scanning...</h2><p id="hint">Keep the scanner lid closed and do not move the card.</p>
 <button type="button" id="cancel" class="btn">Cancel</button></div></div>
-<div id="help" hidden><div><h2>Scanner helper is not running</h2><p>Do this once on this computer:</p>
-<ol><li>The helper file is downloading. If it does not, <a id="dl" href="Arpana-Scanner.bat" download>click here</a>.</li><li>Double-click the file. If Windows blocks it, choose <b>More info → Run anyway</b>.</li><li>Type <b>Y</b> in the black window and press Enter. It will then start automatically next time.</li></ol>
-<p>If the browser asks to access your local network, choose <b>Allow</b>.</p>
+<div id="help" hidden><div><h2>Scanner helper is not running</h2>
+<p id="blocked" class="warnbox" hidden>This browser is blocking access to the scanner. Click the icon left of the address bar, open Site settings, set "Local network access" to <b>Allow</b>, then reload the page.</p>
+<div id="again"><h3>Already set up? Do not download again.</h3><p>Restart the computer, then click Scan Again.</p></div>
+<details id="first"><summary>One-time setup on this computer</summary><ol><li>Download the setup file and double-click it. If Windows blocks it, choose <b>More info → Run anyway</b>.</li><li>Press Enter in the window. When it says <b>DONE</b>, close it.</li><li>The helper then runs hidden. No black window stays open.</li></ol>
+<a id="dl" class="btn wide" href="Arpana-Scanner.bat" download>⬇ Download setup (one time)</a></details>
+<p class="tip">If the browser asks to access your local network, choose <b>Allow</b>.</p>
 <div class="two"><button type="button" id="retry" class="btn pri">Scan Again</button><button type="button" id="helpclose" class="btn">Close</button></div></div></div>
 <div id="devs" class="over" hidden><div><h2>Select a scanner</h2><div id="devlist"></div></div></div>
 <input type="file" id="f" accept="image/*,application/pdf,.pdf" multiple hidden>
-<div id="ed" hidden><p>Drag the four green points to the four corners of the card or paper</p><div id="edbox"><canvas id="edc"></canvas></div>
+<div id="ed" hidden><p>Drag the green points to the corners. Scroll to zoom. Drag the photo to move it.</p><div id="edzoom"><button type="button" id="edout" aria-label="Zoom out">−</button><b id="edpct">100%</b><button type="button" id="edin" aria-label="Zoom in">+</button><button type="button" id="edcard">Zoom to Card</button><button type="button" id="edfit">Fit</button></div>
+<div id="edbox"><canvas id="edc"></canvas></div><canvas id="loupe" width="180" height="180" hidden></canvas>
 <div class="bar"><button type="button" id="edauto">✨ Auto</button><button type="button" id="edfull">Full Image</button><button type="button" id="edrot">↻ Rotate</button><button type="button" id="edcancel">Cancel</button><button type="button" class="ok" id="edok">✔ Apply</button></div></div>
 <div id="print"></div><style id="pagecss"></style>
 <script>!function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"function"==typeof define&&define.amd?define(["exports"],e):e((t=t||self).PDFLib={})}(this,(function(t){"use strict";
@@ -647,22 +654,66 @@ $('save').onclick = async () => {
 };
 $('jpg').onclick = () => sheets().forEach((u, i) => el('a', { href: u, download: 'arpana-print-' + (i + 1) + '.jpg' }).click());
 /* haath se kone theek karna */
-let E = null, held = -1;
+let E = null, held = -1, edZoom = 1, edScale = 1, pan = null, pinchStart = null;
+const touches = new Map();
 function paint() {
-  const c = $('edc'), x = c.getContext('2d'), r = Math.max(c.width, c.height) / 45;
+  const c = $('edc'), x = c.getContext('2d'), r = 11 / edScale;   /* point screen par hamesha ek hi size ke */
   x.drawImage(E.src, 0, 0);
-  x.lineWidth = r / 4; x.strokeStyle = '#22c55e'; x.beginPath(); E.quad.forEach((p, i) => i ? x.lineTo(...p) : x.moveTo(...p)); x.closePath(); x.stroke();
-  for (const p of E.quad) { x.beginPath(); x.arc(p[0], p[1], r, 0, 7); x.fillStyle = '#22c55ecc'; x.fill(); x.strokeStyle = '#fff'; x.stroke(); }
+  x.lineWidth = 2 / edScale; x.strokeStyle = '#22c55e'; x.beginPath(); E.quad.forEach((p, i) => i ? x.lineTo(...p) : x.moveTo(...p)); x.closePath(); x.stroke();
+  for (const p of E.quad) { x.beginPath(); x.arc(p[0], p[1], r, 0, 7); x.fillStyle = '#22c55e55'; x.fill(); x.stroke(); x.beginPath(); x.arc(p[0], p[1], 2 / edScale, 0, 7); x.fillStyle = '#fff'; x.fill(); }
 }
-function load() { $('edc').width = E.src.width; $('edc').height = E.src.height; paint(); }
-function edit(it) { E = { it, src: it.src, quad: it.quad.map(p => [...p]), mode: it.mode }; $('ed').hidden = false; load(); }
+function fitScale() { const b = $('edbox'); return Math.min((b.clientWidth - 32) / E.src.width, (b.clientHeight - 32) / E.src.height); }
+/* z = zoom; (cx, cy) screen ka wo point jo apni jagah par rahe */
+function zoomTo(z, cx, cy) {
+  const box = $('edbox'), c = $('edc'), b = box.getBoundingClientRect();
+  cx ??= b.left + b.width / 2; cy ??= b.top + b.height / 2;
+  const r = c.getBoundingClientRect(), u = r.width ? (cx - r.left) / r.width : .5, v = r.height ? (cy - r.top) / r.height : .5;
+  edZoom = Math.max(1, Math.min(8, z)); edScale = fitScale() * edZoom;
+  c.style.width = E.src.width * edScale + 'px'; c.style.height = E.src.height * edScale + 'px';
+  const n = c.getBoundingClientRect(); box.scrollLeft += n.left + u * n.width - cx; box.scrollTop += n.top + v * n.height - cy;
+  $('edpct').textContent = Math.round(edZoom * 100) + '%';
+  paint();
+}
+function zoomCard() {
+  const xs = E.quad.map(p => p[0]), ys = E.quad.map(p => p[1]), w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys);
+  const box = $('edbox');
+  zoomTo(Math.min((box.clientWidth - 90) / w, (box.clientHeight - 90) / h) / fitScale());
+  const c = $('edc').getBoundingClientRect(), b = box.getBoundingClientRect();
+  box.scrollLeft += c.left + (Math.min(...xs) + w / 2) * edScale - (b.left + b.width / 2);
+  box.scrollTop += c.top + (Math.min(...ys) + h / 2) * edScale - (b.top + b.height / 2);
+}
+function load() { $('edc').width = E.src.width; $('edc').height = E.src.height; $('edc').style.width = ''; edZoom = 1; zoomTo(1); }
+function edit(it) { E = { it, src: it.src, quad: it.quad.map(p => [...p]), mode: it.mode }; $('ed').hidden = false; load(); zoomCard(); }
 const where = e => { const r = $('edc').getBoundingClientRect(); return [Math.max(0, Math.min(E.src.width, (e.clientX - r.left) * E.src.width / r.width)), Math.max(0, Math.min(E.src.height, (e.clientY - r.top) * E.src.height / r.height))]; };
-$('edc').onpointerdown = e => { const p = where(e); held = E.quad.reduce((m, q, i) => dist(q, p) < dist(E.quad[m], p) ? i : m, 0); $('edc').setPointerCapture(e.pointerId); E.quad[held] = p; paint(); };
-$('edc').onpointermove = e => { if (held < 0) return; E.quad[held] = where(e); paint(); };
-$('edc').onpointerup = $('edc').onpointercancel = () => held = -1;
-$('edauto').onclick = () => { E.quad = detect(E.src) || full(E.src); paint(); };
-$('edfull').onclick = () => { E.quad = full(E.src); paint(); };
-$('edrot').onclick = () => { turn(E, 1); load(); };
+function loupe(e) {
+  const l = $('loupe'), x = l.getContext('2d'), p = E.quad[held], size = 180 / (Math.max(edScale, .15) * 3);
+  x.fillStyle = '#000'; x.fillRect(0, 0, 180, 180); x.drawImage(E.src, p[0] - size / 2, p[1] - size / 2, size, size, 0, 0, 180, 180);
+  x.strokeStyle = '#22c55e'; x.lineWidth = 2; x.beginPath(); x.moveTo(90, 60); x.lineTo(90, 120); x.moveTo(60, 90); x.lineTo(120, 90); x.stroke();
+  l.hidden = false; l.classList.toggle('right', e.clientX < innerWidth / 2);
+}
+const spread = () => { const [a, b] = [...touches.values()]; return { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 }; };
+$('edbox').onpointerdown = e => {
+  e.preventDefault(); $('edbox').setPointerCapture(e.pointerId); touches.set(e.pointerId, [e.clientX, e.clientY]);
+  if (touches.size === 2) { held = -1; pan = null; $('loupe').hidden = true; pinchStart = { d: spread().d, z: edZoom }; return; }
+  const p = where(e), near = E.quad.reduce((m, q, i) => dist(q, p) < dist(E.quad[m], p) ? i : m, 0);
+  if (dist(E.quad[near], p) * edScale < (e.pointerType === 'touch' ? 36 : 24)) { held = near; loupe(e); }
+  else pan = [e.clientX, e.clientY];
+};
+$('edbox').onpointermove = e => {
+  if (!touches.has(e.pointerId)) return;
+  touches.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pinchStart && touches.size === 2) { const n = spread(); return zoomTo(pinchStart.z * n.d / pinchStart.d, n.x, n.y); }
+  if (held >= 0) { E.quad[held] = where(e); paint(); loupe(e); }
+  else if (pan) { $('edbox').scrollBy(pan[0] - e.clientX, pan[1] - e.clientY); pan = [e.clientX, e.clientY]; }
+};
+$('edbox').onpointerup = $('edbox').onpointercancel = e => { touches.delete(e.pointerId); held = -1; pan = null; pinchStart = null; $('loupe').hidden = true; };
+$('edbox').addEventListener('wheel', e => { e.preventDefault(); zoomTo(edZoom * (e.deltaY < 0 ? 1.18 : 1 / 1.18), e.clientX, e.clientY); }, { passive: false });
+$('edin').onclick = () => zoomTo(edZoom * 1.35); $('edout').onclick = () => zoomTo(edZoom / 1.35);
+$('edfit').onclick = () => zoomTo(1); $('edcard').onclick = zoomCard;
+addEventListener('resize', () => { if (!$('ed').hidden) zoomTo(edZoom); });
+$('edauto').onclick = () => { E.quad = detect(E.src) || full(E.src); paint(); zoomCard(); };
+$('edfull').onclick = () => { E.quad = full(E.src); paint(); zoomTo(1); };
+$('edrot').onclick = () => { turn(E, 1); load(); zoomCard(); };
 $('edcancel').onclick = () => $('ed').hidden = true;
 $('edok').onclick = () => { Object.assign(E.it, { src: E.src, quad: E.quad, found: true }); $('ed').hidden = true; change(E.it); };
 [...$('modes').children].forEach(b => b.onclick = () => { mode = b.dataset.m; [...$('modes').children].forEach(x => x.classList.toggle('on', x === b)); $('custbox').hidden = mode !== 'custom'; draw(); });
@@ -674,10 +725,11 @@ $('pickback').onclick = () => { side = 'back'; $('f').click(); };
 let scanning = false, scans = 0;
 const scanLabel = t => { $('scan').querySelector('span').textContent = t || '🖨 Scan from Scanner'; };
 const HELPER = 'http://localhost:8765', ask = path => fetch(HELPER + path, { headers: { 'X-Arpana': '1' }, cache: 'no-store' });
-let downloaded = false, polling = null;
+let polling = null;
 const saved = () => { try { return localStorage.getItem('scanner'); } catch { return null; } };
 let chosen = saved();
-const scanners = async () => { const r = await ask('/list'); if (!r.ok) throw new Error('helper'); return r.json(); };
+const gotHelper = () => { try { localStorage.setItem('helperGot', '1'); } catch {} };
+const scanners = async () => { const r = await ask('/list'); if (!r.ok) throw new Error('helper'); gotHelper(); return r.json(); };
 function choose(list) {
   return new Promise(done => {
     const close = id => { $('devs').hidden = true; if (id) { chosen = id; try { localStorage.setItem('scanner', id); } catch {} } done(id); };
@@ -685,10 +737,13 @@ function choose(list) {
     $('devs').hidden = false;
   });
 }
-/* helper na mile to download karwa kar uske chalu hone ka intezaar */
+/* helper na mile to batayein kaise chalu karna hai; download sirf button dabane par */
 function waitForHelper() {
   $('help').hidden = false;
-  if (!downloaded) { downloaded = true; $('dl').click(); }
+  let had = false; try { had = !!localStorage.getItem('helperGot'); } catch {}
+  $('first').open = !had;
+  $('blocked').hidden = true;
+  for (const name of ['loopback-network', 'local-network-access']) navigator.permissions?.query({ name }).then(r => { if (r.state === 'denied') $('blocked').hidden = false; }).catch(() => {});
   clearInterval(polling);
   const until = Date.now() + 300000;
   let busy = false;
@@ -735,11 +790,12 @@ async function scanNow() {
     await add([new File([blob], 'Scan ' + (++scans) + (blob.type === 'image/bmp' ? '.bmp' : '.jpg'), { type: blob.type })]);
     percent(100); $('scanbar').classList.add('done'); $('stage').textContent = '✔ Scan complete';
     await new Promise(done => setTimeout(done, 900));
-  } catch (e) { progStop(); alert(e.name === 'AbortError' ? 'Cancelled. The scanner will finish its current scan; then try again.' : 'The scan stopped. Check the black helper window.'); }
+  } catch (e) { progStop(); alert(e.name === 'AbortError' ? 'Cancelled. The scanner will finish its current scan; then try again.' : 'The scan stopped. Restart the computer and try again.'); }
   finally { scanning = false; $('scan').disabled = false; scanLabel(); progStop(); }
 }
 $('scan').onclick = $('retry').onclick = scanNow;
 $('dev').onclick = async () => { try { await choose(await scanners()); } catch { waitForHelper(); } };
+$('dl').onclick = gotHelper;
 $('helpclose').onclick = () => $('help').hidden = true;
 $('f').onchange = () => { add([...$('f').files], side); $('f').value = ''; };
 const zone = e => e.target.closest?.('.up');

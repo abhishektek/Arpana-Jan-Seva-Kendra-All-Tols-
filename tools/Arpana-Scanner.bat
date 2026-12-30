@@ -1,12 +1,49 @@
 @echo off
-title Arpana Scanner Helper - is window ko band na karein
+title Arpana Scanner Setup
 set "SELF=%~f0"
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$s = Get-Content -LiteralPath $env:SELF -Raw; Invoke-Expression $s.Substring($s.LastIndexOf('#PS#') + 4)"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$s = Get-Content -LiteralPath $env:SELF -Raw; $a = $s.LastIndexOf('#PS#') + 4; Invoke-Expression $s.Substring($a, $s.LastIndexOf('#HELPER#') - $a)"
 pause
 exit /b
 #PS#
-# Arpana Print Studio ke "Scan karein" button ko is computer ke scanner se jodta hai.
-# Sirf isi computer par chalta hai (localhost) aur sirf aapki website ki request maanta hai.
+$ErrorActionPreference = 'Stop'
+Write-Host ''
+Write-Host '  Arpana Scanner Setup (one time only)'
+Write-Host '  The helper will run hidden in the background and start with Windows.'
+Write-Host ''
+$null = Read-Host '  Press Enter to install, or close this window to cancel'
+try {
+    $folder = Join-Path $env:LOCALAPPDATA 'ArpanaScanner'
+    New-Item -ItemType Directory -Force -Path $folder | Out-Null
+    $script = Join-Path $folder 'helper.ps1'
+    $all = Get-Content -LiteralPath $env:SELF -Raw
+    Set-Content -LiteralPath $script -Encoding ASCII -Value $all.Substring($all.LastIndexOf('#HELPER#') + 8)
+
+    # stop an older copy of the helper, if one is running
+    Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" |
+        Where-Object { $_.ProcessId -ne $PID -and ($_.CommandLine -like '*ArpanaScanner\helper.ps1*' -or $_.CommandLine -like '*Arpana-Scanner*' -or $_.CommandLine -like '*$env:SELF*') } |
+        ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+
+    $link = Join-Path ([Environment]::GetFolderPath('Startup')) 'Arpana-Scanner.lnk'
+    $shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut($link)
+    $shortcut.TargetPath = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+    $shortcut.Arguments = '-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "' + $script + '"'
+    $shortcut.WindowStyle = 7
+    $shortcut.Save()
+    Invoke-Item $link
+
+    Start-Sleep -Seconds 4
+    $client = New-Object System.Net.Sockets.TcpClient
+    $client.Connect('localhost', 8765)
+    $client.Close()
+    Write-Host ''
+    Write-Host '  DONE. Close this window. Then click Scan on the website.'
+    Write-Host ('  To remove it later, delete: ' + $link + '  and restart the computer.')
+} catch {
+    Write-Host ''
+    Write-Host ('  Setup failed: ' + $_.Exception.Message)
+    Write-Host '  Take a photo of this window.'
+}
+#HELPER#
 $ErrorActionPreference = 'Stop'
 $site = 'https://abhishektek.github.io'
 
@@ -24,7 +61,7 @@ function Get-Scan($id) {
     $all = @(Get-Scanners)
     $info = $all | Where-Object { $_.DeviceID -eq $id } | Select-Object -First 1
     if (-not $info) { $info = $all | Select-Object -First 1 }
-    if (-not $info) { throw 'Scanner nahi mila. Printer on karein aur USB cable check karein.' }
+    if (-not $info) { throw 'No scanner found. Turn on the printer and check the USB cable.' }
     $item = $info.Connect().Items.Item(1)
     Set-Prop $item 6146 1      # rangeen
     Set-Prop $item 6147 300    # DPI chaudai
@@ -43,33 +80,9 @@ function Send-Reply($response, $code, $type, [byte[]]$bytes) {
     $response.OutputStream.Write($bytes, 0, $bytes.Length)
 }
 
-# Pehli baar poochhta hai ki Windows ke saath apne aap chale ya nahi
-$link = Join-Path ([Environment]::GetFolderPath('Startup')) 'Arpana-Scanner.lnk'
-if (-not (Test-Path $link)) {
-    $answer = Read-Host '  Computer chalu hote hi ye apne aap chale? (haan ke liye Y likhkar Enter, nahi to sirf Enter)'
-    if ($answer -eq 'y') {
-        try {
-            $folder = Join-Path $env:LOCALAPPDATA 'ArpanaScanner'
-            New-Item -ItemType Directory -Force -Path $folder | Out-Null
-            $copy = Join-Path $folder 'Arpana-Scanner.bat'
-            if ($env:SELF -ne $copy) { Copy-Item -LiteralPath $env:SELF -Destination $copy -Force }
-            $shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut($link)
-            $shortcut.TargetPath = $copy
-            $shortcut.WindowStyle = 7
-            $shortcut.Save()
-            Write-Host '  Ho gaya. Ab har baar apne aap chalu hoga (taskbar me chhota).'
-            Write-Host ('  Band karne ke liye ye file delete karein: ' + $link)
-        } catch { Write-Host ('  Apne aap chalu karna set nahi hua: ' + $_.Exception.Message) }
-    }
-}
-
 $listener = New-Object System.Net.HttpListener
 $listener.Prefixes.Add('http://localhost:8765/')
-try { $listener.Start() } catch { Write-Host 'Helper pehle se chal raha hai. Ye window band kar dein.'; return }
-Write-Host ''
-Write-Host '  Arpana Scanner Helper chalu hai.'
-Write-Host '  Ab website par "Scan karein" dabayein. Is window ko band na karein.'
-Write-Host ''
+try { $listener.Start() } catch { return }
 
 while ($listener.IsListening) {
     $context = $listener.GetContext()
@@ -91,20 +104,16 @@ while ($listener.IsListening) {
             continue
         }
         if ($request.Url.AbsolutePath -ne '/scan') { $response.StatusCode = 404; continue }
-        Write-Host ('  ' + (Get-Date -Format 'HH:mm:ss') + '  Scan ho raha hai...')
         try {
             $bytes = Get-Scan $request.QueryString['id']
             $type = 'image/jpeg'
             if ($bytes[0] -eq 66 -and $bytes[1] -eq 77) { $type = 'image/bmp' }
             Send-Reply $response 200 $type $bytes
-            Write-Host '            Ho gaya.'
         } catch {
-            $why = 'Scan nahi hua: ' + $_.Exception.Message
-            Write-Host ('            ' + $why)
+            $why = 'Scan failed: ' + $_.Exception.Message
             Send-Reply $response 500 'text/plain; charset=utf-8' ([Text.Encoding]::UTF8.GetBytes($why))
         }
     } catch {
-        Write-Host ('  Gadbad: ' + $_.Exception.Message)
     } finally {
         try { $response.Close() } catch {}
     }
