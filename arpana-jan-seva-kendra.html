@@ -975,7 +975,7 @@
 <style>
 /* home: rangeen design */
 .dashboard{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
-@media(min-width:1000px){.dashboard{grid-template-columns:minmax(0,1fr) 270px!important;grid-template-areas:"tools quick" "serv quick";align-items:start}#tools{grid-area:tools}#services{grid-area:serv}#status{grid-area:quick;grid-column:auto!important}}
+@media(min-width:700px){.dashboard{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-areas:"tools serv" "quick quick"}#tools{grid-area:tools}#services{grid-area:serv}#status{grid-area:quick}}
 .dashboard>.widget-panel{padding:0!important;overflow:hidden;border:0;border-radius:22px;background:#fff;box-shadow:0 8px 22px #0b3b9a1c;scroll-margin-top:12px}
 .dashboard .widget-header{margin:0!important;padding:12px 14px!important;border:0!important;background:linear-gradient(100deg,#06135c,#0a3bc0);display:flex;align-items:center;justify-content:space-between;gap:8px}
 .dashboard .widget-title h2,.dashboard .widget-title span{color:#fff!important}.dashboard .widget-title>span{color:#ffd21f!important}
@@ -992,12 +992,24 @@
 .dashboard .services-grid>.empty{grid-column:1/-1}
 .dashboard .quick-links{padding:12px 12px 0}.dashboard .wa-card{margin:12px}
 .dashboard .quick-item{border-radius:14px;background:linear-gradient(100deg,#fff,#eaf0ff)}
-@media(max-width:559px){
-.dashboard .tools-grid,.dashboard .services-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;padding:8px}
+/* khadi tile: ek line me 3 */
+.dashboard .tools-grid,.dashboard .services-grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))!important;gap:8px!important;padding:10px}
 .dashboard .tools-grid>.tool-card,.dashboard .tools-grid>.added,.dashboard .services-grid>.added,.dashboard .more-serv{display:flex!important;flex-direction:column!important;align-items:center;justify-content:flex-start!important;text-align:center;gap:6px!important;height:122px;padding:12px 6px 8px!important}
 .dashboard .tools-grid>a>.tool-ico-box,.dashboard .added>.ms,.dashboard .added>.cico,.dashboard .more-serv>.ms{flex:0 0 52px}
 .dashboard .added>b,.dashboard .more-serv>b,.dashboard .tools-grid>.tool-card>span{width:100%;text-align:center;font-size:12px!important}
-.dashboard .added>small,.dashboard .more-serv>small{display:none!important}}
+.dashboard .added>small,.dashboard .more-serv>small{display:none!important}
+/* computer / tablet: Tools aur Services saath-saath, Quick Links neeche (purana layout) */
+@media(min-width:700px){
+.dashboard .services-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.dashboard .services-grid>.added,.dashboard .services-grid>.more-serv{display:grid!important;grid-template-columns:44px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;justify-content:stretch!important;column-gap:9px;row-gap:2px!important;height:122px;padding:9px!important;text-align:left}
+.dashboard .services-grid>.added>.ms,.dashboard .services-grid>.added>.cico,.dashboard .services-grid>.more-serv>.ms{grid-column:1;grid-row:1/span 2;align-self:center;width:44px!important;height:44px!important;font-size:24px!important;padding:10px!important;border-radius:13px!important}
+.dashboard .services-grid>.added>.cico{padding:0!important}
+.dashboard .services-grid b{grid-column:2;align-self:end;text-align:left!important;-webkit-line-clamp:3!important}
+.dashboard .services-grid>.added>small,.dashboard .services-grid>.more-serv>small{grid-column:2;align-self:start;display:-webkit-box!important;-webkit-line-clamp:2!important}
+.dashboard .services-grid>.added>b:has(+small:empty){grid-row:1/span 2;align-self:center}
+.dashboard .services-grid>.added>small:empty{display:none!important}
+#status.quick-panel{grid-column:1/-1!important}
+}
 </style>
 </head>
 <body data-page="home">
