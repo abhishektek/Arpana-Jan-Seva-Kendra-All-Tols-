@@ -1010,6 +1010,20 @@
 .dashboard .services-grid>.added>small:empty{display:none!important}
 #status.quick-panel{grid-column:1/-1!important}
 }
+
+/* service card: rangeen top, gol icon, Apply button */
+#services .services-grid>a.added,#services .services-grid>a.more-serv{position:relative;display:flex!important;flex-direction:column!important;align-items:center;justify-content:flex-start!important;gap:5px!important;height:196px!important;padding:0 10px 10px!important;overflow:hidden;text-align:center!important;background:#fff!important;border:1px solid color-mix(in srgb,var(--c) 30%,#fff)!important;border-radius:18px!important;box-shadow:0 6px 16px color-mix(in srgb,var(--c) 18%,transparent);color:#0b1650}
+#services .services-grid>a.added::before,#services .services-grid>a.more-serv::before{content:'';position:absolute;left:0;right:0;top:0;height:50px;border-radius:0 0 50% 50%/0 0 22px 22px;background:linear-gradient(120deg,var(--c),color-mix(in srgb,var(--c) 60%,#000))}
+#services .services-grid>a.added>.ms,#services .services-grid>a.more-serv>.ms,#services .services-grid>a.added>.cico,#services .services-grid>a.more-serv>.cico{position:relative;box-sizing:border-box;flex:0 0 54px;width:54px!important;height:54px!important;margin-top:19px!important;border:3px solid #fff!important;border-radius:50%!important;box-shadow:0 6px 12px #0b165033;align-self:center}
+#services .services-grid>a.added>.ms,#services .services-grid>a.more-serv>.ms{display:block;color:#fff;font-size:27px!important;padding:10px!important}
+#services .services-grid>a.added>.cico,#services .services-grid>a.more-serv>.cico{background:#fff;padding:0!important}
+#services .services-grid>a.added>b,#services .services-grid>a.more-serv>b,#services .services-grid>a.added>small,#services .services-grid>a.more-serv>small{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2!important;overflow:hidden;width:100%;text-align:center!important;overflow-wrap:break-word;flex:0 0 auto;align-self:center}
+#services .services-grid>a.added>b,#services .services-grid>a.more-serv>b{font-size:13.5px!important;line-height:1.25;margin-top:3px}
+#services .services-grid>a.added>small,#services .services-grid>a.more-serv>small{font-size:11px!important;line-height:1.35;color:#5a6390}
+#services .services-grid>a.added>small:empty,#services .services-grid>a.more-serv>small:empty{display:none!important}
+#services .services-grid>a.added>i,#services .services-grid>a.more-serv>i{display:block!important;width:100%;margin-top:auto!important;align-self:stretch!important;justify-self:stretch!important;font-style:normal;font-size:12px!important;font-weight:700;color:#fff;background:var(--c)!important;border-radius:30px;padding:7px 4px!important;white-space:nowrap}
+#services .services-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media(min-width:1280px){#services .services-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 </style>
 </head>
 <body data-page="home">
@@ -1213,7 +1227,7 @@
           <a href="services/index.html" class="link-all">All Services <span class="material-symbols-rounded">chevron_right</span></a>
         </div>
 
-        <div class="services-grid"><a class="more-serv" style="--c:#16a34a;order:99" href="https://wa.me/919102952861" target="_blank" rel="noopener"><span class="ms">chat</span><b>Other Service?</b><small>WhatsApp par poochhein</small></a>
+        <div class="services-grid"><a class="more-serv" style="--c:#16a34a;order:99" href="https://wa.me/919102952861" target="_blank" rel="noopener"><span class="ms">chat</span><b>Other Service?</b><small>WhatsApp par poochhein</small><i>WhatsApp →</i></a>
           <p class="empty">Sevayein load ho rahi hain...</p>
         </div>
       </section>
