@@ -26,7 +26,7 @@ footer{text-align:center;font-size:12.5px;color:#6b7196;padding:0 12px 24px}foot
 </style>
 </head>
 <body>
-<header><a class="brand" href="arpana-jan-seva-kendra.html"><span class="logo">A</span><span><strong>Arpana Jan Seva Kendra</strong><small>Bihar Sharif &bull; Since 2017</small></span></a><a class="home" href="arpana-jan-seva-kendra.html">&larr; Home</a></header>
+<header><a class="brand" href="arpana-jan-seva-kendra.html"><span class="logo">A</span><span><strong>Arpana Jan Seva Kendra</strong><small>Bihar Sharif</small></span></a><a class="home" href="arpana-jan-seva-kendra.html">&larr; Home</a></header>
 <main>
 <div class="card">
 <h1>Contact Us</h1><p class="sub">Call, message or visit the centre.</p>
@@ -40,8 +40,8 @@ footer{text-align:center;font-size:12.5px;color:#6b7196;padding:0 12px 24px}foot
 <label>Service or question<textarea id="m" rows="4" required></textarea></label>
 <button>Send on WhatsApp</button></form>
 </main>
-<footer><nav><a href="about.html">About Us</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a></nav>&copy; 2017&ndash;<span id="y">2026</span> Arpana Jan Seva Kendra. All Rights Reserved.</footer>
-<script>document.getElementById('y').textContent = new Date().getFullYear();
+<footer><nav><a href="about.html">About Us</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a></nav>&copy; <span id="y">2027</span> Arpana Jan Seva Kendra. All Rights Reserved.</footer>
+<script>document.getElementById('y').textContent = Math.max(2027, new Date().getFullYear());
 document.getElementById('form').onsubmit = e => { e.preventDefault(); const v = i => document.getElementById(i).value.trim(); window.open('https://wa.me/919102952861?text=' + encodeURIComponent('Name: ' + v('n') + '\n' + v('m')), '_blank'); };</script>
 </body>
 </html>

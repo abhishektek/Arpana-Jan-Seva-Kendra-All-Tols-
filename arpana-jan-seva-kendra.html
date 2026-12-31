@@ -994,7 +994,7 @@
       </div>
       <div class="brand-titles">
         <h1>Arpana <span>Jan Seva Kendra</span></h1>
-        <p>Your Digital Service Partner &bull; Since 2017</p>
+        <p>Your Digital Service Partner</p>
       </div>
     </div>
 
@@ -1241,7 +1241,6 @@
       <div class="footer-brand">
         <h3>Arpana Jan Seva Kendra</h3>
         <p>Biyawani, Bihar Sharif, Nalanda, Bihar - 803101</p>
-        <p>Serving since 2017</p>
       </div>
 
       <ul class="footer-links">
@@ -1256,7 +1255,7 @@
     </div>
 
     <div class="footer-bot">
-      <div>&copy; 2017&ndash;<span id="currentYear">2026</span> Arpana Jan Seva Kendra. All Rights Reserved.</div>
+      <div>&copy; <span id="currentYear">2027</span> Arpana Jan Seva Kendra. All Rights Reserved.</div>
       <div>Designed for Fast Digital India Processing.</div>
     </div>
   </footer>
@@ -1287,7 +1286,7 @@
 
   <!-- JAVASCRIPT -->
   <script>
-    document.getElementById('currentYear').textContent = new Date().getFullYear();
+    document.getElementById('currentYear').textContent = Math.max(2027, new Date().getFullYear());
 
     // Tap karne par menu me sahi tab highlight ho
     const tabs = document.querySelectorAll('.mob-tab, .nav-list li a');
