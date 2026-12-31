@@ -72,6 +72,7 @@ button.b.alt{background:#eef0ff;color:#312e81;box-shadow:none}button.b.red{backg
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>.ico .cico{width:100%;height:100%}iframe.cico{border:0;pointer-events:none;background:transparent}img.cico{object-fit:contain!important}</style>
 </head>
 <body>
 <header><h1>Arpana Admin Panel</h1><span><a href="arpana-jan-seva-kendra.html">Website</a> <button id="logout" hidden>Logout</button></span></header>
@@ -88,7 +89,10 @@ button.b.alt{background:#eef0ff;color:#312e81;box-shadow:none}button.b.red{backg
 <label for="icon">Material icon ka naam</label><input id="icon" placeholder="jaise picture_as_pdf" autocapitalize="off"><label for="isearch">Icon khojein</label><input id="isearch" type="search" placeholder="jaise ghar, bijli, pension, car" autocapitalize="off"><div class="pick" id="pick"></div><small id="inote"></small>
 <div id="docsbox"><label for="docs">Zaroori documents (ek line me ek)</label><textarea id="docs" rows="5" maxlength="2000" placeholder="Aadhaar Card&#10;Passport size photo&#10;Mobile number"></textarea></div>
 <label for="color">Colour</label><input id="color" type="color" value="#0650d8"><label class="chk"><input type="checkbox" id="auto" checked>Colour apne aap chune</label>
-<label for="pic">Photo (icon ki jagah, zaroori nahi)</label><input id="pic" type="file" accept="image/*">
+<label for="pic">Apna icon: PNG / JPG / SVG file upload (zaroori nahi)</label><input id="pic" type="file" accept="image/*">
+<label for="imgurl">Ya internet se image ka link</label><input id="imgurl" type="url" placeholder="https://example.com/icon.png" autocapitalize="off">
+<label for="ihtml">Ya icon ka HTML / SVG code</label><textarea id="ihtml" rows="4" maxlength="20000" placeholder="<svg viewBox=&quot;0 0 24 24&quot;>...</svg>"></textarea>
+<button type="button" class="b alt" id="noart">Apna icon hatayein</button>
 <label for="ready">Card dabane par kaunsa tool khule?</label><select id="ready"><option value="">Khud link likhunga</option><option value="tools/pdf.html">PDF Tools</option><option value="tools/img-to-pdf.html">Image to PDF</option><option value="tools/image.html">Image Compress / Resize</option><option value="tools/calculator.html">Calculator</option><option value="tools/text.html">Text Tools</option><option value="tools/qr.html">QR Code Maker</option><option value="tools/converter.html">Converters</option><option value="tools/edit.html">Image Edit</option></select>
 <label for="url">Link (https://... ya tools/pdf.html)</label><input id="url">
 <div id="codebox"><label for="code">Ya apne tool ka chhota HTML code (link ki jagah)</label><textarea id="code" rows="5" maxlength="200000" placeholder="<h2>Mera tool</h2>"></textarea></div>
@@ -99,7 +103,7 @@ button.b.alt{background:#eef0ff;color:#312e81;box-shadow:none}button.b.red{backg
 <section id="track" hidden>
 <form class="box" id="tf"><h2 id="th">Naya application</h2><label for="tn">Customer ka naam</label><input id="tn" required maxlength="60"><label for="ts">Seva</label><input id="ts" required maxlength="60"><label for="tst">Status</label><select id="tst"><option>Jama hua</option><option>Process me hai</option><option>Document chahiye</option><option>Ban gaya</option><option>Reject hua</option></select><label for="tno">Note (Aadhaar / PAN number na likhein)</label><input id="tno" maxlength="150"><button class="b">Save</button><button class="b alt" type="reset">Cancel</button></form>
 <div class="box"><input id="tq" type="search" placeholder="Naam, seva ya Tracking ID khojein"><div class="chips" id="tc"></div><div id="tl"></div></div></section>
-<section id="set" hidden><form class="box" id="sf"><h2>Website ki jaankari</h2><label for="name">Kendra ka naam</label><input id="name"><label for="tagline">Tagline</label><input id="tagline"><label for="phone">Mobile (10 ank)</label><input id="phone" inputmode="numeric" pattern="[0-9]{10}"><label for="news">Latest Update (All Tools page)</label><input id="news"><button class="b">Save</button></form></section>
+<section id="set" hidden><form class="box" id="sf"><h2>Website ki jaankari</h2><label for="logofile">Website ka logo (gol logo sabse achcha)</label><img id="logoprev" src="logo.png" alt="Logo" style="width:96px;height:96px;object-fit:contain;border-radius:50%;border:1px solid #e6e9f7;display:block;margin-bottom:8px"><input id="logofile" type="file" accept="image/*"><button type="button" class="b alt" id="logoreset">Pehle wala logo</button><label for="name">Kendra ka naam</label><input id="name"><label for="tagline">Tagline</label><input id="tagline"><label for="phone">Mobile (10 ank)</label><input id="phone" inputmode="numeric" pattern="[0-9]{10}"><label for="news">Latest Update (All Tools page)</label><input id="news"><button class="b">Save</button></form></section>
 <section id="setup" hidden><div class="box"><h2>Firestore Rules</h2><p>Ise Firebase Console &rarr; Firestore Database &rarr; Rules me paste karke Publish karein.</p><pre id="rules"></pre><button class="b" id="copy" type="button">Copy</button></div></section>
 </div></main>
 <script type="module">
@@ -118,7 +122,20 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const safeUrl = u => /^(https?:\/\/|tel:|[\w.\/-]+\.html)/i.test(u || '') ? u : '';
-const safeImg = s => /^data:image\/jpeg;base64,/.test(s || '') ? s : '';
+const safeImg = s => /^(data:image\/(jpeg|png|webp);base64,|https:\/\/)/.test(s || '') ? s : '';
+/* card ka custom icon: SVG/HTML code, ya photo / image link */
+function artOf(c) {
+  const h = (c.iconHtml || '').trim();
+  const img = src => Object.assign(document.createElement('img'), { className: 'cico', alt: '', src });
+  if (/^<svg[\s>]/i.test(h)) return img('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(h.includes('xmlns=') ? h : h.replace(/<svg/i, '<svg xmlns="http://www.w3.org/2000/svg"')));
+  if (h) {
+    /* sandbox: code ke andar ka script kabhi nahi chalta */
+    const f = document.createElement('iframe'); f.className = 'cico'; f.tabIndex = -1; f.title = 'icon'; f.setAttribute('sandbox', '');
+    f.srcdoc = '<style>html,body{margin:0;height:100%;overflow:hidden}body{display:flex;align-items:center;justify-content:center;font-size:30px}svg,img{max-width:100%;max-height:100%}</style>' + h;
+    return f;
+  }
+  return safeImg(c.image) ? img(c.image) : null;
+}
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const auth = getAuth(app);
 const $ = i => document.getElementById(i);
@@ -139,12 +156,13 @@ const READY = [
 ];
 function iconBox(c) {
   const box = el('span', { className: 'ico' });
-  if (safeImg(c.image)) box.append(el('img', { src: c.image, alt: '' }));
+  const art = artOf(c);
+  if (art) box.append(art);
   else { box.style.background = colorOf(c); box.append(el('span', { className: 'ms', textContent: iconName(c) })); }
   return box;
 }
 function preview() {
-  const c = { title: $('title').value || 'Card ka naam', desc: $('desc').value || 'Chhoti jaankari', icon: $('icon').value.trim(), color: $('auto').checked ? '' : $('color').value, image };
+  const c = { title: $('title').value || 'Card ka naam', desc: $('desc').value || 'Chhoti jaankari', icon: $('icon').value.trim(), color: $('auto').checked ? '' : $('color').value, image, iconHtml: $('ihtml').value };
   $('prev').replaceChildren(iconBox(c), el('div', {}, el('b', { textContent: c.title }), el('small', { textContent: ' ' + c.desc })));
 }
 let allNames = null, loading = null;
@@ -213,6 +231,7 @@ function drawCards() {
 function edit(c) {
   $('cf').reset();
   editing = c; image = c.image || '';
+  $('imgurl').value = /^https:/i.test(image) ? image : ''; $('ihtml').value = c.iconHtml || '';
   $('ch').textContent = 'Edit: ' + c.title;
   $('title').value = c.title; $('desc').value = c.desc || ''; $('url').value = c.url || ''; $('hide').checked = !!c.hidden;
   for (const k of ['category', 'icon', 'code', 'docs']) $(k).value = c[k] || '';
@@ -223,24 +242,38 @@ function edit(c) {
   $('cf').scrollIntoView({ behavior: 'smooth' });
 }
 $('cf').onreset = () => { editing = null; image = ''; $('ch').textContent = 'Naya card jodein'; setTimeout(preview); };
+/* transparent PNG waisi hi rahe, badi file chhoti ho jaye */
+async function shrink(file, max) {
+  const url = URL.createObjectURL(file);
+  try {
+    const im = new Image(); im.src = url; await im.decode();
+    const w = im.naturalWidth || max, h = im.naturalHeight || max;
+    const k = file.type === 'image/svg+xml' ? max / Math.max(w, h) : Math.min(1, max / Math.max(w, h));
+    const c = el('canvas', { width: Math.max(1, Math.round(w * k)), height: Math.max(1, Math.round(h * k)) });
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    return c.toDataURL('image/png');
+  } finally { URL.revokeObjectURL(url); }
+}
 $('pic').onchange = async () => {
   const f = $('pic').files[0];
   if (!f) return;
-  try {
-    const im = new Image(); im.src = URL.createObjectURL(f); await im.decode();
-    const s = Math.min(1, 400 / Math.max(im.width, im.height));
-    const c = el('canvas', { width: Math.round(im.width * s), height: Math.round(im.height * s) });
-    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
-    image = c.toDataURL('image/jpeg', 0.75);
-    preview(); say('Photo lag gayi, ab Save karein');
-  } catch { say('Ye photo nahi khul rahi'); }
+  try { image = await shrink(f, 180); $('imgurl').value = ''; $('ihtml').value = ''; preview(); say('Icon lag gaya, ab Save karein'); }
+  catch { say('Ye photo nahi khul rahi'); }
 };
+$('imgurl').oninput = () => {
+  const u = $('imgurl').value.trim();
+  image = /^https:\/\//i.test(u) ? u : '';
+  if (image) { $('ihtml').value = ''; $('pic').value = ''; }
+  preview();
+};
+$('noart').onclick = () => { image = ''; $('imgurl').value = ''; $('ihtml').value = ''; $('pic').value = ''; preview(); };
 $('cf').onsubmit = e => {
   e.preventDefault();
   const url = $('url').value.trim();
+  if ($('imgurl').value.trim() && !/^https:\/\//i.test($('imgurl').value.trim())) return say('Image link https:// se shuru hona chahiye');
   if (url && !safeUrl(url)) return say('Link https:// se shuru karein ya .html page ka naam dein');
   const id = editing ? editing.id : 'c' + Date.now();
-  const data = { type: tab, builtin: false, title: $('title').value.trim(), desc: $('desc').value.trim(), url, image, category: $('category').value.trim(), icon: $('icon').value.trim(), color: $('auto').checked ? '' : $('color').value, code: tab === 'tool' ? $('code').value.trim() : '', docs: tab === 'service' ? $('docs').value.trim() : '', trending: $('trending').checked, popular: $('popular').checked, hidden: $('hide').checked, order: editing?.order || Date.now() };
+  const data = { type: tab, builtin: false, title: $('title').value.trim(), desc: $('desc').value.trim(), url, image, iconHtml: $('ihtml').value.trim(), category: $('category').value.trim(), icon: $('icon').value.trim(), color: $('auto').checked ? '' : $('color').value, code: tab === 'tool' ? $('code').value.trim() : '', docs: tab === 'service' ? $('docs').value.trim() : '', trending: $('trending').checked, popular: $('popular').checked, hidden: $('hide').checked, order: editing?.order || Date.now() };
   run(async () => { await setDoc(doc(db, 'cards', id), data); $('cf').reset(); await loadCards(); }, 'Save ho gaya');
 };
 
@@ -294,13 +327,22 @@ $('tf').onsubmit = e => {
   run(async () => { await setDoc(doc(db, 'track', id), data); $('tf').reset(); await loadTrack(); }, 'Save ho gaya. Tracking ID: ' + id);
 };
 
+let logo = '';
+$('logofile').onchange = async () => {
+  const f = $('logofile').files[0];
+  if (!f) return;
+  try { logo = await shrink(f, 256); $('logoprev').src = logo; say('Logo lag gaya, ab Save dabayein'); }
+  catch { say('Ye photo nahi khul rahi'); }
+};
+$('logoreset').onclick = () => { logo = ''; $('logofile').value = ''; $('logoprev').src = 'logo.png'; say('Ab Save dabayein'); };
 async function loadSettings() {
   const d = await getDoc(doc(db, 'site', 'settings'));
+  logo = safeImg(d.data()?.logo); $('logoprev').src = logo || 'logo.png';
   if (d.exists()) for (const k of ['name', 'tagline', 'phone', 'news']) $(k).value = d.data()[k] || '';
 }
 $('sf').onsubmit = e => {
   e.preventDefault();
-  run(() => setDoc(doc(db, 'site', 'settings'), Object.fromEntries(['name', 'tagline', 'phone', 'news'].map(k => [k, $(k).value.trim()]))), 'Save ho gaya');
+  run(() => setDoc(doc(db, 'site', 'settings'), { ...Object.fromEntries(['name', 'tagline', 'phone', 'news'].map(k => [k, $(k).value.trim()])), logo }), 'Save ho gaya');
 };
 
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
